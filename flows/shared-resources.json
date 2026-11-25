@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "theme": {
+    "presetId": "blue",
+    "defaultMode": "light",
+    "palettes": {
+      "light": {
+        "agent": {
+          "brand": "#0056b3", "brandHover": "#004494", "primaryButtonBg": "#0056b3", "primaryButtonText": "#ffffff",
+          "sidebar": "#1a1a1a", "sidebarText": "#ffffff", "page": "#f5f5f7", "panel": "#ffffff",
+          "text": "#333333", "muted": "#6a6a6a", "border": "#e0e0e0", "subtleSurface": "#f0f0f0",
+          "subtleText": "#555555", "inputBg": "#ffffff", "inputText": "#333333", "inputBorder": "#cccccc",
+          "inputFocus": "#0056b3", "buttonSecondary": "#e0e0e0", "buttonSecondaryText": "#333333",
+          "outlineBorder": "#0056b3", "scriptBg": "#f4f8fc", "scriptBorder": "#0056b3", "badgeBg": "#e0e0e0",
+          "badgeText": "#555555", "success": "#2e7d32", "successText": "#ffffff", "danger": "#c62828",
+          "dangerText": "#ffffff", "warningBg": "#fff3cd", "warningText": "#856404", "warningBorder": "#ffebaa",
+          "dangerBg": "#f8d7da", "dangerBorder": "#f5c6cb", "infoBg": "#d1ecf1", "infoText": "#0c5460",
+          "infoBorder": "#bee5eb", "successBg": "#d4edda", "successBorder": "#c3e6cb", "overlay": "#000000", "shadow": "#0056b3"
+        }
+      },
+      "dark": {
+        "agent": {
+          "brand": "#68aaff", "brandHover": "#91c0ff", "primaryButtonBg": "#0056b3", "primaryButtonText": "#ffffff",
+          "sidebar": "#111820", "sidebarText": "#f4f7fb", "page": "#171d25", "panel": "#212a35",
+          "text": "#edf2f7", "muted": "#b1bdca", "border": "#3b4653", "subtleSurface": "#303a46",
+          "subtleText": "#d0d8e1", "inputBg": "#18212b", "inputText": "#edf2f7", "inputBorder": "#526171",
+          "inputFocus": "#91c0ff", "buttonSecondary": "#35404d", "buttonSecondaryText": "#f4f7fb",
+          "outlineBorder": "#91c0ff", "scriptBg": "#263545", "scriptBorder": "#68aaff", "badgeBg": "#35404d",
+          "badgeText": "#e1e8f0", "success": "#68c68a", "successText": "#102318", "danger": "#ff7a79",
+          "dangerText": "#2a1010", "warningBg": "#483b21", "warningText": "#ffe09a", "warningBorder": "#75602f",
+          "dangerBg": "#4a262b", "dangerBorder": "#7d3b43", "infoBg": "#203e4a", "infoText": "#b8eaff",
+          "infoBorder": "#315d6c", "successBg": "#203b2c", "successBorder": "#356344", "overlay": "#000000", "shadow": "#000000"
+        }
+      }
+    }
+  },
+  "panicButtons": [
+    {
+      "id": "supervisor",
+      "type": "response",
+      "label": "🛑 Caller requests supervisor",
+      "content": "\"I completely understand your frustration. I am happy to get a supervisor for you. May I place you on a brief hold while I brief them on the situation?\""
+    },
+    {
+      "id": "cancel",
+      "type": "response",
+      "label": "⚠️ Threatens to cancel",
+      "content": "\"I'd hate to see you go! Let's take a look at your account together to see if there is a better plan or loyalty credit that fits your needs today.\""
+    },
+    {
+      "id": "pricing",
+      "type": "reference",
+      "label": "📑 Standard Pricing Tier",
+      "content": "| Tier | Price | Highlights |\n| --- | --- | --- |\n| Home Internet | $50/mo ($35 w/ Voice) | Unlimited data, Wi-Fi gateway included |\n| Unlimited Voice | $60/mo (1st line) | 5G data, unlimited talk & text |\n| Bundle Combo | Save $15/mo | Automatic monthly bundle discount |"
+    },
+    {
+      "id": "refund_policy",
+      "type": "reference",
+      "label": "📄 14-Day Refund Policy",
+      "content": "Full refunds to the original payment method are available within **14 calendar days** of delivery or activation. After 14 days, offer an **account credit** or **device exchange** per policy."
+    }
+  ]
+}

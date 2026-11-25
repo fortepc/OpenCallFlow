@@ -2125,6 +2125,7 @@
                 if (variable.type === 'select' && variable.options !== undefined && !Array.isArray(variable.options)) throw new Error('Select variable "' + name + '" needs an options array.');
             });
         }
+        if (config.theme === undefined) config.theme = createTheme();
         if (!config.theme || typeof config.theme !== 'object' || !THEME_PRESETS[config.theme.presetId] && config.theme.presetId !== 'custom') throw new Error('Theme preset is missing or unsupported.');
         if (!['light', 'dark'].includes(config.theme.defaultMode)) throw new Error('Theme defaultMode must be "light" or "dark".');
         if (!config.theme.palettes || typeof config.theme.palettes !== 'object') throw new Error('Theme palettes are missing.');

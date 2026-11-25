@@ -1,0 +1,226 @@
+{
+  "version": "2.0.0",
+  "lastUpdated": "2026-11-25",
+  "schemaVersion": 3,
+  "flowMeta": {
+    "id": "retail-bundle-sales",
+    "name": "Inbound Retail & Bundle Sales",
+    "category": "Sales",
+    "description": "New & existing customer Internet, Phone, and Bundle sales with automatic pending add-on routing."
+  },
+  "variables": [
+    { "name": "wantsInternet", "label": "Wants Internet", "type": "boolean", "default": false },
+    { "name": "wantsPhone", "label": "Wants Phone", "type": "boolean", "default": false },
+    { "name": "internetSold", "label": "Internet Sold", "type": "boolean", "default": false },
+    { "name": "phoneSold", "label": "Phone Sold", "type": "boolean", "default": false },
+    { "name": "selectedBundle", "label": "Selected Interest", "type": "select", "options": ["Internet Only", "Phone Only", "Internet + Phone Bundle"], "default": "" }
+  ],
+  "panicButtons": [
+    {
+      "id": "bundle_promos",
+      "type": "reference",
+      "label": "🎁 Active Bundle Promos",
+      "content": "- **Internet + Voice Bundle:** Save $15/mo automatically when paired on the same account.\n- **Switch Credit:** Up to $200 prepaid card per ported voice line (verify current promo dates before quoting)."
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "step",
+      "title": "Greeting & Verification",
+      "badge": "START",
+      "script": "\"Thank you for calling our sales line! My name is **[Agent Name]**. Who do I have the pleasure of speaking with today?\"\n\n\"Thank you **[Customer Name]**, what has you calling in today?\"",
+      "note": "Listen actively and capture pain points (price hikes, slow speeds, dropped connections, contract frustration).",
+      "buttons": [
+        { "label": "Existing Customer Sale", "target": "existingCustomer", "style": "btn-primary" },
+        { "label": "New Customer Sale", "target": "newCustomer", "style": "btn-primary" },
+        { "label": "Junk Call", "target": "endCall", "style": "btn-secondary" }
+      ]
+    },
+    {
+      "id": "existingCustomer",
+      "type": "step",
+      "title": "Locate Their Account",
+      "badge": "LOOKUP",
+      "alert_type": "warning",
+      "alert_text": "Verify customer identity before discussing account details.",
+      "script": "\"I can certainly help you with that! May I please have your account number or the phone number associated with your account?\"",
+      "buttons": [
+        { "label": "Authenticated", "target": "discoverNeeds", "style": "btn-success" },
+        { "label": "Unable to Locate / Create New", "target": "newCustomer", "style": "btn-secondary" },
+        { "label": "Unable to Authenticate", "target": "endCall", "style": "btn-danger" }
+      ]
+    },
+    {
+      "id": "newCustomer",
+      "type": "step",
+      "title": "Create Customer Profile",
+      "badge": "NEW ACCT",
+      "script": "\"Welcome aboard! To build your profile and check promotional eligibility in your area, may I get your full name, service address, and preferred email address?\"",
+      "buttons": [
+        { "label": "Profile Created", "target": "discoverNeeds", "style": "btn-success" },
+        { "label": "Abandons Call", "target": "endCall", "style": "btn-secondary" }
+      ]
+    },
+    {
+      "id": "discoverNeeds",
+      "type": "step",
+      "title": "Discover Needs & Product Interest",
+      "badge": "DISCOVERY",
+      "alert_type": "info",
+      "alert_text": "Selecting the Bundle option will sell Internet first and automatically bring back the Phone step afterward.",
+      "script": "\"To make sure I match you with the best promotions today, are you looking for **Home Internet**, **Mobile Phone service**, or a **Bundle of both**?\"",
+      "note": "Ask how many people and devices use Wi-Fi at home and how many phone lines they currently pay for.",
+      "buttons": [
+        {
+          "label": "Wants Internet Only",
+          "target": "pitchInternet",
+          "style": "btn-primary",
+          "setVariables": [
+            { "var": "wantsInternet", "op": "set", "value": true },
+            { "var": "wantsPhone", "op": "set", "value": false },
+            { "var": "selectedBundle", "op": "set", "value": "Internet Only" }
+          ]
+        },
+        {
+          "label": "Wants Phone Only",
+          "target": "pitchPhone",
+          "style": "btn-primary",
+          "setVariables": [
+            { "var": "wantsInternet", "op": "set", "value": false },
+            { "var": "wantsPhone", "op": "set", "value": true },
+            { "var": "selectedBundle", "op": "set", "value": "Phone Only" }
+          ]
+        },
+        {
+          "label": "Wants Internet + Phone Bundle",
+          "target": "pitchInternet",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "wantsInternet", "op": "set", "value": true },
+            { "var": "wantsPhone", "op": "set", "value": true },
+            { "var": "selectedBundle", "op": "set", "value": "Internet + Phone Bundle" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pitchInternet",
+      "type": "step",
+      "title": "Pitch Internet Solution",
+      "badge": "INTERNET",
+      "script": "\"Great! For your **{{selectedBundle | Internet}}** setup, let's start with Home Internet. Our unlimited home internet has zero annual contracts, easy plug-and-play setup, and a gateway included. Ready to lock that in?\"",
+      "buttons": [
+        {
+          "label": "Internet Accepted",
+          "target": "switch_pending_phone",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "internetSold", "op": "set", "value": true }
+          ]
+        },
+        { "label": "Customer Has Objections", "target": "handleObjections", "style": "btn-warning" }
+      ]
+    },
+    {
+      "id": "switch_pending_phone",
+      "type": "switch",
+      "title": "Check Pending Phone Add-on",
+      "cases": [
+        {
+          "label": "Bundle includes Phone",
+          "match": "all",
+          "conditions": [
+            { "var": "wantsPhone", "operator": "is_true" },
+            { "var": "phoneSold", "operator": "is_false" }
+          ],
+          "target": "pitchPhone"
+        }
+      ],
+      "defaultTarget": "paymentProcessing"
+    },
+    {
+      "id": "pitchPhone",
+      "type": "step",
+      "title": "Pitch Phone Solution",
+      "badge": "PHONE",
+      "script": "\"Now let's take care of the mobile phone side of your **{{selectedBundle | Phone}}**! With unlimited 5G talk, text, and data—plus bundle savings—we can port your existing numbers or set up new devices today. Shall we add your lines?\"",
+      "buttons": [
+        {
+          "label": "Phone Accepted",
+          "target": "paymentProcessing",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "phoneSold", "op": "set", "value": true }
+          ]
+        },
+        {
+          "label": "Skip Phone & Checkout",
+          "target": "paymentProcessing",
+          "style": "btn-secondary",
+          "setVariables": [
+            { "var": "wantsPhone", "op": "set", "value": false }
+          ]
+        },
+        { "label": "Customer Has Objections", "target": "handleObjections", "style": "btn-warning" }
+      ]
+    },
+    {
+      "id": "handleObjections",
+      "type": "step",
+      "title": "Overcome Objections",
+      "badge": "REBOUND",
+      "script": "\"I completely understand wanting to be sure you are getting great value on your **{{selectedBundle | service}}**. Remember you are protected by our 14-day refund policy with no annual contract. Would you like to move ahead?\"",
+      "buttons": [
+        { "label": "Objection Overcome (Continue)", "target": "switch_pending_phone", "style": "btn-success" },
+        { "label": "Proceed to Checkout", "target": "paymentProcessing", "style": "btn-primary" },
+        { "label": "Refuses / Hangs Up", "target": "endCall", "style": "btn-danger" }
+      ]
+    },
+    {
+      "id": "paymentProcessing",
+      "type": "step",
+      "title": "Payment & Processing",
+      "badge": "CHECKOUT",
+      "script": "\"Awesome choice on your **{{selectedBundle | order}}**! To finalize your order and lock in today's promotional rate, will you be using Visa, Mastercard, or Electronic Check today?\"",
+      "note": "Follow PCI compliance rules. Never write down or repeat CVV numbers aloud.",
+      "buttons": [
+        { "label": "Payment Successful", "target": "orderConfirmation", "style": "btn-success" },
+        { "label": "Payment Declined", "target": "paymentDeclined", "style": "btn-warning" }
+      ]
+    },
+    {
+      "id": "paymentDeclined",
+      "type": "step",
+      "title": "Payment Declined",
+      "badge": "PAYMENT FAIL",
+      "alert_type": "stop",
+      "alert_text": "Transaction declined. Offer to re-verify details or try an alternate card.",
+      "script": "\"It looks like that transaction didn't go through—sometimes banks flag a new charge for security. Would you like to double-check the details or try another card?\"",
+      "buttons": [
+        { "label": "Try Another Card", "target": "paymentProcessing", "style": "btn-primary" },
+        { "label": "Unable to Pay (End Call)", "target": "endCall", "style": "btn-secondary" }
+      ]
+    },
+    {
+      "id": "orderConfirmation",
+      "type": "step",
+      "title": "Order Confirmation",
+      "badge": "CONFIRM",
+      "script": "\"Your payment went through! Your confirmation number for your **{{selectedBundle | order}}** is **[Confirmation #]**, and I've emailed your receipt and activation guide.\"",
+      "buttons": [
+        { "label": "Wrap Up Call", "target": "endCall", "style": "btn-primary" }
+      ]
+    },
+    {
+      "id": "endCall",
+      "type": "step",
+      "title": "Wrap Up & Disconnect",
+      "badge": "GOODBYE",
+      "script": "\"Is there anything else I can assist you with today? Thank you so much for choosing us—have a wonderful day!\"",
+      "buttons": [
+        { "label": "Finish & New Call", "target": "reset", "style": "btn-primary" }
+      ]
+    }
+  ]
+}

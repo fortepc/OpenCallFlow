@@ -41,10 +41,35 @@
 
         #main-content { flex: 1; display: flex; flex-direction: column; height: 100%; background-color: var(--a-page); min-width: 0; }
         header { background-color: var(--a-panel); padding: 15px 30px; border-bottom: 1px solid var(--a-border); }
-        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+        .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex-wrap: wrap; }
         .logo-text { font-size: 1.2rem; font-weight: 800; color: var(--a-brand); }
+        .active-flow-pill { display: none; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--a-subtle-surface); color: var(--a-subtle-text); border: 1px solid var(--a-border); }
+        .active-flow-pill.visible { display: inline-flex; align-items: center; gap: 6px; }
         .theme-toggle { background: var(--a-panel); color: var(--a-text); border: 1px solid var(--a-border); border-radius: 4px; padding: 8px 12px; cursor: pointer; }
         .theme-toggle:hover { border-color: var(--a-brand); }
+
+        .flow-picker { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
+        .flow-picker-header { background: var(--a-panel); border-radius: 8px; padding: 24px 28px; border-left: 4px solid var(--a-brand); box-shadow: 0 4px 15px color-mix(in srgb, var(--a-shadow) 8%, transparent); }
+        .flow-picker-header h1 { margin-bottom: 6px; }
+        .flow-picker-sub { font-size: 0.92rem; color: var(--a-muted); margin-bottom: 14px; }
+        .flow-picker-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .flow-picker-search { flex: 1; min-width: 210px; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--a-input-border); background: var(--a-input-bg); color: var(--a-input-text); font-size: 0.92rem; }
+        .flow-picker-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+        .flow-choice-card { display: flex; flex-direction: column; text-align: left; gap: 8px; padding: 20px; border-radius: 8px; background: var(--a-panel); color: var(--a-text); border: 1px solid var(--a-border); border-left: 4px solid var(--a-brand); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; box-shadow: 0 3px 12px color-mix(in srgb, var(--a-shadow) 6%, transparent); }
+        .flow-choice-card:hover { transform: translateY(-2px); border-color: var(--a-brand); box-shadow: 0 6px 20px color-mix(in srgb, var(--a-shadow) 16%, transparent); }
+        .flow-choice-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; }
+        .flow-cat-badge { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; padding: 3px 8px; border-radius: 999px; background: var(--a-script-bg); color: var(--a-brand); border: 1px solid color-mix(in srgb, var(--a-brand) 28%, transparent); }
+        .flow-key-hint { font-size: 0.72rem; font-weight: 700; color: var(--a-muted); background: var(--a-subtle-surface); border: 1px solid var(--a-border); border-radius: 4px; padding: 1px 6px; font-family: Consolas, monospace; }
+        .flow-choice-title { font-size: 1.08rem; font-weight: 800; color: var(--a-text); }
+        .flow-choice-desc { font-size: 0.86rem; color: var(--a-muted); line-height: 1.45; flex: 1; }
+        .flow-choice-meta { font-size: 0.72rem; color: var(--a-muted); margin-top: 4px; }
+        .history-flow-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--a-script-bg); color: var(--a-brand); border: 1px solid color-mix(in srgb, var(--a-brand) 25%, transparent); margin-bottom: 5px; }
+        .manage-flows-list { display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+        .manage-flow-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--a-border); border-radius: 6px; background: var(--a-subtle-surface); }
+        .manage-flow-info { min-width: 0; }
+        .manage-flow-name { font-weight: 700; font-size: 0.92rem; }
+        .manage-flow-sub { font-size: 0.76rem; color: var(--a-muted); }
 
         .flow-container { flex: 1; padding: 20px 40px 100px 40px; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; align-items: center; }
         .phase-card { background-color: var(--a-panel); border-radius: 8px; box-shadow: 0 4px 15px color-mix(in srgb, var(--a-shadow) 6%, transparent); width: 100%; max-width: 800px; padding: 30px; border-left: 4px solid var(--a-border); transition: border-color 0.3s ease; }
@@ -161,9 +186,10 @@
 
             <div id="sidebar-footer">
                 <button class="hotfix-btn" onclick="showHistory()">📜 View Call History</button>
+                <button class="hotfix-btn" onclick="openManageFlowsModal()">📂 Manage Flows</button>
                 <button class="hotfix-btn" onclick="openHotfixModal()">⚙️ Hotfix Config</button>
                 <button class="hotfix-btn" onclick="exportConfig()">Export Config JSON</button>
-                <label class="hotfix-btn config-import-label">Import Config JSON<input class="config-import-input" type="file" accept="application/json,.json" onchange="importConfigFile(event)"></label>
+                <label class="hotfix-btn config-import-label">Import Config JSON<input class="config-import-input" type="file" accept="application/json,.json" multiple onchange="importConfigFile(event)"></label>
                 <hr class="sidebar-divider">
                 <div class="version-meta">
                     OpenCallFlow Version: <strong>2.0.0</strong><br>
@@ -176,7 +202,13 @@
 
         <main id="main-content">
             <header>
-              <div class="header-brand"><div class="logo-text">OpenCallFlow Assistant</div><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" onclick="toggleTheme()">Dark mode</button></div>
+              <div class="header-brand">
+                <div class="header-left">
+                  <div class="logo-text" id="workspace-title-display">OpenCallFlow Assistant</div>
+                  <span id="active-flow-badge" class="active-flow-pill"></span>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" onclick="toggleTheme()">Dark mode</button>
+              </div>
             </header>
             <div class="flow-container" id="flow-scroll-wrapper"></div>
         </main>
@@ -584,6 +616,19 @@
         let historyPage = 0;
         let modalReturnFocus = null;
         let activeThemeMode = 'light';
+
+        // Phase 2: Sidecar Multi-Flow & Local Flow Library state
+        let workspaceTitle = 'OpenCallFlow Assistant';
+        let sharedResources = null;
+        let manifestIncludeEmbedded = false;
+        let sidecarFlows = [];
+        let localFlows = [];
+        let availableFlows = [];
+        let activeFlowMeta = null;
+        let lastFlowId = null;
+        let isFlowPickerOpen = false;
+        let flowPickerError = '';
+        let flowPickerQuery = '';
 
         const BUTTON_STYLES = ['btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-warning', 'btn-outline'];
         const ALERT_TYPES = ['warning', 'stop', 'info', 'success'];
@@ -1121,7 +1166,367 @@
             modalReturnFocus = null;
         }
 
+        function updateHeaderContext() {
+            const titleEl = document.getElementById('workspace-title-display');
+            if (titleEl) titleEl.textContent = workspaceTitle || 'OpenCallFlow Assistant';
+            const badgeEl = document.getElementById('active-flow-badge');
+            if (!badgeEl) return;
+            if (!isFlowPickerOpen && activeFlowMeta && (availableFlows.length > 1 || activeFlowMeta.name !== 'Default Call Flow')) {
+              badgeEl.textContent = activeFlowMeta.name;
+              badgeEl.classList.add('visible');
+            } else {
+              badgeEl.textContent = '';
+              badgeEl.classList.remove('visible');
+            }
+        }
+
+        function mergeWithSharedResources(rawConfig) {
+            const config = JSON.parse(JSON.stringify(rawConfig));
+            if (!config.theme) {
+              config.theme = JSON.parse(JSON.stringify(sharedResources?.theme || DEFAULT_APP_CONFIG.theme));
+            }
+            const sharedPanic = Array.isArray(sharedResources?.panicButtons) ? sharedResources.panicButtons : [];
+            if (sharedPanic.length) {
+              const flowPanic = Array.isArray(config.panicButtons) ? config.panicButtons : [];
+              const flowById = new Map(flowPanic.map(item => [item.id, item]));
+              const merged = [];
+              const seen = new Set();
+              sharedPanic.forEach(item => {
+                const chosen = flowById.has(item.id) ? flowById.get(item.id) : item;
+                merged.push(JSON.parse(JSON.stringify(chosen)));
+                seen.add(item.id);
+              });
+              flowPanic.forEach(item => {
+                if (!seen.has(item.id)) merged.push(JSON.parse(JSON.stringify(item)));
+              });
+              config.panicButtons = merged;
+            }
+            return config;
+        }
+
+        function loadLocalFlowsFromStorage() {
+            try {
+              const raw = JSON.parse(storageGet('localFlows') || '[]');
+              if (!Array.isArray(raw)) return [];
+              return raw.filter(item => item && typeof item.id === 'string' && typeof item.name === 'string' && item.config && typeof item.config === 'object')
+                .map(item => ({
+                  id: item.id,
+                  name: item.name,
+                  category: item.category || 'Local',
+                  description: item.description || '',
+                  config: item.config,
+                  source: 'local'
+                }));
+            } catch (error) {
+              return [];
+            }
+        }
+
+        function saveLocalFlowsToStorage() {
+            storageSet('localFlows', JSON.stringify(localFlows.map(item => ({
+              id: item.id,
+              name: item.name,
+              category: item.category,
+              description: item.description,
+              config: item.config
+            }))));
+        }
+
+        function getEmbeddedFlowEntry() {
+            const savedSingle = storageGet('appConfig');
+            let baseConfig = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
+            let name = baseConfig.flowMeta?.name || 'Retail Bundle Sales (Built-In)';
+            let category = baseConfig.flowMeta?.category || 'Built-In';
+            let description = baseConfig.flowMeta?.description || 'Built-in retail sales flow with Internet + Phone bundle routing.';
+            let source = 'embedded';
+            if (savedSingle && !sidecarFlows.length) {
+              try {
+                const parsed = normalizeConfig(JSON.parse(savedSingle));
+                validateConfig(parsed);
+                baseConfig = parsed;
+                name = parsed.flowMeta?.name || 'Custom Saved Flow';
+                category = parsed.flowMeta?.category || 'Custom';
+                description = parsed.flowMeta?.description || 'Locally saved single-flow configuration.';
+                source = 'local';
+              } catch (error) {
+                console.error('Saved configuration is invalid; using the embedded default.', error);
+              }
+            }
+            return {
+              id: baseConfig.flowMeta?.id || 'embedded-default',
+              name,
+              category,
+              description,
+              config: baseConfig,
+              source
+            };
+        }
+
+        function rebuildAvailableFlows() {
+            const list = [];
+            const seenIds = new Set();
+            const addUnique = entry => {
+              if (!entry || !entry.id || seenIds.has(entry.id)) return;
+              seenIds.add(entry.id);
+              list.push(entry);
+            };
+            if (sidecarFlows.length > 0) {
+              sidecarFlows.forEach(addUnique);
+              if (manifestIncludeEmbedded) addUnique(getEmbeddedFlowEntry());
+              localFlows.forEach(addUnique);
+            } else if (localFlows.length > 0) {
+              addUnique(getEmbeddedFlowEntry());
+              localFlows.forEach(addUnique);
+            } else {
+              addUnique(getEmbeddedFlowEntry());
+            }
+            availableFlows = list;
+        }
+
+        async function discoverSidecarWorkspace() {
+            const protocol = window.location?.protocol || '';
+            if (protocol !== 'http:' && protocol !== 'https:') return;
+            if (typeof fetch !== 'function') return;
+            try {
+              const res = await fetch('./flows/manifest.json', { cache: 'no-store' });
+              if (!res.ok) return;
+              const manifest = await res.json();
+              if (!manifest || !Array.isArray(manifest.flows) || !manifest.flows.length) return;
+              if (typeof manifest.title === 'string' && manifest.title.trim()) {
+                workspaceTitle = manifest.title.trim();
+              }
+              manifestIncludeEmbedded = manifest.includeEmbeddedFlow === true;
+
+              if (typeof manifest.sharedResources === 'string' && manifest.sharedResources.trim()) {
+                try {
+                  const sharedUrl = new URL(manifest.sharedResources, new URL('./flows/', window.location.href)).href;
+                  const sharedRes = await fetch(sharedUrl, { cache: 'no-store' });
+                  if (sharedRes.ok) {
+                    const parsedShared = await sharedRes.json();
+                    if (parsedShared && typeof parsedShared === 'object') sharedResources = parsedShared;
+                  }
+                } catch (sharedErr) {
+                  console.warn('Could not load shared resources:', sharedErr);
+                }
+              }
+
+              sidecarFlows = manifest.flows
+                .filter(f => f && typeof f.id === 'string' && typeof f.file === 'string')
+                .map(f => ({
+                  id: f.id,
+                  name: typeof f.name === 'string' && f.name.trim() ? f.name.trim() : f.id,
+                  category: typeof f.category === 'string' && f.category.trim() ? f.category.trim() : 'Flow',
+                  description: typeof f.description === 'string' ? f.description : '',
+                  file: f.file,
+                  source: 'sidecar',
+                  cachedConfig: null
+                }));
+            } catch (error) {
+              // Silent fallback to embedded standalone mode when flows/manifest.json is absent
+              sidecarFlows = [];
+            }
+        }
+
+        async function loadFlowConfigForEntry(entry) {
+            if (!entry) throw new Error('Flow entry not found.');
+            if (entry.source === 'sidecar') {
+              if (!entry.cachedConfig) {
+                const flowUrl = new URL(entry.file, new URL('./flows/', window.location.href)).href;
+                const res = await fetch(flowUrl, { cache: 'no-store' });
+                if (!res.ok) throw new Error(`Unable to fetch "${entry.file}" (HTTP ${res.status}).`);
+                const raw = await res.json();
+                const merged = mergeWithSharedResources(raw);
+                const normalized = normalizeConfig(merged);
+                validateConfig(normalized);
+                entry.cachedConfig = normalized;
+              }
+              return JSON.parse(JSON.stringify(entry.cachedConfig));
+            }
+            const merged = mergeWithSharedResources(entry.config);
+            const normalized = normalizeConfig(merged);
+            validateConfig(normalized);
+            return normalized;
+        }
+
+        async function selectFlow(flowId) {
+            const entry = availableFlows.find(f => f.id === flowId);
+            if (!entry) return;
+            flowPickerError = '';
+            try {
+              const config = await loadFlowConfigForEntry(entry);
+              appConfig = config;
+              activeFlowMeta = { id: entry.id, name: entry.name, category: entry.category, source: entry.source };
+              lastFlowId = entry.id;
+              isFlowPickerOpen = false;
+              const preference = storageGet('themeMode');
+              applyTheme(['light', 'dark'].includes(preference) ? preference : appConfig.theme.defaultMode);
+              initSidebar();
+              updateHeaderContext();
+              initFlow();
+            } catch (error) {
+              flowPickerError = `Could not load "${entry.name}": ${error.message}`;
+              if (availableFlows.length > 1) {
+                showFlowPicker();
+              } else {
+                alert(flowPickerError);
+              }
+            }
+        }
+
+        function getFilteredPickerFlows() {
+            const q = (flowPickerQuery || '').trim().toLowerCase();
+            if (!q) return availableFlows;
+            return availableFlows.filter(f =>
+              `${f.name} ${f.category} ${f.description}`.toLowerCase().includes(q)
+            );
+        }
+
+        function showFlowPicker() {
+            isFlowPickerOpen = true;
+            currentPath = [];
+            flowVars = {};
+            updateHeaderContext();
+
+            // Keep shared/default panic buttons usable even while picking a flow
+            if (sharedResources?.panicButtons?.length) {
+              appConfig = normalizeConfig(mergeWithSharedResources({
+                ...DEFAULT_APP_CONFIG,
+                panicButtons: sharedResources.panicButtons
+              }));
+              initSidebar();
+            }
+
+            const wrapper = document.getElementById('flow-scroll-wrapper');
+            wrapper.innerHTML = '';
+
+            const picker = document.createElement('div');
+            picker.className = 'flow-picker';
+
+            const header = document.createElement('div');
+            header.className = 'flow-picker-header';
+
+            const heading = document.createElement('h1');
+            heading.append(document.createTextNode('Start a New Call '));
+            const countBadge = document.createElement('span');
+            countBadge.className = 'step-badge';
+            countBadge.textContent = `${availableFlows.length} Flows`;
+            heading.appendChild(countBadge);
+            header.appendChild(heading);
+
+            const sub = document.createElement('p');
+            sub.className = 'flow-picker-sub';
+            sub.textContent = 'Choose which call flow to launch (or press 1–9 on your keyboard).';
+            header.appendChild(sub);
+
+            if (flowPickerError) {
+              const err = document.createElement('div');
+              err.className = 'alert-banner stop';
+              err.textContent = flowPickerError;
+              header.appendChild(err);
+            }
+
+            const toolbar = document.createElement('div');
+            toolbar.className = 'flow-picker-toolbar';
+
+            const search = document.createElement('input');
+            search.type = 'search';
+            search.id = 'flow-picker-search';
+            search.className = 'flow-picker-search';
+            search.placeholder = 'Filter flows by name, category, or description...';
+            search.setAttribute('aria-label', 'Filter call flows');
+            search.value = flowPickerQuery;
+            search.addEventListener('input', event => {
+              flowPickerQuery = event.target.value;
+              renderFlowPickerGrid(grid);
+            });
+            toolbar.appendChild(search);
+
+            if (lastFlowId) {
+              const lastEntry = availableFlows.find(f => f.id === lastFlowId);
+              if (lastEntry) {
+                const restartBtn = document.createElement('button');
+                restartBtn.type = 'button';
+                restartBtn.className = 'btn btn-outline';
+                restartBtn.textContent = `↺ Restart: ${lastEntry.name}`;
+                restartBtn.addEventListener('click', () => selectFlow(lastEntry.id));
+                toolbar.appendChild(restartBtn);
+              }
+            }
+
+            header.appendChild(toolbar);
+            picker.appendChild(header);
+
+            const grid = document.createElement('div');
+            grid.id = 'flow-picker-grid';
+            grid.className = 'flow-picker-grid';
+            renderFlowPickerGrid(grid);
+            picker.appendChild(grid);
+
+            wrapper.appendChild(picker);
+        }
+
+        function renderFlowPickerGrid(grid) {
+            if (!grid) return;
+            grid.replaceChildren();
+            const items = getFilteredPickerFlows();
+            if (!items.length) {
+              const empty = document.createElement('div');
+              empty.className = 'phase-card';
+              empty.textContent = 'No flows match your search.';
+              grid.appendChild(empty);
+              return;
+            }
+            const sourceLabels = { sidecar: 'Sidecar (flows/)', local: 'Local Library', embedded: 'Built-In Default' };
+            items.forEach((flow, idx) => {
+              const card = document.createElement('button');
+              card.type = 'button';
+              card.className = 'flow-choice-card';
+              card.dataset.flowId = flow.id;
+
+              const top = document.createElement('div');
+              top.className = 'flow-choice-top';
+              const cat = document.createElement('span');
+              cat.className = 'flow-cat-badge';
+              cat.textContent = flow.category || 'Flow';
+              top.appendChild(cat);
+              if (idx < 9) {
+                const hint = document.createElement('span');
+                hint.className = 'flow-key-hint';
+                hint.textContent = String(idx + 1);
+                top.appendChild(hint);
+              }
+
+              const title = document.createElement('div');
+              title.className = 'flow-choice-title';
+              title.textContent = flow.name;
+
+              const desc = document.createElement('div');
+              desc.className = 'flow-choice-desc';
+              desc.textContent = flow.description || 'Start this call flow.';
+
+              const meta = document.createElement('div');
+              meta.className = 'flow-choice-meta';
+              meta.textContent = sourceLabels[flow.source] || flow.source;
+
+              card.append(top, title, desc, meta);
+              card.addEventListener('click', () => selectFlow(flow.id));
+              grid.appendChild(card);
+            });
+        }
+
+        async function startCallEntry() {
+            if (availableFlows.length > 1) {
+              flowPickerQuery = '';
+              showFlowPicker();
+            } else if (availableFlows.length === 1) {
+              await selectFlow(availableFlows[0].id);
+            } else {
+              initFlow();
+            }
+        }
+
         function initFlow() {
+            isFlowPickerOpen = false;
             flowMap = Object.fromEntries(appConfig.steps.map(s => [s.id, s]));
             initVars();
             instanceCounter = 0;
@@ -1133,6 +1538,7 @@
               varsSnapshot: cloneVars(flowVars),
               routedVia: []
             }];
+            updateHeaderContext();
             document.getElementById('flow-scroll-wrapper').innerHTML = '';
             renderNode('step_1', 0, []);
         }
@@ -1147,7 +1553,7 @@
         }
 
         function resetCall() {
-            if (currentPath.length > 0) {
+            if (!isFlowPickerOpen && currentPath.length > 0) {
               const cleanPath = currentPath.map(step => ({
                 id: step.id,
                 title: step.title,
@@ -1158,11 +1564,13 @@
               const hasVars = Object.keys(flowVars).length > 0;
               saveToHistory({
                 timestamp: new Date().toLocaleString(),
+                ...(activeFlowMeta ? { flowId: activeFlowMeta.id, flowName: activeFlowMeta.name } : {}),
                 path: cleanPath,
                 ...(hasVars ? { variables: cloneVars(flowVars) } : {})
               });
             }
-            initFlow();
+            if (activeFlowMeta) lastFlowId = activeFlowMeta.id;
+            startCallEntry();
         }
 
         function renderSwitchRoutePill(hops, instanceIndex) {
@@ -1358,9 +1766,10 @@
                     ? `<div class="history-vars">${varEntries.map(([k, v]) => `<span class="history-var-chip">${escapeHtml(k)}=${escapeHtml(formatVarDisplay(v))}</span>`).join('')}</div>`
                     : '';
 
+                  const flowBadgeHtml = h.flowName ? `<div class="history-flow-badge">${escapeHtml(h.flowName)}</div><br>` : '';
                   return `<tr>
                     <td>${escapeHtml(h.timestamp)}</td>
-                    <td>${pathHtml}${varsHtml}</td>
+                    <td>${flowBadgeHtml}${pathHtml}${varsHtml}</td>
                     <td><button class="btn btn-danger" style="padding: 5px 10px;" onclick="deleteHistoryItem(${start + i})">Delete</button></td>
                   </tr>`;
                 }).join('') + `</tbody></table>`;
@@ -1443,6 +1852,113 @@
             }
         }
 
+        function openManageFlowsModal() {
+          const sourceLabels = { sidecar: 'Sidecar (flows/)', local: 'Local Library', embedded: 'Built-In Default' };
+          const rowsHtml = availableFlows.map(flow => `
+            <div class="manage-flow-row">
+              <div class="manage-flow-info">
+                <div class="manage-flow-name">${escapeHtml(flow.name)}</div>
+                <div class="manage-flow-sub">${escapeHtml(flow.category || 'Flow')} · ${escapeHtml(sourceLabels[flow.source] || flow.source)}</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-shrink:0;">
+                <button class="btn btn-primary" style="padding:5px 10px; font-size:0.8rem;" onclick="closeModal(); selectFlow('${escapeHtml(flow.id)}')">Start</button>
+                ${flow.source === 'local' && localFlows.some(lf => lf.id === flow.id)
+                  ? `<button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="removeLocalFlow('${escapeHtml(flow.id)}')">Remove</button>`
+                  : ''}
+              </div>
+            </div>`).join('');
+
+          const html = `
+            <p style="font-size:0.88rem; color:var(--a-muted); line-height:1.45;">
+              ${sidecarFlows.length ? 'Sidecar flows detected from <code>flows/manifest.json</code>.' : 'Running in standalone mode. Add one or more flow JSON files below to enable the New Call flow picker offline.'}
+            </p>
+            <div class="manage-flows-list">${rowsHtml}</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <label class="btn btn-primary" style="cursor:pointer; margin:0;">
+                + Add Flow JSON(s) to Library
+                <input type="file" accept="application/json,.json" multiple style="display:none;" onchange="addFilesToLocalLibrary(event)">
+              </label>
+              ${localFlows.length ? '<button class="btn btn-danger" onclick="clearLocalFlows()">Clear Local Library</button>' : ''}
+            </div>`;
+          renderModal('Manage Call Flows', html, true);
+        }
+
+        function upsertLocalFlow(rawConfig, fallbackName = 'Imported Flow') {
+          const merged = mergeWithSharedResources(rawConfig);
+          const normalized = normalizeConfig(merged);
+          validateConfig(normalized);
+          const name = normalized.flowMeta?.name || fallbackName.replace(/\.json$/i, '') || 'Imported Flow';
+          const id = normalized.flowMeta?.id || ('local-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'flow');
+          const entry = {
+            id,
+            name,
+            category: normalized.flowMeta?.category || 'Local',
+            description: normalized.flowMeta?.description || 'Imported local call flow.',
+            config: normalized,
+            source: 'local'
+          };
+          const existingIdx = localFlows.findIndex(f => f.id === id);
+          if (existingIdx !== -1) localFlows[existingIdx] = entry;
+          else localFlows.push(entry);
+          return entry;
+        }
+
+        async function addFilesToLocalLibrary(event) {
+          const files = Array.from(event.target.files || []);
+          if (!files.length) return;
+          const errors = [];
+          let addedCount = 0;
+          for (const file of files) {
+            try {
+              const text = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error('Could not read file.'));
+                reader.readAsText(file);
+              });
+              upsertLocalFlow(JSON.parse(text), file.name);
+              addedCount++;
+            } catch (err) {
+              errors.push(`${file.name}: ${err.message}`);
+            }
+          }
+          event.target.value = '';
+          if (addedCount > 0) {
+            saveLocalFlowsToStorage();
+            rebuildAvailableFlows();
+          }
+          if (errors.length) {
+            alert('Some files could not be imported:\n' + errors.join('\n'));
+          }
+          if (document.getElementById('modal-overlay').style.display === 'flex') {
+            openManageFlowsModal();
+          }
+          if (addedCount > 0 && availableFlows.length > 1) {
+            showFlowPicker();
+          }
+        }
+
+        function removeLocalFlow(flowId) {
+          localFlows = localFlows.filter(f => f.id !== flowId);
+          saveLocalFlowsToStorage();
+          rebuildAvailableFlows();
+          openManageFlowsModal();
+          if (availableFlows.length === 1) {
+            selectFlow(availableFlows[0].id);
+          } else if (isFlowPickerOpen) {
+            showFlowPicker();
+          }
+        }
+
+        function clearLocalFlows() {
+          if (!confirm('Remove all flows from your local Flow Library?')) return;
+          localFlows = [];
+          storageRemove('localFlows');
+          rebuildAvailableFlows();
+          closeModal();
+          startCallEntry();
+        }
+
         function openHotfixModal() {
           renderModal('System Hotfix', `<textarea id="hotfix-input">${escapeHtml(JSON.stringify(appConfig, null, 2))}</textarea><div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;"><button class="btn btn-primary" onclick="applyHotfix()">Apply</button><button class="btn btn-outline" onclick="resetToEmbeddedConfig()">Restore Built-In Default</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>`);
         }
@@ -1453,6 +1969,8 @@
           const fresh = normalizeConfig(JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG)));
           validateConfig(fresh);
           appConfig = fresh;
+          activeFlowMeta = { id: 'embedded-default', name: 'Retail Bundle Sales (Built-In)', category: 'Built-In', source: 'embedded' };
+          rebuildAvailableFlows();
           const preference = storageGet('themeMode');
           applyTheme(['light', 'dark'].includes(preference) ? preference : appConfig.theme.defaultMode);
           initSidebar();
@@ -1461,10 +1979,17 @@
         }
 
         function installConfig(config) {
-          const normalized = normalizeConfig(config);
+          const normalized = normalizeConfig(mergeWithSharedResources(config));
           validateConfig(normalized);
           appConfig = normalized;
           storageSet('appConfig', JSON.stringify(appConfig));
+          activeFlowMeta = {
+            id: normalized.flowMeta?.id || 'custom-single',
+            name: normalized.flowMeta?.name || 'Custom Saved Flow',
+            category: normalized.flowMeta?.category || 'Custom',
+            source: 'local'
+          };
+          rebuildAvailableFlows();
           const preference = storageGet('themeMode');
           applyTheme(['light', 'dark'].includes(preference) ? preference : appConfig.theme.defaultMode);
           initSidebar();
@@ -1491,8 +2016,13 @@
         }
 
         function importConfigFile(event) {
-          const file = event.target.files[0];
-          if (!file) return;
+          const files = Array.from(event.target.files || []);
+          if (!files.length) return;
+          if (files.length > 1 || localFlows.length > 0 || sidecarFlows.length > 0) {
+            addFilesToLocalLibrary(event);
+            return;
+          }
+          const file = files[0];
           const reader = new FileReader();
           reader.onload = () => {
             try { installConfig(JSON.parse(reader.result)); }
@@ -1504,48 +2034,59 @@
 
         document.addEventListener('keydown', event => {
           const overlay = document.getElementById('modal-overlay');
-          if (overlay.style.display !== 'flex') return;
-          if (event.key === 'Escape') {
-            closeModal();
+          if (overlay.style.display === 'flex') {
+            if (event.key === 'Escape') {
+              closeModal();
+              return;
+            }
+            if (event.key !== 'Tab') return;
+            const modal = overlay.querySelector('.modal-content');
+            const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled])')]
+              .filter(element => element.getClientRects().length > 0);
+            if (!focusable.length) {
+              event.preventDefault();
+              modal.focus();
+              return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+              event.preventDefault();
+              last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first.focus();
+            }
             return;
           }
-          if (event.key !== 'Tab') return;
-          const modal = overlay.querySelector('.modal-content');
-          const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled])')]
-            .filter(element => element.getClientRects().length > 0);
-          if (!focusable.length) {
-            event.preventDefault();
-            modal.focus();
-            return;
-          }
-          const first = focusable[0];
-          const last = focusable[focusable.length - 1];
-          if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
+
+          // Number keys 1-9 launch visible flows when Flow Picker is active
+          if (isFlowPickerOpen && /^[1-9]$/.test(event.key) && !event.ctrlKey && !event.altKey && !event.metaKey) {
+            const tag = event.target?.tagName;
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            const items = getFilteredPickerFlows();
+            const chosen = items[Number(event.key) - 1];
+            if (chosen) {
+              event.preventDefault();
+              selectFlow(chosen.id);
+            }
           }
         });
 
-        window.onload = () => {
-          const savedConfig = storageGet('appConfig');
-          if (savedConfig) {
-            try {
-              const parsed = normalizeConfig(JSON.parse(savedConfig));
-              validateConfig(parsed);
-              appConfig = parsed;
-            } catch (error) {
-              console.error('Saved configuration is invalid; using the embedded default.', error);
-            }
-          }
+        window.onload = async () => {
+          localFlows = loadLocalFlowsFromStorage();
+          await discoverSidecarWorkspace();
+          rebuildAvailableFlows();
+
+          const initialTheme = sharedResources?.theme || appConfig.theme;
+          if (initialTheme) appConfig.theme = JSON.parse(JSON.stringify(initialTheme));
           appConfig = normalizeConfig(appConfig);
           validateConfig(appConfig);
           const preference = storageGet('themeMode');
           applyTheme(['light', 'dark'].includes(preference) ? preference : appConfig.theme.defaultMode);
           initSidebar();
-          initFlow();
+          updateHeaderContext();
+          await startCallEntry();
         };
     </script>
 </body>

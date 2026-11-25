@@ -1,0 +1,215 @@
+{
+  "version": "2.0.0",
+  "lastUpdated": "2026-11-25",
+  "schemaVersion": 3,
+  "flowMeta": {
+    "id": "order-support-returns",
+    "name": "Order Support, Billing & Returns",
+    "category": "Support",
+    "description": "Order status, shipping issues, 14-day refund eligibility switch, and account credit retention."
+  },
+  "variables": [
+    { "name": "issueType", "label": "Issue Type", "type": "select", "options": ["Order Status", "Return / Refund", "Billing Question"], "default": "" },
+    { "name": "within14Days", "label": "Within 14-Day Window", "type": "boolean", "default": false },
+    { "name": "resolutionOutcome", "label": "Resolution", "type": "text", "default": "" }
+  ],
+  "panicButtons": [
+    {
+      "id": "shipping_lookup",
+      "type": "reference",
+      "label": "📦 Shipping & Tracking SLA",
+      "content": "- **Standard Ground:** 3–5 business days after warehouse scan.\n- **Lost in Transit:** File carrier claim after 48 hours without scan movement and offer replacement shipment."
+    }
+  ],
+  "steps": [
+    {
+      "id": "step_1",
+      "type": "step",
+      "title": "Support Greeting & Verification",
+      "badge": "START",
+      "script": "\"Thank you for calling customer support! My name is **[Agent Name]**. May I get your name and order or account number so I can pull up your details right away?\"",
+      "note": "Verify account holder name and either email address or last 4 digits of phone number before making account changes.",
+      "buttons": [
+        {
+          "label": "Order Status / Shipping",
+          "target": "orderStatusCheck",
+          "style": "btn-primary",
+          "setVariables": [
+            { "var": "issueType", "op": "set", "value": "Order Status" }
+          ]
+        },
+        {
+          "label": "Return / Refund Request",
+          "target": "checkReturnWindow",
+          "style": "btn-warning",
+          "setVariables": [
+            { "var": "issueType", "op": "set", "value": "Return / Refund" }
+          ]
+        },
+        {
+          "label": "Billing Question",
+          "target": "billingReview",
+          "style": "btn-secondary",
+          "setVariables": [
+            { "var": "issueType", "op": "set", "value": "Billing Question" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orderStatusCheck",
+      "type": "step",
+      "title": "Review Order & Tracking",
+      "badge": "SHIPPING",
+      "script": "\"I have your order pulled up right here. Let me check the latest carrier scan and estimated delivery window for you.\"",
+      "note": "If tracking has been stalled > 48 hours, check the Shipping & Tracking SLA reference in the sidebar.",
+      "buttons": [
+        {
+          "label": "Delivered / Tracking Provided",
+          "target": "wrapUpSupport",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "resolutionOutcome", "op": "set", "value": "Tracking confirmed" }
+          ]
+        },
+        {
+          "label": "Customer Wants Return Instead",
+          "target": "checkReturnWindow",
+          "style": "btn-warning",
+          "setVariables": [
+            { "var": "issueType", "op": "set", "value": "Return / Refund" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "billingReview",
+      "type": "step",
+      "title": "Billing Breakdown & Clarification",
+      "badge": "BILLING",
+      "script": "\"Let's walk through your statement line by line together so every charge and promo credit is 100% clear.\"",
+      "buttons": [
+        {
+          "label": "Billing Clarified / Credit Applied",
+          "target": "wrapUpSupport",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "resolutionOutcome", "op": "set", "value": "Billing resolved" }
+          ]
+        },
+        {
+          "label": "Requests Refund",
+          "target": "checkReturnWindow",
+          "style": "btn-warning"
+        }
+      ]
+    },
+    {
+      "id": "checkReturnWindow",
+      "type": "step",
+      "title": "Verify 14-Day Return Eligibility",
+      "badge": "POLICY CHECK",
+      "alert_type": "info",
+      "alert_text": "Check the original delivery/activation date in the order system before quoting refund options.",
+      "script": "\"I'd be happy to look into your **{{issueType | return}}** request right away. Let me check the purchase and delivery date on your order to see all available options.\"",
+      "buttons": [
+        {
+          "label": "Within 14 Days",
+          "target": "switch_refund_eligibility",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "within14Days", "op": "set", "value": true }
+          ]
+        },
+        {
+          "label": "Over 14 Days",
+          "target": "switch_refund_eligibility",
+          "style": "btn-warning",
+          "setVariables": [
+            { "var": "within14Days", "op": "set", "value": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "switch_refund_eligibility",
+      "type": "switch",
+      "title": "Refund Policy Eligibility",
+      "cases": [
+        {
+          "label": "Eligible for Full Refund (≤ 14 days)",
+          "match": "all",
+          "conditions": [
+            { "var": "within14Days", "operator": "is_true" }
+          ],
+          "target": "processFullRefund"
+        }
+      ],
+      "defaultTarget": "offerStoreCredit"
+    },
+    {
+      "id": "processFullRefund",
+      "type": "step",
+      "title": "Process Return or Exchange",
+      "badge": "REFUND",
+      "alert_type": "success",
+      "alert_text": "Order qualifies for a full refund to the original payment method or a free exchange.",
+      "script": "\"Good news—your order is within our 14-day return window! Would you prefer a quick replacement/exchange, or a full refund back to your original payment method once the return label scans?\"",
+      "buttons": [
+        {
+          "label": "Processed Full Refund",
+          "target": "wrapUpSupport",
+          "style": "btn-primary",
+          "setVariables": [
+            { "var": "resolutionOutcome", "op": "set", "value": "Full refund issued" }
+          ]
+        },
+        {
+          "label": "Processed Exchange",
+          "target": "wrapUpSupport",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "resolutionOutcome", "op": "set", "value": "Exchange created" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offerStoreCredit",
+      "type": "step",
+      "title": "Outside 14-Day Window — Account Credit",
+      "badge": "RETENTION",
+      "alert_type": "warning",
+      "alert_text": "Outside 14-day cash refund window. Offer account credit or plan adjustment.",
+      "script": "\"Because this order is past our 14-day refund window, I'm unable to reverse the original payment—however, I *can* offer you an **account credit** or help adjust your plan so you still get full value. Would that work for you?\"",
+      "buttons": [
+        {
+          "label": "Accepted Account Credit",
+          "target": "wrapUpSupport",
+          "style": "btn-success",
+          "setVariables": [
+            { "var": "resolutionOutcome", "op": "set", "value": "Account credit accepted" }
+          ]
+        },
+        {
+          "label": "Escalated to Supervisor",
+          "target": "wrapUpSupport",
+          "style": "btn-danger",
+          "setVariables": [
+            { "var": "resolutionOutcome", "op": "set", "value": "Escalated to supervisor" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrapUpSupport",
+      "type": "step",
+      "title": "Confirm Resolution & Wrap Up",
+      "badge": "WRAP UP",
+      "script": "\"To recap, we handled your **{{issueType | support request}}** with **{{resolutionOutcome | your requested update}}**, and I've sent a confirmation email for your records. Is there anything else I can help with today?\"",
+      "buttons": [
+        { "label": "Finish & New Call", "target": "reset", "style": "btn-primary" }
+      ]
+    }
+  ]
+}

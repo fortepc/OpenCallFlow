@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "title": "Virtual Retail Call Center",
+  "sharedResources": "shared-resources.json",
+  "includeEmbeddedFlow": false,
+  "flows": [
+    {
+      "id": "retail-bundle-sales",
+      "name": "Inbound Retail & Bundle Sales",
+      "category": "Sales",
+      "description": "New & existing customer Internet, Phone, and Bundle sales with automatic pending add-on routing.",
+      "file": "retail-bundle-sales.json"
+    },
+    {
+      "id": "order-support-returns",
+      "name": "Order Support, Billing & Returns",
+      "category": "Support",
+      "description": "Order status, shipping issues, 14-day refund eligibility switch, and account credit retention.",
+      "file": "order-support-returns.json"
+    }
+  ]
+}
