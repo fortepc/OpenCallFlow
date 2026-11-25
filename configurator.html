@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCallFlow Configurator</title>
+    <style>
+        :root {
+            --m-ink:#1d292b; --m-muted:#687578; --m-paper:#f2f4f1; --m-panel:#ffffff; --m-line:#d7dfdc;
+            --m-accent:#087e78; --m-accent-hover:#075b58; --m-coral:#c35443; --m-gold:#d49a33; --m-sidebar:#192426;
+            --m-sidebar-text:#f4f6f2; --m-sidebar-muted:#98a7a5; --m-brand-ring:#7ed0ba; --m-brand-mark:#a4e1ce;
+            --m-nav-hover:#263638; --m-nav-active:#d4eee5; --m-nav-active-text:#173c38;
+            --m-control-bg:#ffffff; --m-control-border:#cbd5d2; --m-label:#536164; --m-focus:#9ed5c6; --m-row:#e8eeeb;
+            --m-danger-bg:#fff0ed; --m-danger-text:#a33c30; --m-danger-border:#edc2ba; --m-pre-bg:#e8eeeb;
+            --m-canvas-bg:#e8eeeb; --m-canvas-dot:#bdcbc6; --m-canvas-border:#cbd5d1; --m-canvas-boundary:#94a49e;
+            --m-node-bg:#ffffff; --m-node-border:#b9c9c4; --m-node-shadow:#233a35; --m-selected-glow:#087e78;
+            --m-node-divider:#e4ebe8; --m-node-id:#5f6e70; --m-chip-bg:#dff1e9; --m-chip-text:#155e53;
+            --m-entry-chip-bg:#f9e6bf; --m-entry-chip-text:#78500e; --m-node-muted:#71807e; --m-output-border:#f0f3f1;
+            --m-output-target:#71807e; --m-port-bg:#ffffff; --m-port-hover:#80cbb2; --m-reset-bg:#fff5f2;
+            --m-reset-border:#d6a19a; --m-reset-text:#762f28; --m-reset-caption:#9b645c; --m-reset-symbol-border:#e7b6ac;
+            --m-edge:#087e78; --m-edge-secondary:#71817d; --m-edge-label-bg:#e8eeeb; --m-edge-label-text:#314342;
+            --m-inspector-bg:#ffffff; --m-button-item-bg:#f7f9f7; --m-button-item-border:#e0e7e3; --m-button-meta:#64716e;
+            --m-mini-button-border:#d5dfda; --m-mini-button-text:#455451; --m-warning-bg:#fff6e8;
+            --m-warning-border:#edc7a2; --m-warning-text:#78500e;
+        }
+        * { box-sizing: border-box; }
+        body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: var(--m-ink); background: var(--m-paper); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        button, input, textarea, select { font: inherit; }
+        button { cursor: pointer; }
+        #sidebar { width: 226px; background: var(--m-sidebar); color: var(--m-sidebar-text); padding: 24px 16px; flex: 0 0 226px; overflow-y: auto; }
+        .brand { display: flex; align-items: center; gap: 10px; margin: 0 8px 30px; }
+        .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border: 2px solid var(--m-brand-ring); border-radius: 50%; color: var(--m-brand-mark); font-size: 15px; font-weight: 800; }
+        .brand h1 { font-size: 15px; line-height: 1.15; margin: 0; letter-spacing: 0; }
+        .nav-caption { color: var(--m-sidebar-muted); font-size: 10px; text-transform: uppercase; margin: 0 10px 10px; letter-spacing: 1px; }
+        .nav-btn { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 10px; margin: 3px 0; background: transparent; color: var(--m-sidebar-text); border: 0; border-radius: 5px; text-align: left; font-size: 13px; }
+        .nav-btn:hover { background: var(--m-nav-hover); color: var(--m-sidebar-text); }
+        .nav-btn.active { background: var(--m-nav-active); color: var(--m-nav-active-text); font-weight: 700; }
+        .nav-glyph { width: 18px; text-align: center; font-size: 16px; line-height: 1; }
+        #main { flex: 1; min-width: 0; padding: 22px 26px 26px; overflow: auto; }
+        .tab-content { min-height: 100%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--m-line); padding-bottom: 13px; }
+        .eyebrow { color: var(--m-accent); font-weight: 800; text-transform: uppercase; font-size: 10px; letter-spacing: 1.1px; margin: 0 0 5px; }
+        h2 { font-size: 23px; margin: 0; letter-spacing: 0; }
+        .section-subtitle { color: var(--m-muted); font-size: 12px; margin: 5px 0 0; }
+        .action { padding: 9px 13px; border-radius: 4px; cursor: pointer; border: 1px solid transparent; font-weight: 700; font-size: 12px; }
+        .btn-add, .btn-primary { background: var(--m-primary-button-bg); color: var(--m-primary-button-text); }
+        .btn-add:hover, .btn-primary:hover { filter: brightness(0.9); }
+        .btn-muted, .btn-secondary { background: var(--m-control-bg); color: var(--m-ink); border-color: var(--m-line); }
+        .btn-muted:hover, .btn-secondary:hover { background: var(--m-row); }
+        .btn-success { background: var(--m-success); color: var(--m-success-text); }
+        .btn-danger { background: var(--m-danger); color: var(--m-danger-button-text); }
+        .btn-warning { background: var(--m-warning); color: var(--m-warning-button-text); }
+        .btn-outline { background: transparent; color: var(--m-accent); border-color: var(--m-accent); }
+        .card { background: var(--m-panel); padding: 20px; border: 1px solid var(--m-line); border-radius: 5px; margin-bottom: 14px; }
+        label { display: block; font-weight: 700; margin: 13px 0 5px; font-size: 11px; color: var(--m-label); }
+        input, textarea, select { width: 100%; padding: 9px 10px; margin-bottom: 3px; border: 1px solid var(--m-control-border); border-radius: 4px; background: var(--m-control-bg); color: var(--m-ink); font-size: 12px; }
+        input:focus, textarea:focus, select:focus { outline: 2px solid var(--m-focus); border-color: var(--m-accent); }
+        textarea { resize: vertical; min-height: 68px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        .row { display: flex; gap: 8px; align-items: center; border-bottom: 1px solid var(--m-row); padding: 8px 0; }
+        .btn-del { background: var(--m-danger-bg); color: var(--m-danger-text); border-color: var(--m-danger-border); }
+        .section-card { max-width: 820px; }
+        pre { background: var(--m-pre-bg); padding: 15px; border-radius: 4px; white-space: pre-wrap; word-break: break-word; font-size: 11px; }
+        #section-steps { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+        .flow-header { flex: 0 0 auto; }
+        .flow-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+        .tool-btn { width: 34px; height: 34px; border: 1px solid var(--m-line); background: var(--m-control-bg); color: var(--m-ink); border-radius: 4px; font-size: 17px; }
+        .tool-btn:hover { border-color: var(--m-accent); color: var(--m-accent-hover); }
+        .graph-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 14px; flex: 1; min-height: 0; }
+        .graph-column { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+        .graph-hint { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; color: var(--m-muted); font-size: 11px; border: 1px solid var(--m-line); border-bottom: 0; background: var(--m-panel); }
+        #connection-status { font-weight: 700; color: var(--m-accent-hover); text-align: right; }
+        #graph-viewport { position: relative; overflow: hidden; flex: 1; min-height: 390px; border: 1px solid var(--m-canvas-border); background-color: var(--m-canvas-bg); background-image: radial-gradient(var(--m-canvas-dot) 0.8px, transparent 0.8px); background-size: 20px 20px; cursor: grab; touch-action: none; }
+        #graph-viewport.panning { cursor: grabbing; }
+        #graph-world { position: absolute; left: 0; top: 0; width: 1100px; height: 700px; transform-origin: 0 0; border: 2px dashed var(--m-canvas-boundary); }
+        #canvas-boundary-label { position: absolute; top: 10px; left: 12px; z-index: 0; color: var(--m-muted); font-size: 9px; font-weight: 800; letter-spacing: 1px; pointer-events: none; }
+        #graph-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+        .graph-node { position: absolute; width: 264px; background: var(--m-node-bg); border: 1px solid var(--m-node-border); border-radius: 5px; box-shadow: 0 5px 14px color-mix(in srgb, var(--m-node-shadow) 12%, transparent); z-index: 1; }
+        .graph-node.switch-node { border-top: 3px solid var(--m-gold); }
+        .graph-node.selected { border: 2px solid var(--m-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m-selected-glow) 12%, transparent), 0 7px 16px color-mix(in srgb, var(--m-node-shadow) 14%, transparent); }
+        .graph-node.switch-node.selected { border-color: var(--m-gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--m-gold) 20%, transparent), 0 7px 16px color-mix(in srgb, var(--m-node-shadow) 14%, transparent); }
+        .node-header { padding: 9px 11px 7px; border-bottom: 1px solid var(--m-node-divider); cursor: grab; touch-action: none; }
+        .node-header:active { cursor: grabbing; }
+        .node-topline { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+        .node-id { color: var(--m-node-id); font: 700 10px/1.2 Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .node-chip { background: var(--m-chip-bg); color: var(--m-chip-text); padding: 3px 6px; border-radius: 3px; font-size: 9px; font-weight: 800; white-space: nowrap; }
+        .node-chip.entry { background: var(--m-entry-chip-bg); color: var(--m-entry-chip-text); }
+        .node-chip.switch-chip { background: var(--m-warning-bg); color: var(--m-warning-text); border: 1px solid var(--m-warning-border); }
+        .node-title { font-weight: 800; font-size: 13px; overflow-wrap: anywhere; }
+        .node-delete { width: 23px; height: 23px; border: 0; background: transparent; color: var(--m-delete-text); font-size: 17px; line-height: 1; border-radius: 3px; }
+        .node-delete:hover { background: var(--m-delete-hover); }
+        .node-badge { height: 25px; padding: 6px 11px 3px; color: var(--m-node-muted); font-size: 10px; border-bottom: 1px solid var(--m-node-divider); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .node-outputs { padding: 3px 0 5px; }
+        .output-row { height: 34px; padding: 0 0 0 11px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1px solid var(--m-output-border); font-size: 10px; }
+        .output-row.default-row { background: color-mix(in srgb, var(--m-row) 55%, transparent); }
+        .output-main { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; }
+        .output-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+        .output-var-pill { flex: 0 0 auto; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 999px; background: var(--m-warning-bg); color: var(--m-warning-text); border: 1px solid var(--m-warning-border); }
+        .output-target { color: var(--m-output-target); font-size: 9px; white-space: nowrap; max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
+        .port { flex: 0 0 15px; width: 15px; height: 15px; padding: 0; border: 2px solid var(--m-accent); border-radius: 50%; background: var(--m-port-bg); z-index: 2; }
+        .switch-node .port { border-color: var(--m-gold); }
+        .port:hover, .port.connecting { background: var(--m-port-hover); box-shadow: 0 0 0 4px color-mix(in srgb, var(--m-accent) 12%, transparent); }
+        .node-input { position: absolute; width: 14px; height: 14px; left: -8px; top: 19px; }
+        .reset-node { position: absolute; width: 174px; min-height: 58px; display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--m-reset-border); border-radius: 5px; color: var(--m-reset-text); background: var(--m-reset-bg); box-shadow: 0 5px 14px color-mix(in srgb, var(--m-node-shadow) 12%, transparent); z-index: 1; cursor: grab; touch-action: none; }
+        .reset-node:active { cursor: grabbing; }
+        .reset-node .node-input { top: 21px; border-color: var(--m-coral); }
+        .reset-symbol { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--m-reset-symbol-border); border-radius: 50%; font-size: 19px; }
+        .reset-title { font-size: 12px; font-weight: 800; }
+        .reset-caption { color: var(--m-reset-caption); font-size: 9px; margin-top: 3px; }
+        .edge-label { font: 700 11px "Trebuchet MS", sans-serif; fill: var(--m-edge-label-text); paint-order: stroke; stroke: var(--m-edge-label-bg); stroke-width: 5px; stroke-linejoin: round; }
+        .inspector { min-height: 0; overflow: auto; background: var(--m-inspector-bg); border: 1px solid var(--m-line); border-radius: 5px; padding: 14px; }
+        .inspector-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--m-line); padding-bottom: 10px; margin-bottom: 4px; }
+        .inspector-head h3 { margin: 0; font-size: 14px; }
+        .inspector-empty { color: var(--m-muted); font-size: 12px; line-height: 1.6; padding: 16px 2px; }
+        .inspector textarea { min-height: 78px; }
+        .button-editor { border-top: 1px solid var(--m-line); margin-top: 12px; padding-top: 4px; }
+        .button-editor-head { display: flex; justify-content: space-between; align-items: center; }
+        .button-editor-head h4 { font-size: 12px; margin: 9px 0 3px; }
+        .button-item { background: var(--m-button-item-bg); border: 1px solid var(--m-button-item-border); border-radius: 4px; padding: 9px; margin-top: 8px; }
+        .button-item-top { display: flex; align-items: center; justify-content: space-between; color: var(--m-button-meta); font-size: 10px; font-weight: 800; margin-bottom: 6px; }
+        .button-actions { display: flex; gap: 3px; }
+        .mini-btn { min-width: 25px; height: 24px; padding: 0 5px; border: 1px solid var(--m-mini-button-border); border-radius: 3px; color: var(--m-mini-button-text); background: var(--m-control-bg); font-size: 11px; font-weight: 700; }
+        .mini-btn:hover { border-color: var(--m-accent); color: var(--m-accent-hover); }
+        .mini-btn.danger { color: var(--m-danger-text); }
+        .summary-clickable { cursor: pointer; }
+        .summary-clickable:hover { border-color: var(--m-accent); }
+        .summary-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+        .summary-style-pill { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid transparent; }
+        .summary-target { font-size: 10px; color: var(--m-muted); font-family: Consolas, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .summary-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+        .var-chip { font-size: 10px; font-family: Consolas, monospace; padding: 2px 6px; border-radius: 3px; background: var(--m-row); color: var(--m-ink); border: 1px solid var(--m-line); }
+        .summary-cond-text { font-size: 11px; color: var(--m-muted); line-height: 1.4; margin-top: 3px; }
+        .inspector .action { width: 100%; margin-top: 9px; }
+        .field-note { color: var(--m-field-note); font-size: 10px; margin-top: 3px; line-height: 1.4; }
+        .alert-box { border: 1px solid var(--m-warning-border); background: var(--m-warning-bg); color: var(--m-warning-text); padding: 10px; border-radius: 4px; margin-top: 10px; }
+        .list-card { background: var(--m-panel); padding: 18px; border: 1px solid var(--m-line); border-radius: 5px; margin-bottom: 12px; max-width: 920px; }
+        .var-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--m-row); }
+        .usage-badge { font-size: 11px; color: var(--m-muted); background: var(--m-row); padding: 4px 8px; border-radius: 999px; font-weight: 700; }
+
+        /* Spacious Modal Editor */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 28, 0.58); z-index: 1200; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.open { display: flex; }
+        .modal-dialog { background: var(--m-panel); color: var(--m-ink); border: 1px solid var(--m-line); border-radius: 8px; width: 100%; max-width: 700px; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35); overflow: hidden; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--m-line); background: var(--m-button-item-bg); }
+        .modal-header h3 { margin: 0; font-size: 16px; }
+        .modal-close { width: 30px; height: 30px; border-radius: 4px; border: 1px solid var(--m-line); background: var(--m-control-bg); color: var(--m-ink); font-size: 18px; line-height: 1; }
+        .modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--m-line); background: var(--m-button-item-bg); }
+        .modal-preview-strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--m-line); border-radius: 5px; background: var(--m-button-item-bg); margin-bottom: 12px; }
+        .modal-subhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 18px 0 8px; padding-top: 14px; border-top: 1px solid var(--m-line); flex-wrap: wrap; }
+        .modal-subhead h4 { margin: 0; font-size: 13px; }
+        .modal-subhead-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .modal-rule-list { display: flex; flex-direction: column; gap: 8px; }
+        .modal-rule-row { display: grid; grid-template-columns: minmax(140px, 1.2fr) minmax(125px, 1fr) minmax(130px, 1.1fr) 32px; gap: 8px; align-items: center; padding: 8px; border: 1px solid var(--m-button-item-border); border-radius: 4px; background: var(--m-button-item-bg); }
+        .modal-rule-row.unary { grid-template-columns: minmax(160px, 1.4fr) minmax(150px, 1.2fr) 32px; }
+        .modal-rule-row select, .modal-rule-row input { margin-bottom: 0; }
+        .quick-var-box { margin: 10px 0 12px; padding: 12px; border: 1px dashed var(--m-accent); border-radius: 5px; background: color-mix(in srgb, var(--m-accent) 6%, var(--m-panel)); }
+        .quick-var-box h5 { margin: 0 0 8px; font-size: 12px; color: var(--m-accent); }
+        .quick-var-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+
+        .theme-editor { max-width: 1100px; }
+        .theme-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+        .theme-swatch { display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px; border: 1px solid var(--m-line); background: var(--m-panel); color: var(--m-ink); }
+        .theme-swatch span { width: 18px; height: 18px; border: 1px solid var(--m-line); border-radius: 50%; }
+        .theme-swatch[aria-pressed="true"] { outline: 2px solid var(--m-accent); outline-offset: 1px; }
+        .theme-group summary { cursor: pointer; font-weight: 800; color: var(--m-accent); }
+        .theme-category { border: 1px solid var(--m-line); margin: 14px 0; padding: 12px; }
+        .theme-category legend { font-weight: 700; color: var(--m-muted); }
+        .theme-color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 16px; }
+        .theme-color { margin: 0; }
+        .theme-color-inputs { display: flex; align-items: center; gap: 8px; }
+        .theme-color input[type="color"] { width: 46px; height: 36px; padding: 2px; }
+        .theme-color input[type="text"] { max-width: 115px; font-family: Consolas, monospace; }
+        .agent-theme-preview { display: grid; grid-template-columns: 190px minmax(0, 1fr); grid-template-rows: auto 1fr; max-width: 1100px; min-height: 240px; margin: 14px 0; overflow: hidden; border: 1px solid var(--m-line); background: var(--p-page); color: var(--p-text); }
+        .agent-preview-header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: var(--p-panel); border-bottom: 1px solid var(--p-border); color: var(--p-brand); font-weight: 800; }
+        .agent-preview-header button { color: var(--p-text); background: var(--p-panel); border: 1px solid var(--p-border); padding: 5px 8px; }
+        .agent-preview-sidebar { display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--p-sidebar); color: var(--p-sidebar-text); }
+        .agent-preview-sidebar span { padding: 7px; border: 1px solid var(--p-border); }
+        .agent-preview-card { margin: 12px; padding: 14px; background: var(--p-panel); border: 1px solid var(--p-border); }
+        .agent-preview-card h3 { margin: 0 0 10px; }
+        .agent-preview-script, .agent-preview-alert { padding: 8px; margin: 7px 0; background: var(--p-script-bg); border-left: 3px solid var(--p-script-border); }
+        .agent-preview-alert { background: var(--p-info-bg); color: var(--p-info-text); border-color: var(--p-info-border); }
+        .agent-preview-buttons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+        .agent-preview-buttons button { padding: 6px 9px; border: 1px solid transparent; }
+        .preview-primary { background: var(--p-primary-button-bg); color: var(--p-primary-button-text); }
+        .preview-secondary { background: var(--p-button-secondary); color: var(--p-button-secondary-text); }
+        .preview-success { background: var(--p-success); color: var(--p-success-text); }
+        .preview-danger { background: var(--p-danger); color: var(--p-danger-text); }
+        .preview-warning { background: var(--p-warning-bg); color: var(--p-warning-text); border-color: var(--p-warning-border) !important; }
+        .preview-outline { background: transparent; color: var(--p-brand); border-color: var(--p-outline-border) !important; }
+        .style-catalog { max-width: 1100px; }
+        .style-samples { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+        .alert-banner { padding: 8px 10px; border: 1px solid transparent; border-radius: 4px; font-size: 11px; }
+        .alert-banner.warning { background: var(--m-warning-bg); border-color: var(--m-warning-border); color: var(--m-warning-text); }
+        .alert-banner.stop { background: var(--m-danger-bg); border-color: var(--m-danger-border); color: var(--m-danger-text); }
+        .alert-banner.info { background: var(--m-info-bg); border-color: var(--m-info-border); color: var(--m-info-text); }
+        .alert-banner.success { background: var(--m-success-bg); border-color: var(--m-success-border); color: var(--m-success-text); }
+        .list-card label { text-transform: uppercase; }
+        #section-export { max-width: 950px; }
+        @media (max-width: 1050px) {
+            #sidebar { width: 190px; flex-basis: 190px; }
+            #main { padding: 18px; }
+            .graph-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 10px; }
+        }
+        @media (max-width: 760px) {
+            body { display: block; height: 100dvh; overflow: auto; }
+            #sidebar { width: auto; padding: 12px 14px 9px; }
+            .brand { margin: 0 4px 11px; }
+            .nav-caption { display: none; }
+            .nav-list { display: flex; overflow-x: auto; gap: 4px; }
+            .nav-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 9px; font-size: 11px; }
+            .nav-glyph { display: none; }
+            #main { padding: 14px; overflow: visible; }
+            #section-steps { min-height: calc(100dvh - 110px); }
+            .section-header { align-items: flex-start; flex-wrap: wrap; }
+            h2 { font-size: 20px; }
+            .flow-tools { flex-wrap: wrap; justify-content: flex-end; }
+            .graph-layout { display: flex; flex-direction: column; }
+            #graph-viewport { flex: none; height: 58dvh; min-height: 360px; }
+            .inspector { overflow: visible; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 0; }
+            .modal-rule-row, .modal-rule-row.unary { grid-template-columns: 1fr; }
+            .agent-theme-preview { grid-template-columns: 120px minmax(0, 1fr); }
+            .agent-preview-card { margin: 8px; padding: 9px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <div class="brand"><span class="brand-mark">O</span><h1>OpenCallFlow<br>Configurator</h1></div>
+    <p class="nav-caption">Workspace</p>
+    <div class="nav-list">
+        <button class="nav-btn active" onclick="showSection('meta', this)"><span class="nav-glyph">◷</span>Global Settings</button>
+        <button class="nav-btn" onclick="showSection('variables', this)"><span class="nav-glyph">𝑥</span>Variables</button>
+        <button class="nav-btn" onclick="showSection('panic', this)"><span class="nav-glyph">!</span>Panic Buttons</button>
+        <button class="nav-btn" onclick="showSection('appearance', this)"><span class="nav-glyph">◐</span>Appearance</button>
+        <button class="nav-btn" onclick="showSection('steps', this)"><span class="nav-glyph">⌘</span>Flow Canvas</button>
+        <button class="nav-btn" onclick="showSection('export', this)"><span class="nav-glyph">{ }</span>JSON Import/Export</button>
+    </div>
+</div>
+
+<div id="main">
+    <div id="section-meta" class="tab-content">
+        <div class="section-header">
+            <h2>Global Settings</h2>
+        </div>
+        <div class="card section-card">
+            <label>Flow Version</label>
+            <input id="meta-version" value="2.0.0" onchange="updateMeta('version', this.value)">
+            <label>Last Updated</label>
+            <input id="meta-updated" type="date" onchange="updateMeta('lastUpdated', this.value)">
+        </div>
+    </div>
+
+    <div id="section-variables" class="tab-content" style="display:none;">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Flow state</p>
+                <h2>Flow Variables</h2>
+                <p class="section-subtitle">Define variables that response buttons can update and Switch nodes can evaluate. Reference any variable in scripts via <code>{{varName}}</code>.</p>
+            </div>
+            <button class="action btn-add" onclick="addVariable()">+ Add Variable</button>
+        </div>
+        <div id="list-variables"></div>
+    </div>
+
+    <div id="section-panic" class="tab-content" style="display:none;">
+        <div class="section-header">
+            <div><h2>Panic Buttons</h2><p class="section-subtitle">Response and reference content supports Markdown.</p></div>
+            <button class="action btn-add" onclick="addItem('panicButtons')">+ Add Item</button>
+        </div>
+        <div id="list-panic"></div>
+    </div>
+
+    <div id="section-appearance" class="tab-content" style="display:none;">
+        <div class="section-header">
+            <div><p class="eyebrow">Interface colors</p><h2>Appearance</h2><p class="section-subtitle">Choose paired light and dark palettes, then tune every color token.</p></div>
+        </div>
+        <div class="card section-card appearance-controls">
+            <label for="theme-preset">Theme preset</label>
+            <select id="theme-preset"></select>
+            <div id="theme-presets" class="theme-swatches" aria-label="Theme presets"></div>
+            <div class="grid-2">
+                <div><label for="theme-edit-mode">Edit palette</label><select id="theme-edit-mode"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+                <div><label for="theme-default-mode">Agent default mode</label><select id="theme-default-mode"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+            </div>
+            <button class="action btn-muted" id="theme-reset" type="button">Reset selected preset</button>
+        </div>
+        <section id="agent-theme-preview" class="agent-theme-preview" aria-label="Agent theme preview">
+            <header class="agent-preview-header">OpenCallFlow Assistant <button type="button">Dark mode</button></header>
+            <aside class="agent-preview-sidebar"><strong>Panic Buttons</strong><span>Quick response</span><span>Reference sheet</span></aside>
+            <article class="agent-preview-card"><h3>Greeting &amp; Verification</h3><p class="agent-preview-script">Thank you for calling. How can I help today?</p><p class="agent-preview-alert">Sample info alert</p><div class="agent-preview-buttons"><button class="preview-primary">Primary</button><button class="preview-secondary">Secondary</button><button class="preview-success">Success</button><button class="preview-danger">Danger</button><button class="preview-warning">Warning</button><button class="preview-outline">Outline</button></div></article>
+        </section>
+        <div id="theme-editor" class="theme-editor"></div>
+        <section class="card style-catalog">
+            <h3>Alert styles</h3><div class="style-samples"><span class="alert-banner warning">Warning</span><span class="alert-banner stop">Stop</span><span class="alert-banner info">Info</span><span class="alert-banner success">Success</span></div>
+            <h3>Button styles</h3><div class="style-samples"><button class="action btn-primary">Primary</button><button class="action btn-secondary">Secondary</button><button class="action btn-success">Success</button><button class="action btn-danger">Danger</button><button class="action btn-warning">Warning</button><button class="action btn-outline">Outline</button></div>
+        </section>
+    </div>
+
+    <div id="section-steps" class="tab-content" style="display:none;">
+        <div class="section-header flow-header">
+            <div><p class="eyebrow">Flow designer</p><h2>Conversation map</h2><p class="section-subtitle">Arrange steps and switch nodes, then wire outputs to their next destinations.</p></div>
+            <div class="flow-tools">
+                <button class="action btn-add" onclick="addStep()">+ Add Step</button>
+                <button class="action btn-outline" onclick="addSwitch()">⑂ + Add Switch</button>
+                <button class="action btn-muted" onclick="autoArrange()">Auto arrange</button>
+                <button class="tool-btn" title="Zoom out" aria-label="Zoom out" onclick="zoomGraph(0.85)">−</button>
+                <button class="tool-btn" title="Zoom in" aria-label="Zoom in" onclick="zoomGraph(1.18)">+</button>
+                <button class="tool-btn" title="Fit graph" aria-label="Fit graph" onclick="fitGraph()">⌗</button>
+            </div>
+        </div>
+        <div class="graph-layout">
+            <div class="graph-column">
+                <div class="graph-hint"><span>Drag node headers to arrange the flow. Drag the canvas to pan.</span><span id="connection-status" role="status">Select an output dot, then a destination input.</span></div>
+                <div id="graph-viewport" aria-label="Flow graph canvas"></div>
+            </div>
+            <aside id="inspector" class="inspector" aria-label="Selected node properties"></aside>
+        </div>
+    </div>
+
+    <div id="section-export" class="tab-content" style="display:none;">
+        <div class="section-header">
+            <div><h2>JSON Configuration</h2><p class="section-subtitle">Exports Schema Version 3 (supports importing both Schema Version 2 and 3 JSON).</p></div>
+        </div>
+        <button class="action btn-add" onclick="copyJSON()">Copy to Clipboard</button>
+        <textarea id="import-area" placeholder="Paste Schema v2 or v3 JSON here to import..." style="height: 150px; margin-top:20px;"></textarea>
+        <button class="action btn-muted" onclick="importJSON()">Load JSON</button>
+        <pre id="json-output"></pre>
+    </div>
+</div>
+
+<!-- Spacious Button / Switch Case Editor Modal -->
+<div id="editor-modal-overlay" class="modal-overlay" role="presentation" onclick="closeEditorModal()">
+    <div id="editor-modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title" tabindex="-1" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="editor-modal-title">Edit Item</h3>
+            <button type="button" class="modal-close" aria-label="Close editor" onclick="closeEditorModal()">×</button>
+        </div>
+        <div id="editor-modal-body" class="modal-body"></div>
+        <div id="editor-modal-footer" class="modal-footer"></div>
+    </div>
+</div>
+
+<script>
+    const VAR_NAME_REGEX = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
+    const VAR_TYPES = ['boolean', 'text', 'number', 'select'];
+    const VAR_OPS = ['set', 'toggle', 'add', 'subtract', 'clear'];
+    const BUTTON_STYLES = ['btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-warning', 'btn-outline'];
+    const SWITCH_OPERATORS = [
+        { value: 'is_true', label: 'is true', unary: true },
+        { value: 'is_false', label: 'is false', unary: true },
+        { value: 'equals', label: 'equals', unary: false },
+        { value: 'not_equals', label: 'does not equal', unary: false },
+        { value: 'contains', label: 'contains', unary: false },
+        { value: 'gt', label: '> greater than', unary: false },
+        { value: 'gte', label: '>= greater or equal', unary: false },
+        { value: 'lt', label: '< less than', unary: false },
+        { value: 'lte', label: '<= less or equal', unary: false },
+        { value: 'is_empty', label: 'is empty', unary: true },
+        { value: 'is_not_empty', label: 'is not empty', unary: true }
+    ];
+    const SWITCH_OPERATOR_VALUES = SWITCH_OPERATORS.map(o => o.value);
+    const UNARY_OPERATORS = new Set(SWITCH_OPERATORS.filter(o => o.unary).map(o => o.value));
+
+    const THEME_TOKEN_GROUPS = {
+        agent: {
+            'Brand': ['brand', 'brandHover', 'sidebar', 'sidebarText'],
+            'Surfaces and text': ['page', 'panel', 'text', 'muted', 'border', 'subtleSurface', 'subtleText'],
+            'Controls': ['inputBg', 'inputText', 'inputBorder', 'inputFocus', 'buttonSecondary', 'buttonSecondaryText', 'primaryButtonBg', 'primaryButtonText', 'outlineBorder'],
+            'Flow and status': ['scriptBg', 'scriptBorder', 'badgeBg', 'badgeText', 'success', 'successText', 'danger', 'dangerText', 'warningBg', 'warningText', 'warningBorder', 'dangerBg', 'dangerBorder', 'infoBg', 'infoText', 'infoBorder', 'successBg', 'successBorder', 'overlay', 'shadow']
+        },
+        manager: {
+            'Workspace': ['ink', 'muted', 'paper', 'panel', 'line', 'accent', 'accentHover', 'coral', 'gold', 'sidebar', 'sidebarText', 'sidebarMuted', 'brandRing', 'brandMark', 'navHover', 'navActive', 'navActiveText'],
+            'Controls': ['controlBg', 'controlBorder', 'label', 'focus', 'row', 'dangerBg', 'dangerText', 'dangerBorder', 'preBg'],
+            'Flow canvas': ['canvasBg', 'canvasDot', 'canvasBorder', 'canvasBoundary', 'nodeBg', 'nodeBorder', 'nodeShadow', 'selectedGlow', 'nodeDivider', 'nodeId', 'chipBg', 'chipText', 'entryChipBg', 'entryChipText', 'nodeMuted', 'outputBorder', 'outputTarget', 'portBg', 'portHover', 'resetBg', 'resetBorder', 'resetText', 'resetCaption', 'resetSymbolBorder', 'edge', 'edgeLabelBg', 'edgeLabelText'],
+            'Editor': ['inspectorBg', 'buttonItemBg', 'buttonItemBorder', 'buttonMeta', 'miniButtonBorder', 'miniButtonText', 'fieldNote', 'deleteText', 'deleteHover', 'emptyText', 'warningBg', 'warningBorder', 'warningText'],
+            'Style variants': ['success', 'successText', 'danger', 'dangerButtonText', 'warning', 'warningButtonText', 'primaryButtonBg', 'primaryButtonText', 'infoBg', 'infoBorder', 'infoText', 'successBg', 'successBorder', 'successText', 'edgeSecondary']
+        }
+    };
+    const THEME_BASE = {
+        light: {
+            agent: { brand:'#0056b3', brandHover:'#004494', sidebar:'#1a1a1a', sidebarText:'#ffffff', page:'#f5f5f7', panel:'#ffffff', text:'#333333', muted:'#6a6a6a', border:'#e0e0e0', subtleSurface:'#f0f0f0', subtleText:'#555555', inputBg:'#ffffff', inputText:'#333333', inputBorder:'#cccccc', inputFocus:'#0056b3', buttonSecondary:'#e0e0e0', buttonSecondaryText:'#333333', outlineBorder:'#0056b3', scriptBg:'#f4f8fc', scriptBorder:'#0056b3', badgeBg:'#e0e0e0', badgeText:'#555555', success:'#2e7d32', successText:'#ffffff', danger:'#c62828', dangerText:'#ffffff', warningBg:'#fff3cd', warningText:'#856404', warningBorder:'#ffebaa', dangerBg:'#f8d7da', dangerBorder:'#f5c6cb', infoBg:'#d1ecf1', infoText:'#0c5460', infoBorder:'#bee5eb', successBg:'#d4edda', successBorder:'#c3e6cb', overlay:'#000000', shadow:'#0056b3' },
+            manager: { ink:'#1d292b', muted:'#687578', paper:'#f2f4f1', panel:'#ffffff', line:'#d7dfdc', accent:'#087e78', accentHover:'#075b58', sidebar:'#192426', sidebarText:'#f4f6f2', sidebarMuted:'#98a7a5', brandRing:'#7ed0ba', brandMark:'#a4e1ce', navHover:'#263638', navActive:'#d4eee5', navActiveText:'#173c38', controlBg:'#ffffff', controlBorder:'#cbd5d2', label:'#536164', focus:'#9ed5c6', row:'#e8eeeb', dangerBg:'#fff0ed', dangerText:'#a33c30', dangerBorder:'#edc2ba', preBg:'#e8eeeb', canvasBg:'#e8eeeb', canvasDot:'#bdcbc6', canvasBorder:'#cbd5d1', canvasBoundary:'#94a49e', nodeBg:'#ffffff', nodeBorder:'#b9c9c4', nodeShadow:'#233a35', selectedGlow:'#087e78', nodeDivider:'#e4ebe8', nodeId:'#5f6e70', chipBg:'#dff1e9', chipText:'#155e53', entryChipBg:'#f9e6bf', entryChipText:'#78500e', nodeMuted:'#71807e', outputBorder:'#f0f3f1', outputTarget:'#71807e', portBg:'#ffffff', portHover:'#80cbb2', resetBg:'#fff5f2', resetBorder:'#d6a19a', resetText:'#762f28', resetCaption:'#9b645c', resetSymbolBorder:'#e7b6ac', edge:'#087e78', edgeSecondary:'#71817d', edgeLabelBg:'#e8eeeb', edgeLabelText:'#314342', inspectorBg:'#ffffff', buttonItemBg:'#f7f9f7', buttonItemBorder:'#e0e7e3', buttonMeta:'#64716e', miniButtonBorder:'#d5dfda', miniButtonText:'#455451', warningBg:'#fff6e8', warningBorder:'#edc7a2', warningText:'#78500e', success:'#23846c', successText:'#ffffff', danger:'#c35443', dangerButtonText:'#ffffff', warning:'#ca8b21', warningButtonText:'#ffffff', infoBg:'#d1ecf1', infoBorder:'#bee5eb', infoText:'#0c5460', successBg:'#d4edda', successBorder:'#c3e6cb' }
+        },
+        dark: {
+            agent: { brand:'#68aaff', brandHover:'#91c0ff', sidebar:'#111820', sidebarText:'#f4f7fb', page:'#171d25', panel:'#212a35', text:'#edf2f7', muted:'#b1bdca', border:'#3b4653', subtleSurface:'#303a46', subtleText:'#d0d8e1', inputBg:'#18212b', inputText:'#edf2f7', inputBorder:'#526171', inputFocus:'#91c0ff', buttonSecondary:'#35404d', buttonSecondaryText:'#f4f7fb', outlineBorder:'#91c0ff', scriptBg:'#263545', scriptBorder:'#68aaff', badgeBg:'#35404d', badgeText:'#e1e8f0', success:'#68c68a', successText:'#102318', danger:'#ff7a79', dangerText:'#2a1010', warningBg:'#483b21', warningText:'#ffe09a', warningBorder:'#75602f', dangerBg:'#4a262b', dangerBorder:'#7d3b43', infoBg:'#203e4a', infoText:'#b8eaff', infoBorder:'#315d6c', successBg:'#203b2c', successBorder:'#356344', overlay:'#000000', shadow:'#000000' },
+            manager: { ink:'#edf2f7', muted:'#b1bdca', paper:'#171d25', panel:'#212a35', line:'#3b4653', accent:'#68aaff', accentHover:'#91c0ff', sidebar:'#111820', sidebarText:'#f4f7fb', sidebarMuted:'#b1bdca', brandRing:'#91c0ff', brandMark:'#c0dcff', navHover:'#263545', navActive:'#344b62', navActiveText:'#eff7ff', controlBg:'#18212b', controlBorder:'#526171', label:'#c4ceda', focus:'#91c0ff', row:'#35404d', dangerBg:'#4a262b', dangerText:'#ffaaa9', dangerBorder:'#7d3b43', preBg:'#18212b', canvasBg:'#1b242e', canvasDot:'#3b4653', canvasBorder:'#526171', canvasBoundary:'#667687', nodeBg:'#212a35', nodeBorder:'#526171', nodeShadow:'#000000', selectedGlow:'#68aaff', nodeDivider:'#3b4653', nodeId:'#b1bdca', chipBg:'#254635', chipText:'#b9f1d0', entryChipBg:'#514124', entryChipText:'#ffe09a', nodeMuted:'#a3b2c2', outputBorder:'#35404d', outputTarget:'#a3b2c2', portBg:'#212a35', portHover:'#477d6c', resetBg:'#39292b', resetBorder:'#7d5153', resetText:'#ffc3bf', resetCaption:'#d9a09b', resetSymbolBorder:'#7d5153', edge:'#68aaff', edgeSecondary:'#a3b2c2', edgeLabelBg:'#212a35', edgeLabelText:'#edf2f7', inspectorBg:'#212a35', buttonItemBg:'#18212b', buttonItemBorder:'#3b4653', buttonMeta:'#b1bdca', miniButtonBorder:'#526171', miniButtonText:'#d0d8e1', warningBg:'#483b21', warningBorder:'#75602f', warningText:'#ffe09a', success:'#68c68a', successText:'#102318', danger:'#ff7a79', dangerButtonText:'#2a1010', warning:'#f3bf57', warningButtonText:'#30240d', infoBg:'#203e4a', infoBorder:'#315d6c', infoText:'#b8eaff', successBg:'#203b2c', successBorder:'#356344' }
+        }
+    };
+    const THEME_PRESETS = {
+        blue: { label:'OpenCallFlow Blue', accent:['#0056b3','#004494'], dark:['#68aaff','#91c0ff'], button:['#0056b3','#0056b3'] },
+        magenta: { label:'T-Mobile Magenta', accent:['#c21872','#9d145c'], dark:['#ff65b5','#ff9bd0'], button:['#c21872','#9d145c'] },
+        red: { label:'Verizon Red', accent:['#c41230','#990d25'], dark:['#ff667a','#ff9aa7'], button:['#c41230','#990d25'] },
+        sky: { label:'AT&T Sky Blue', accent:['#0077c8','#005b9a'], dark:['#58b9ff','#91d1ff'], button:['#0077c8','#005b9a'] },
+        purple: { label:'Rich Purple', accent:['#7137a8','#54277f'], dark:['#c28cff','#d8b2ff'], button:['#7137a8','#54277f'] },
+        green: { label:'Forest Green', accent:['#28734a','#1d5838'], dark:['#75cf99','#a0e2b6'], button:['#28734a','#1d5838'] },
+        amber: { label:'Amber Gold', accent:['#956000','#704600'], dark:['#f3bf57','#ffd984'], button:['#956000','#704600'] },
+        monochrome: { label:'Monochrome', accent:['#3b4653','#26313c'], dark:['#d0d8e1','#edf2f7'], button:['#3b4653','#26313c'] }
+    };
+    const THEME_TOKENS = Object.fromEntries(Object.entries(THEME_TOKEN_GROUPS).map(([group, categories]) => [group, [...new Set(Object.values(categories).flat())]]));
+
+    function createTheme(presetId = 'blue') {
+        const preset = THEME_PRESETS[presetId] || THEME_PRESETS.blue;
+        const palettes = {};
+        ['light', 'dark'].forEach(mode => {
+            const agent = { ...THEME_BASE[mode].agent, brand: preset[mode === 'light' ? 'accent' : 'dark'][0], brandHover: preset[mode === 'light' ? 'accent' : 'dark'][1], scriptBorder: preset[mode === 'light' ? 'accent' : 'dark'][0], inputFocus: preset[mode === 'light' ? 'accent' : 'dark'][0], outlineBorder: preset[mode === 'light' ? 'accent' : 'dark'][0] };
+            const manager = { ...THEME_BASE[mode].manager, accent: preset[mode === 'light' ? 'accent' : 'dark'][0], accentHover: preset[mode === 'light' ? 'accent' : 'dark'][1], edge: preset[mode === 'light' ? 'accent' : 'dark'][0], focus: preset[mode === 'light' ? 'accent' : 'dark'][0], selectedGlow: preset[mode === 'light' ? 'accent' : 'dark'][0] };
+            agent.primaryButtonBg = preset.button[mode === 'light' ? 0 : 1];
+            agent.primaryButtonText = '#ffffff';
+            manager.primaryButtonBg = preset.button[mode === 'light' ? 0 : 1];
+            manager.primaryButtonText = '#ffffff';
+            Object.assign(manager, mode === 'light'
+                ? { coral:'#c35443', gold:'#d49a33', fieldNote:'#788583', deleteText:'#9a5a51', deleteHover:'#fff0ed', emptyText:'#82908d' }
+                : { coral:'#ff7a79', gold:'#f3bf57', fieldNote:'#b1bdca', deleteText:'#ffaaa9', deleteHover:'#4a262b', emptyText:'#a3b2c2' });
+            palettes[mode] = { agent, manager };
+        });
+        return { presetId, defaultMode: 'light', palettes };
+    }
+
+    let state = {
+        schemaVersion: 3,
+        version: "2.0.0",
+        lastUpdated: new Date().toISOString().split('T')[0],
+        variables: [],
+        panicButtons: [],
+        theme: createTheme(),
+        steps: [{ id: "step_1", type: "step", title: "Greeting", badge: "START", alert_type: "", alert_text: "", script: "", note: "", buttons: [] }],
+        canvas: { nodes: { step_1: { x: 100, y: 140 } }, reset: { x: 760, y: 145 } }
+    };
+    let selectedStepId = 'step_1';
+    let connectingSource = null;
+    let dragState = null;
+    let panState = null;
+    let graphHasInitialFit = false;
+    let graphView = { x: 30, y: 30, scale: 1 };
+    let themeEditMode = 'light';
+    let activeEditorModal = null;
+    let modalReturnFocus = null;
+
+    function safe(value) {
+        return String(value == null ? '' : value)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function coerceVarValue(type, rawValue) {
+        if (type === 'boolean') return rawValue === true || rawValue === 'true' || rawValue === 1 || rawValue === '1';
+        if (type === 'number') {
+            if (rawValue === '' || rawValue === null || rawValue === undefined) return 0;
+            const parsed = Number(rawValue);
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+        return rawValue == null ? '' : String(rawValue);
+    }
+
+    function getVarDef(name) {
+        return (state.variables || []).find(v => v.name === name) || null;
+    }
+
+    function getNodeType(node) {
+        return node?.type === 'switch' ? 'switch' : 'step';
+    }
+
+    function getNodeOutputs(node) {
+        if (!node) return [];
+        if (getNodeType(node) === 'switch') {
+            const caseOutputs = (node.cases || []).map((c, index) => ({
+                kind: 'case',
+                index,
+                label: c.label || `Case ${index + 1}`,
+                target: c.target || 'reset',
+                style: 'switch-case',
+                summary: formatCaseConditionsSummary(c)
+            }));
+            caseOutputs.push({
+                kind: 'default',
+                index: caseOutputs.length,
+                label: 'Default (Else)',
+                target: node.defaultTarget || 'reset',
+                style: 'switch-default',
+                summary: 'Fallback if no case matches'
+            });
+            return caseOutputs;
+        }
+        return (node.buttons || []).map((b, index) => ({
+            kind: 'button',
+            index,
+            label: b.label || 'Unlabeled button',
+            target: b.target || 'reset',
+            style: b.style || 'btn-primary',
+            setVariables: Array.isArray(b.setVariables) ? b.setVariables : []
+        }));
+    }
+
+    function formatActionShort(action) {
+        const op = action.op || 'set';
+        if (op === 'toggle') return `${action.var} = !${action.var}`;
+        if (op === 'clear') return `clear ${action.var}`;
+        if (op === 'add') return `${action.var} += ${action.value ?? 0}`;
+        if (op === 'subtract') return `${action.var} -= ${action.value ?? 0}`;
+        const val = typeof action.value === 'boolean' ? String(action.value) : (typeof action.value === 'number' ? String(action.value) : `"${action.value ?? ''}"`);
+        return `${action.var} = ${val}`;
+    }
+
+    function formatConditionShort(cond) {
+        const opObj = SWITCH_OPERATORS.find(o => o.value === cond.operator);
+        const opLabel = opObj ? opObj.label : cond.operator;
+        if (UNARY_OPERATORS.has(cond.operator)) return `${cond.var} ${opLabel}`;
+        return `${cond.var} ${opLabel} ${cond.value ?? ''}`;
+    }
+
+    function formatCaseConditionsSummary(switchCase) {
+        const conds = switchCase?.conditions || [];
+        if (!conds.length) return 'No conditions (will not match)';
+        const joiner = switchCase.match === 'any' ? ' OR ' : ' AND ';
+        return conds.map(formatConditionShort).join(joiner);
+    }
+
+    function countVariableUsage(varName) {
+        let buttonCount = 0;
+        let switchCount = 0;
+        state.steps.forEach(node => {
+            if (getNodeType(node) === 'switch') {
+                (node.cases || []).forEach(c => {
+                    (c.conditions || []).forEach(cond => { if (cond.var === varName) switchCount++; });
+                });
+            } else {
+                (node.buttons || []).forEach(btn => {
+                    (btn.setVariables || []).forEach(a => { if (a.var === varName) buttonCount++; });
+                });
+            }
+        });
+        return { buttonCount, switchCount, total: buttonCount + switchCount };
+    }
+
+    function renameVariableReferences(oldName, newName) {
+        state.steps.forEach(node => {
+            if (getNodeType(node) === 'switch') {
+                (node.cases || []).forEach(c => {
+                    (c.conditions || []).forEach(cond => { if (cond.var === oldName) cond.var = newName; });
+                });
+            } else {
+                (node.buttons || []).forEach(btn => {
+                    (btn.setVariables || []).forEach(a => { if (a.var === oldName) a.var = newName; });
+                });
+            }
+        });
+    }
+
+    function showSection(id, button) {
+        document.querySelectorAll('.tab-content').forEach(section => section.style.display = 'none');
+        document.querySelectorAll('.nav-btn').forEach(navButton => navButton.classList.remove('active'));
+        document.getElementById('section-' + id).style.display = id === 'steps' ? 'flex' : 'block';
+        button.classList.add('active');
+        render();
+        if (id === 'steps' && !graphHasInitialFit) {
+            graphHasInitialFit = true;
+            requestAnimationFrame(fitGraph);
+        }
+    }
+
+    function updateMeta(field, value) { state[field] = value; render(); }
+
+    function buildExportObject() {
+        const exportState = JSON.parse(JSON.stringify(state));
+        exportState.schemaVersion = 3;
+        exportState.variables = (exportState.variables || []).map(v => {
+            const clean = { name: v.name, label: v.label || v.name, type: v.type, default: coerceVarValue(v.type, v.default) };
+            if (v.type === 'select') clean.options = Array.isArray(v.options) ? v.options : [];
+            return clean;
+        });
+        exportState.steps.forEach(step => {
+            step.type = getNodeType(step);
+            if (step.type === 'step') {
+                if (!step.alert_type) delete step.alert_type;
+                if (!step.alert_text) delete step.alert_text;
+                if (!step.note) delete step.note;
+                (step.buttons || []).forEach(btn => {
+                    if (!Array.isArray(btn.setVariables) || !btn.setVariables.length) delete btn.setVariables;
+                });
+            }
+        });
+        return exportState;
+    }
+
+    function render() {
+        document.getElementById('meta-version').value = state.version || '';
+        document.getElementById('meta-updated').value = state.lastUpdated || '';
+        renderVariablesList();
+        renderList('list-panic', 'panicButtons', ['type', 'id', 'label', 'content']);
+        renderThemeControls();
+        renderThemeEditor();
+        ensureLayout();
+        renderFlow();
+        document.getElementById('json-output').innerText = JSON.stringify(buildExportObject(), null, 2);
+    }
+
+    function renderVariablesList() {
+        const container = document.getElementById('list-variables');
+        if (!container) return;
+        container.innerHTML = '';
+        if (!state.variables.length) {
+            container.innerHTML = '<div class="list-card"><p class="section-subtitle" style="margin:0">No flow variables defined yet. Click <strong>+ Add Variable</strong> above, or create one directly while editing a button or switch case on the Flow Canvas.</p></div>';
+            return;
+        }
+        state.variables.forEach((variable, idx) => {
+            const card = document.createElement('div');
+            card.className = 'list-card';
+            const usage = countVariableUsage(variable.name);
+
+            const defaultControlHtml = variable.type === 'boolean'
+                ? `<select data-var-field="default"><option value="false" ${!variable.default ? 'selected' : ''}>false</option><option value="true" ${variable.default ? 'selected' : ''}>true</option></select>`
+                : variable.type === 'select'
+                    ? `<select data-var-field="default"><option value="" ${!variable.default ? 'selected' : ''}>(empty)</option>${(variable.options || []).map(opt => `<option value="${safe(opt)}" ${variable.default === opt ? 'selected' : ''}>${safe(opt)}</option>`).join('')}</select>`
+                    : `<input type="${variable.type === 'number' ? 'number' : 'text'}" data-var-field="default" value="${safe(variable.default)}">`;
+
+            card.innerHTML = `
+                <div class="grid-3">
+                    <div>
+                        <label style="margin-top:0">Variable Name (ID)</label>
+                        <input data-var-field="name" value="${safe(variable.name)}" placeholder="e.g. wantsInternet">
+                    </div>
+                    <div>
+                        <label style="margin-top:0">Display Label</label>
+                        <input data-var-field="label" value="${safe(variable.label || '')}" placeholder="e.g. Wants Internet">
+                    </div>
+                    <div>
+                        <label style="margin-top:0">Type</label>
+                        <select data-var-field="type">
+                            <option value="boolean" ${variable.type === 'boolean' ? 'selected' : ''}>Boolean (true / false)</option>
+                            <option value="text" ${variable.type === 'text' ? 'selected' : ''}>Text</option>
+                            <option value="number" ${variable.type === 'number' ? 'selected' : ''}>Number</option>
+                            <option value="select" ${variable.type === 'select' ? 'selected' : ''}>Select (choices)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="${variable.type === 'select' ? 'grid-2' : ''}">
+                    <div>
+                        <label>Default Value</label>
+                        ${defaultControlHtml}
+                    </div>
+                    ${variable.type === 'select' ? `
+                    <div>
+                        <label>Allowed Options (comma-separated)</label>
+                        <input data-var-field="options" value="${safe((variable.options || []).join(', '))}" placeholder="e.g. Internet Only, Phone Only, Bundle">
+                    </div>` : ''}
+                </div>
+                <div class="var-card-footer">
+                    <span class="usage-badge">Used in ${usage.buttonCount} button action${usage.buttonCount === 1 ? '' : 's'} · ${usage.switchCount} switch condition${usage.switchCount === 1 ? '' : 's'}</span>
+                    <button type="button" class="action btn-del" data-var-delete="1">Delete Variable</button>
+                </div>`;
+
+            card.querySelectorAll('[data-var-field]').forEach(input => {
+                input.addEventListener('change', () => updateVariable(idx, input.dataset.varField, input.value));
+            });
+            card.querySelector('[data-var-delete]').addEventListener('click', () => deleteVariable(idx));
+            container.appendChild(card);
+        });
+    }
+
+    function newVariableName(base = 'flag') {
+        let candidate = base;
+        let n = 1;
+        while (state.variables.some(v => v.name === candidate)) {
+            candidate = `${base}_${n++}`;
+        }
+        return candidate;
+    }
+
+    function addVariable() {
+        const name = newVariableName('newVar');
+        state.variables.push({ name, label: name, type: 'boolean', default: false });
+        render();
+    }
+
+    function updateVariable(idx, field, rawValue) {
+        const variable = state.variables[idx];
+        if (!variable) return;
+        if (field === 'name') {
+            const nextName = rawValue.trim();
+            if (!VAR_NAME_REGEX.test(nextName)) {
+                alert('Variable names must start with a letter or underscore and contain only letters, numbers, and underscores (e.g. wantsInternet).');
+                render();
+                return;
+            }
+            if (state.variables.some((v, i) => i !== idx && v.name === nextName)) {
+                alert('A variable named "' + nextName + '" already exists.');
+                render();
+                return;
+            }
+            const oldName = variable.name;
+            variable.name = nextName;
+            if (!variable.label || variable.label === oldName) variable.label = nextName;
+            renameVariableReferences(oldName, nextName);
+        } else if (field === 'type') {
+            variable.type = rawValue;
+            if (rawValue === 'select' && !Array.isArray(variable.options)) variable.options = ['Option 1', 'Option 2'];
+            if (rawValue !== 'select') delete variable.options;
+            variable.default = coerceVarValue(rawValue, variable.default);
+        } else if (field === 'options') {
+            variable.options = rawValue.split(',').map(s => s.trim()).filter(Boolean);
+            if (variable.default && !variable.options.includes(variable.default)) variable.default = '';
+        } else if (field === 'default') {
+            variable.default = coerceVarValue(variable.type, rawValue);
+        } else {
+            variable[field] = rawValue;
+        }
+        render();
+    }
+
+    function deleteVariable(idx) {
+        const variable = state.variables[idx];
+        if (!variable) return;
+        const usage = countVariableUsage(variable.name);
+        const msg = usage.total > 0
+            ? `Variable "${variable.name}" is referenced ${usage.total} time(s) in buttons or switches. Delete it and remove those references?`
+            : `Delete variable "${variable.name}"?`;
+        if (!confirm(msg)) return;
+        state.variables.splice(idx, 1);
+        if (usage.total > 0) {
+            state.steps.forEach(node => {
+                if (getNodeType(node) === 'switch') {
+                    (node.cases || []).forEach(c => {
+                        c.conditions = (c.conditions || []).filter(cond => cond.var !== variable.name);
+                    });
+                } else {
+                    (node.buttons || []).forEach(btn => {
+                        if (Array.isArray(btn.setVariables)) {
+                            btn.setVariables = btn.setVariables.filter(a => a.var !== variable.name);
+                        }
+                    });
+                }
+            });
+        }
+        render();
+    }
+
+    function renderList(targetId, key, fields) {
+        const container = document.getElementById(targetId);
+        container.innerHTML = '';
+        state[key].forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = 'list-card';
+            fields.forEach(field => {
+                const label = document.createElement('label');
+                label.textContent = field.toUpperCase();
+                const input = field === 'type' ? document.createElement('select') : document.createElement(field === 'content' ? 'textarea' : 'input');
+                if (field === 'type') {
+                    [['response', 'Quick response'], ['reference', 'Reference']].forEach(([value, text]) => {
+                        const option = document.createElement('option');
+                        option.value = value;
+                        option.textContent = text;
+                        input.appendChild(option);
+                    });
+                }
+                input.value = item[field] || (field === 'type' ? 'response' : '');
+                input.addEventListener('change', () => updateItem(key, idx, field, input.value));
+                div.append(label, input);
+            });
+            const remove = document.createElement('button');
+            remove.className = 'action btn-del';
+            remove.textContent = 'Delete';
+            remove.addEventListener('click', () => deleteItem(key, idx));
+            div.appendChild(remove);
+            container.appendChild(div);
+        });
+    }
+
+    function renderThemeControls() {
+        const preset = document.getElementById('theme-preset');
+        const presetId = state.theme.presetId || 'blue';
+        preset.innerHTML = Object.entries(THEME_PRESETS).map(([id, item]) => `<option value="${id}">${item.label}</option>`).join('');
+        if (presetId === 'custom') preset.insertAdjacentHTML('beforeend', '<option value="custom">Custom</option>');
+        preset.value = presetId;
+        const swatches = document.getElementById('theme-presets');
+        swatches.innerHTML = Object.entries(THEME_PRESETS).map(([id, item]) => `<button class="theme-swatch" type="button" data-preset="${id}" aria-pressed="${presetId === id}"><span style="background-color:${item.accent[0]}"></span>${item.label}</button>`).join('');
+        swatches.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => chooseThemePreset(button.dataset.preset)));
+        document.getElementById('theme-edit-mode').value = themeEditMode;
+        document.getElementById('theme-default-mode').value = state.theme.defaultMode;
+        applyManagerTheme();
+        applyAgentPreview();
+    }
+
+    function applyManagerTheme() {
+        const palette = state.theme?.palettes?.[themeEditMode]?.manager;
+        if (!palette) return;
+        Object.entries(palette).forEach(([name, value]) => {
+            document.documentElement.style.setProperty('--m-' + name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()), value);
+        });
+    }
+
+    function applyAgentPreview() {
+        const preview = document.getElementById('agent-theme-preview');
+        const palette = state.theme?.palettes?.[themeEditMode]?.agent;
+        if (!preview || !palette) return;
+        Object.entries(palette).forEach(([name, value]) => {
+            preview.style.setProperty('--p-' + name.replace(/[A-Z]/g, letter => '-' + letter.toLowerCase()), value);
+        });
+    }
+
+    function renderThemeEditor() {
+        const editor = document.getElementById('theme-editor');
+        editor.innerHTML = Object.entries(THEME_TOKEN_GROUPS).map(([group, categories]) => `
+            <details class="card theme-group" open>
+                <summary>${group === 'agent' ? 'Agent interface colors' : 'Manager interface colors'}</summary>
+                ${Object.entries(categories).map(([category, tokens]) => `
+                    <fieldset class="theme-category"><legend>${category}</legend><div class="theme-color-grid">
+                        ${tokens.map(token => {
+                            const value = state.theme.palettes[themeEditMode][group][token];
+                            const label = token.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase());
+                            return `<label class="theme-color"><span>${label}</span><span class="theme-color-inputs"><input type="color" value="${value}" data-theme-group="${group}" data-theme-token="${token}" aria-label="${label} color"><input type="text" value="${value}" pattern="#[0-9a-fA-F]{6}" data-theme-group="${group}" data-theme-token="${token}" aria-label="${label} hex value"></span></label>`;
+                        }).join('')}
+                    </div></fieldset>`).join('')}
+            </details>`).join('');
+        editor.querySelectorAll('[data-theme-token]').forEach(input => input.addEventListener('change', () => updateThemeColor(input)));
+    }
+
+    function updateThemeColor(input) {
+        const value = input.value.trim();
+        if (!/^#[0-9a-fA-F]{6}$/.test(value)) {
+            alert('Enter a six-digit hex color, such as #0056b3.');
+            renderThemeEditor();
+            return;
+        }
+        const { themeGroup, themeToken } = input.dataset;
+        state.theme.palettes[themeEditMode][themeGroup][themeToken] = value.toLowerCase();
+        if (state.theme.presetId !== 'custom') {
+            state.theme.basePresetId = state.theme.presetId;
+            state.theme.presetId = 'custom';
+        }
+        render();
+    }
+
+    function chooseThemePreset(presetId) {
+        if (presetId === 'custom') return;
+        const defaultMode = state.theme.defaultMode;
+        state.theme = createTheme(presetId);
+        state.theme.defaultMode = defaultMode;
+        render();
+    }
+
+    function resetThemePreset() {
+        chooseThemePreset(state.theme.presetId === 'custom' ? state.theme.basePresetId || 'blue' : state.theme.presetId);
+    }
+
+    document.getElementById('theme-preset').addEventListener('change', event => chooseThemePreset(event.target.value));
+    document.getElementById('theme-edit-mode').addEventListener('change', event => {
+        themeEditMode = event.target.value;
+        render();
+    });
+    document.getElementById('theme-default-mode').addEventListener('change', event => {
+        state.theme.defaultMode = event.target.value;
+        render();
+    });
+    document.getElementById('theme-reset').addEventListener('click', resetThemePreset);
+
+    function renderFlow() {
+        const viewport = document.getElementById('graph-viewport');
+        if (!viewport) return;
+        const world = document.createElement('div');
+        world.id = 'graph-world';
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('id', 'graph-edges');
+        world.appendChild(svg);
+        const boundaryLabel = document.createElement('div');
+        boundaryLabel.id = 'canvas-boundary-label';
+        boundaryLabel.textContent = 'WORK AREA · EXPANDS AS YOU BUILD';
+        world.appendChild(boundaryLabel);
+
+        state.steps.forEach((step, stepIndex) => world.appendChild(createFlowNode(step, stepIndex)));
+        world.appendChild(createResetNode());
+        viewport.replaceChildren(world);
+        viewport.onpointerdown = startPan;
+        viewport.onwheel = zoomAtPointer;
+        viewport.onpointermove = movePointer;
+        viewport.onpointerup = endPointer;
+        viewport.onpointercancel = endPointer;
+        applyGraphTransform();
+        drawEdges();
+        renderInspector();
+        const status = document.getElementById('connection-status');
+        status.textContent = connectingSource ? 'Now select a destination input, or press Escape to cancel.' : 'Select an output dot, then a destination input.';
+    }
+
+    function createFlowNode(step, stepIndex) {
+        const isSwitch = getNodeType(step) === 'switch';
+        const position = state.canvas.nodes[step.id];
+        const node = document.createElement('article');
+        node.className = 'graph-node' + (isSwitch ? ' switch-node' : '') + (step.id === selectedStepId ? ' selected' : '');
+        node.style.left = position.x + 'px';
+        node.style.top = position.y + 'px';
+        node.dataset.stepId = step.id;
+
+        const input = document.createElement('button');
+        input.className = 'port node-input';
+        input.title = 'Connect here';
+        input.setAttribute('aria-label', 'Connect to ' + step.id);
+        input.addEventListener('click', event => { event.stopPropagation(); finishConnection(step.id); });
+        node.appendChild(input);
+
+        const header = document.createElement('div');
+        header.className = 'node-header';
+        const topline = document.createElement('div');
+        topline.className = 'node-topline';
+        const id = document.createElement('span');
+        id.className = 'node-id';
+        id.textContent = step.id;
+        const chip = document.createElement('span');
+        chip.className = 'node-chip' + (isSwitch ? ' switch-chip' : (stepIndex === 0 ? ' entry' : ''));
+        chip.textContent = isSwitch ? '⑂ SWITCH' : (stepIndex === 0 ? 'START' : 'STEP');
+        topline.append(id, chip);
+        if (stepIndex > 0) {
+            const remove = document.createElement('button');
+            remove.className = 'node-delete';
+            remove.type = 'button';
+            remove.title = isSwitch ? 'Delete switch' : 'Delete step';
+            remove.setAttribute('aria-label', 'Delete ' + step.id);
+            remove.textContent = '×';
+            remove.addEventListener('pointerdown', event => event.stopPropagation());
+            remove.addEventListener('click', event => { event.stopPropagation(); deleteStep(step.id); });
+            topline.appendChild(remove);
+        }
+        const title = document.createElement('div');
+        title.className = 'node-title';
+        title.textContent = step.title || (isSwitch ? 'Untitled switch' : 'Untitled step');
+        header.append(topline, title);
+        header.addEventListener('pointerdown', event => startNodeDrag(event, step.id));
+        node.addEventListener('click', () => selectStep(step.id));
+        node.appendChild(header);
+
+        const badge = document.createElement('div');
+        badge.className = 'node-badge';
+        badge.textContent = isSwitch
+            ? `Switch logic · ${(step.cases || []).length} case${(step.cases || []).length === 1 ? '' : 's'} + Default`
+            : (step.badge || 'No badge');
+        node.appendChild(badge);
+
+        const outputsEl = document.createElement('div');
+        outputsEl.className = 'node-outputs';
+        const outputs = getNodeOutputs(step);
+        outputs.forEach((out, outIndex) => {
+            const row = document.createElement('div');
+            row.className = 'output-row' + (out.kind === 'default' ? ' default-row' : '');
+            const main = document.createElement('div');
+            main.className = 'output-main';
+            const label = document.createElement('span');
+            label.className = 'output-label';
+            label.textContent = out.label;
+            if (out.summary) label.title = out.summary;
+            main.appendChild(label);
+
+            if (out.kind === 'button' && out.setVariables && out.setVariables.length > 0) {
+                const varPill = document.createElement('span');
+                varPill.className = 'output-var-pill';
+                varPill.textContent = `⚡${out.setVariables.length}`;
+                varPill.title = 'Updates variables: ' + out.setVariables.map(formatActionShort).join(', ');
+                main.appendChild(varPill);
+            }
+
+            const destination = document.createElement('span');
+            destination.className = 'output-target';
+            destination.textContent = out.target === 'reset' ? 'Reset flow' : out.target;
+
+            const isConnecting = connectingSource && connectingSource.stepId === step.id && connectingSource.outputIndex === outIndex;
+            const port = document.createElement('button');
+            port.type = 'button';
+            port.className = 'port' + (isConnecting ? ' connecting' : '');
+            port.title = 'Connect "' + out.label + '" to a destination';
+            port.setAttribute('aria-label', 'Connect output ' + out.label + ' from ' + step.id);
+            port.addEventListener('pointerdown', event => event.stopPropagation());
+            port.addEventListener('click', event => { event.stopPropagation(); beginConnection(step.id, outIndex, out.kind, out.index); });
+            row.append(main, destination, port);
+            outputsEl.appendChild(row);
+        });
+        if (!outputs.length) {
+            const empty = document.createElement('div');
+            empty.className = 'output-row';
+            empty.style.color = getComputedStyle(document.documentElement).getPropertyValue('--m-empty-text').trim();
+            empty.textContent = 'No response buttons';
+            outputsEl.appendChild(empty);
+        }
+        node.appendChild(outputsEl);
+        return node;
+    }
+
+    function selectStep(stepId) {
+        selectedStepId = stepId;
+        document.querySelectorAll('.graph-node').forEach(node => node.classList.toggle('selected', node.dataset.stepId === stepId));
+        renderInspector();
+    }
+
+    function createResetNode() {
+        const reset = document.createElement('div');
+        reset.className = 'reset-node';
+        reset.dataset.stepId = 'reset';
+        reset.style.left = state.canvas.reset.x + 'px';
+        reset.style.top = state.canvas.reset.y + 'px';
+        reset.addEventListener('pointerdown', event => startNodeDrag(event, 'reset'));
+        const input = document.createElement('button');
+        input.className = 'port node-input';
+        input.title = 'Connect to flow reset';
+        input.setAttribute('aria-label', 'Connect to reset flow');
+        input.addEventListener('click', event => { event.stopPropagation(); finishConnection('reset'); });
+        const symbol = document.createElement('span');
+        symbol.className = 'reset-symbol';
+        symbol.textContent = '↺';
+        const text = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'reset-title';
+        title.textContent = 'Reset flow';
+        const caption = document.createElement('div');
+        caption.className = 'reset-caption';
+        caption.textContent = 'End call and start over';
+        text.append(title, caption);
+        reset.append(input, symbol, text);
+        return reset;
+    }
+
+    function drawEdges() {
+        const svg = document.getElementById('graph-edges');
+        if (!svg) return;
+        svg.replaceChildren();
+        const defs = document.createElementNS(svg.namespaceURI, 'defs');
+        const marker = document.createElementNS(svg.namespaceURI, 'marker');
+        marker.setAttribute('id', 'edge-arrow');
+        marker.setAttribute('markerWidth', '8');
+        marker.setAttribute('markerHeight', '8');
+        marker.setAttribute('refX', '7');
+        marker.setAttribute('refY', '4');
+        marker.setAttribute('orient', 'auto');
+        const arrow = document.createElementNS(svg.namespaceURI, 'path');
+        arrow.setAttribute('d', 'M0,0 L8,4 L0,8 z');
+        arrow.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue('--m-edge-secondary').trim());
+        marker.appendChild(arrow);
+        defs.appendChild(marker);
+        svg.appendChild(defs);
+
+        const graphWorld = svg.parentElement;
+        const graphPositions = state.steps.map(step => ({
+            x: state.canvas.nodes[step.id].x,
+            y: state.canvas.nodes[step.id].y,
+            width: 264,
+            height: 140 + getNodeOutputs(step).length * 34
+        }));
+        graphPositions.push({ x: state.canvas.reset.x, y: state.canvas.reset.y, width: 174, height: 58 });
+        const graphWidth = Math.max(1100, ...graphPositions.map(position => position.x + position.width + 180));
+        const graphHeight = Math.max(700, ...graphPositions.map(position => position.y + position.height + 160));
+        graphWorld.style.width = graphWidth + 'px';
+        graphWorld.style.height = graphHeight + 'px';
+        svg.setAttribute('width', graphWidth);
+        svg.setAttribute('height', graphHeight);
+        svg.setAttribute('viewBox', `0 0 ${graphWidth} ${graphHeight}`);
+
+        state.steps.forEach(step => {
+            const outputs = getNodeOutputs(step);
+            outputs.forEach((out, outIndex) => {
+                const source = state.canvas.nodes[step.id];
+                const target = out.target === 'reset' ? state.canvas.reset : state.canvas.nodes[out.target];
+                if (!source || !target) return;
+                const start = getPortPosition(step.id, outIndex, 'output');
+                const end = getPortPosition(out.target, 0, 'input');
+                if (!start || !end) return;
+                const path = document.createElementNS(svg.namespaceURI, 'path');
+                const pathId = 'edge-' + stepIndexSafe(step.id) + '-' + outIndex;
+                path.setAttribute('id', pathId);
+                path.setAttribute('d', routeEdge(start.x, start.y, end.x, end.y, step.id, out.target));
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', edgeColor(out.style));
+                path.setAttribute('stroke-width', '2.5');
+                if (out.kind === 'default') path.setAttribute('stroke-dasharray', '6 4');
+                path.setAttribute('marker-end', 'url(#edge-arrow)');
+                svg.appendChild(path);
+                if (out.label) {
+                    const text = document.createElementNS(svg.namespaceURI, 'text');
+                    text.setAttribute('class', 'edge-label');
+                    text.setAttribute('text-anchor', 'middle');
+                    const textPath = document.createElementNS(svg.namespaceURI, 'textPath');
+                    textPath.setAttribute('href', '#' + pathId);
+                    textPath.setAttribute('startOffset', '50%');
+                    textPath.textContent = out.kind === 'default' ? 'Else' : out.label;
+                    text.appendChild(textPath);
+                    svg.appendChild(text);
+                }
+            });
+        });
+
+        if (connectingSource && connectingSource.pointer) {
+            const start = getPortPosition(connectingSource.stepId, connectingSource.outputIndex, 'output');
+            if (start) {
+                const preview = document.createElementNS(svg.namespaceURI, 'path');
+                preview.setAttribute('d', routeEdge(start.x, start.y, connectingSource.pointer.x, connectingSource.pointer.y, connectingSource.stepId, '__cursor__'));
+                preview.setAttribute('fill', 'none');
+                preview.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--m-edge').trim());
+                preview.setAttribute('stroke-width', '2');
+                preview.setAttribute('stroke-dasharray', '6 5');
+                svg.appendChild(preview);
+            }
+        }
+    }
+
+    function stepIndexSafe(id) {
+        return state.steps.findIndex(step => step.id === id);
+    }
+
+    function edgeColor(style) {
+        const colors = {
+            'btn-success': '--m-success',
+            'btn-danger': '--m-danger',
+            'btn-warning': '--m-warning',
+            'btn-secondary': '--m-edge-secondary',
+            'btn-outline': '--m-accent',
+            'switch-case': '--m-gold',
+            'switch-default': '--m-edge-secondary'
+        };
+        return getComputedStyle(document.documentElement).getPropertyValue(colors[style] || '--m-edge').trim();
+    }
+
+    function getNodeBounds(id) {
+        const node = [...document.querySelectorAll('.graph-node, .reset-node')].find(item => item.dataset.stepId === id);
+        if (!node) return null;
+        const position = id === 'reset' ? state.canvas.reset : state.canvas.nodes[id];
+        return { id, left: position.x, top: position.y, right: position.x + node.offsetWidth, bottom: position.y + node.offsetHeight };
+    }
+
+    function getPortPosition(stepId, outputIndex, direction) {
+        const node = [...document.querySelectorAll('.graph-node, .reset-node')].find(item => item.dataset.stepId === stepId);
+        if (!node) return null;
+        const port = direction === 'output'
+            ? node.querySelectorAll('.output-row .port')[outputIndex]
+            : node.querySelector('.node-input');
+        if (!port) return null;
+        const portBounds = port.getBoundingClientRect();
+        const viewportBounds = document.getElementById('graph-viewport').getBoundingClientRect();
+        return {
+            x: (portBounds.left + portBounds.width / 2 - viewportBounds.left - graphView.x) / graphView.scale,
+            y: (portBounds.top + portBounds.height / 2 - viewportBounds.top - graphView.y) / graphView.scale
+        };
+    }
+
+    function routeEdge(startX, startY, endX, endY, sourceId, targetId) {
+        const margin = 16;
+        const obstacles = [...state.steps.map(step => getNodeBounds(step.id)), getNodeBounds('reset')]
+            .filter(bounds => bounds && bounds.id !== sourceId && bounds.id !== targetId)
+            .map(bounds => ({ left: bounds.left - margin, right: bounds.right + margin, top: bounds.top - margin, bottom: bounds.bottom + margin }));
+        const lanes = new Set([startY, endY]);
+        obstacles.forEach(bounds => { lanes.add(bounds.top - 14); lanes.add(bounds.bottom + 14); });
+        if (obstacles.length) {
+            lanes.add(Math.min(...obstacles.map(bounds => bounds.top)) - 30);
+            lanes.add(Math.max(...obstacles.map(bounds => bounds.bottom)) + 30);
+        }
+
+        let bestPoints = null;
+        let bestScore = Infinity;
+        for (const laneY of lanes) {
+            for (const escapeX of [startX + 24, startX + 48]) {
+                for (const approachX of [endX - 24, endX - 48]) {
+                    const points = simplifyRoute([
+                        { x: startX, y: startY },
+                        { x: escapeX, y: startY },
+                        { x: escapeX, y: laneY },
+                        { x: approachX, y: laneY },
+                        { x: approachX, y: endY },
+                        { x: endX, y: endY }
+                    ]);
+                    if (routeHitsObstacle(points, obstacles)) continue;
+                    const length = points.slice(1).reduce((sum, point, index) => sum + Math.abs(point.x - points[index].x) + Math.abs(point.y - points[index].y), 0);
+                    const score = length + (points.length - 2) * 18;
+                    if (score < bestScore) { bestPoints = points; bestScore = score; }
+                }
+            }
+        }
+
+        if (!bestPoints) bestPoints = simplifyRoute([
+            { x: startX, y: startY },
+            { x: startX + 48, y: startY },
+            { x: startX + 48, y: Math.min(startY, endY) - 40 },
+            { x: endX - 48, y: Math.min(startY, endY) - 40 },
+            { x: endX - 48, y: endY },
+            { x: endX, y: endY }
+        ]);
+        return roundedRoutePath(bestPoints);
+    }
+
+    function simplifyRoute(points) {
+        const result = points.filter((point, index) => index === 0 || point.x !== points[index - 1].x || point.y !== points[index - 1].y);
+        for (let index = result.length - 2; index > 0; index--) {
+            const previous = result[index - 1];
+            const current = result[index];
+            const next = result[index + 1];
+            if ((previous.x === current.x && current.x === next.x) || (previous.y === current.y && current.y === next.y)) result.splice(index, 1);
+        }
+        return result;
+    }
+
+    function routeHitsObstacle(points, obstacles) {
+        for (let index = 1; index < points.length; index++) {
+            const start = points[index - 1];
+            const end = points[index];
+            for (const bounds of obstacles) {
+                if (start.y === end.y && start.y > bounds.top && start.y < bounds.bottom && Math.max(start.x, end.x) > bounds.left && Math.min(start.x, end.x) < bounds.right) return true;
+                if (start.x === end.x && start.x > bounds.left && start.x < bounds.right && Math.max(start.y, end.y) > bounds.top && Math.min(start.y, end.y) < bounds.bottom) return true;
+            }
+        }
+        return false;
+    }
+
+    function roundedRoutePath(points) {
+        if (points.length < 2) return '';
+        let path = `M ${points[0].x} ${points[0].y}`;
+        for (let index = 1; index < points.length - 1; index++) {
+            const previous = points[index - 1];
+            const current = points[index];
+            const next = points[index + 1];
+            const beforeLength = Math.hypot(previous.x - current.x, previous.y - current.y);
+            const afterLength = Math.hypot(next.x - current.x, next.y - current.y);
+            const radius = Math.min(10, beforeLength / 2, afterLength / 2);
+            const before = { x: current.x + (previous.x - current.x) / beforeLength * radius, y: current.y + (previous.y - current.y) / beforeLength * radius };
+            const after = { x: current.x + (next.x - current.x) / afterLength * radius, y: current.y + (next.y - current.y) / afterLength * radius };
+            path += ` L ${before.x} ${before.y} Q ${current.x} ${current.y} ${after.x} ${after.y}`;
+        }
+        const end = points[points.length - 1];
+        return path + ` L ${end.x} ${end.y}`;
+    }
+
+    function buildTargetOptionsHtml(selectedTarget) {
+        return `<option value="reset" ${selectedTarget === 'reset' ? 'selected' : ''}>Reset flow</option>` +
+            state.steps.map(target => {
+                const prefix = getNodeType(target) === 'switch' ? '⑂ ' : '';
+                return `<option value="${safe(target.id)}" ${selectedTarget === target.id ? 'selected' : ''}>${prefix}${safe(target.id)} · ${safe(target.title || 'Untitled')}</option>`;
+            }).join('');
+    }
+
+    function renderInspector() {
+        const inspector = document.getElementById('inspector');
+        const step = state.steps.find(item => item.id === selectedStepId);
+        if (!step) {
+            inspector.innerHTML = '<div class="inspector-empty">Select a step or switch node on the canvas to inspect and edit its properties.</div>';
+            return;
+        }
+        if (getNodeType(step) === 'switch') {
+            renderSwitchInspector(inspector, step);
+            return;
+        }
+        renderStepInspector(inspector, step);
+    }
+
+    function renderStepInspector(inspector, step) {
+        inspector.innerHTML = `
+            <div class="inspector-head">
+                <div><p class="eyebrow">Selected step</p><h3>${safe(step.title || 'Untitled step')}</h3></div>
+                ${step.id === 'step_1' ? '<span class="node-chip entry">START</span>' : '<span class="node-chip">STEP</span>'}
+            </div>
+            <label>Step ID</label><input data-step-field="id" value="${safe(step.id)}" ${step.id === 'step_1' ? 'readonly' : ''}>
+            <label>Title</label><input data-step-field="title" value="${safe(step.title)}">
+            <label>Badge</label><input data-step-field="badge" value="${safe(step.badge)}">
+            <div class="alert-box"><div class="grid-2">
+                <div><label style="margin-top:0">Alert type</label><select data-step-field="alert_type"><option value="" ${!step.alert_type ? 'selected' : ''}>None</option><option value="warning" ${step.alert_type === 'warning' ? 'selected' : ''}>Warning</option><option value="stop" ${step.alert_type === 'stop' ? 'selected' : ''}>Stop</option><option value="info" ${step.alert_type === 'info' ? 'selected' : ''}>Info</option><option value="success" ${step.alert_type === 'success' ? 'selected' : ''}>Success</option></select></div>
+                <div><label style="margin-top:0">Alert text</label><textarea rows="3" data-step-field="alert_text">${safe(step.alert_text)}</textarea></div>
+            </div></div>
+            <label>Agent script</label><textarea data-step-field="script">${safe(step.script)}</textarea>
+            <div class="field-note">Markdown and <code>{{varName}}</code> / <code>{{varName | fallback}}</code> placeholders are supported. Use ++text++ for underline.</div>
+            <label>Note</label><textarea rows="3" data-step-field="note">${safe(step.note)}</textarea>
+            <div class="button-editor">
+                <div class="button-editor-head"><h4>Response buttons (${step.buttons.length})</h4><span class="field-note">Click Edit for details &amp; vars</span></div>
+                ${step.buttons.map((button, index) => {
+                    const vars = Array.isArray(button.setVariables) ? button.setVariables : [];
+                    return `<div class="button-item summary-clickable" data-open-button-modal="${index}">
+                        <div class="button-item-top">
+                            <span>BUTTON ${index + 1}</span>
+                            <span class="button-actions">
+                                <button type="button" class="mini-btn" data-button-action="edit" data-index="${index}" title="Edit button & variables">✎</button>
+                                <button type="button" class="mini-btn" data-button-action="up" data-index="${index}" title="Move up" ${index === 0 ? 'disabled' : ''}>↑</button>
+                                <button type="button" class="mini-btn" data-button-action="down" data-index="${index}" title="Move down" ${index === step.buttons.length - 1 ? 'disabled' : ''}>↓</button>
+                                <button type="button" class="mini-btn danger" data-button-action="delete" data-index="${index}" title="Delete button">×</button>
+                            </span>
+                        </div>
+                        <div class="summary-main">
+                            <span class="summary-style-pill ${safe(button.style)}">${safe(button.label || 'Unlabeled')}</span>
+                            <span class="summary-target">→ ${safe(button.target === 'reset' ? 'Reset flow' : button.target)}</span>
+                        </div>
+                        ${vars.length ? `<div class="summary-chips">${vars.map(a => `<span class="var-chip">⚡ ${safe(formatActionShort(a))}</span>`).join('')}</div>` : ''}
+                    </div>`;
+                }).join('')}
+                <button type="button" class="action btn-muted" data-button-action="add">+ Add response button</button>
+            </div>`;
+
+        inspector.querySelectorAll('[data-step-field]').forEach(field => field.addEventListener('change', () => updateStepField(field.dataset.stepField, field.value)));
+        inspector.querySelectorAll('[data-button-action]').forEach(button => {
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                handleButtonAction(button.dataset.buttonAction, Number(button.dataset.index));
+            });
+        });
+        inspector.querySelectorAll('[data-open-button-modal]').forEach(card => {
+            card.addEventListener('click', () => openButtonEditorModal(step.id, Number(card.dataset.openButtonModal), false));
+        });
+    }
+
+    function renderSwitchInspector(inspector, switchNode) {
+        inspector.innerHTML = `
+            <div class="inspector-head">
+                <div><p class="eyebrow">Selected switch</p><h3>${safe(switchNode.title || 'Untitled switch')}</h3></div>
+                <span class="node-chip switch-chip">⑂ SWITCH</span>
+            </div>
+            <label>Switch ID</label><input data-step-field="id" value="${safe(switchNode.id)}">
+            <label>Title</label><input data-step-field="title" value="${safe(switchNode.title)}">
+            <div class="field-note">Switch nodes automatically evaluate cases top-to-bottom using current call variables and route to the first match (or Default).</div>
+            <div class="button-editor">
+                <div class="button-editor-head"><h4>Cases (${(switchNode.cases || []).length})</h4><span class="field-note">Evaluated in order</span></div>
+                ${(switchNode.cases || []).map((switchCase, index) => `
+                    <div class="button-item summary-clickable" data-open-case-modal="${index}">
+                        <div class="button-item-top">
+                            <span>CASE ${index + 1}</span>
+                            <span class="button-actions">
+                                <button type="button" class="mini-btn" data-case-action="edit" data-index="${index}" title="Edit case conditions">✎</button>
+                                <button type="button" class="mini-btn" data-case-action="up" data-index="${index}" title="Move up" ${index === 0 ? 'disabled' : ''}>↑</button>
+                                <button type="button" class="mini-btn" data-case-action="down" data-index="${index}" title="Move down" ${index === switchNode.cases.length - 1 ? 'disabled' : ''}>↓</button>
+                                <button type="button" class="mini-btn danger" data-case-action="delete" data-index="${index}" title="Delete case">×</button>
+                            </span>
+                        </div>
+                        <div class="summary-main">
+                            <strong>${safe(switchCase.label || 'Case ' + (index + 1))}</strong>
+                            <span class="summary-target">→ ${safe(switchCase.target === 'reset' ? 'Reset flow' : switchCase.target)}</span>
+                        </div>
+                        <div class="summary-cond-text">${safe(formatCaseConditionsSummary(switchCase))}</div>
+                    </div>`).join('')}
+                <button type="button" class="action btn-muted" data-case-action="add">+ Add switch case</button>
+            </div>
+            <div class="button-editor">
+                <label>Default (Else) Destination</label>
+                <select data-step-field="defaultTarget">${buildTargetOptionsHtml(switchNode.defaultTarget)}</select>
+                <div class="field-note">Used when none of the cases above match.</div>
+            </div>`;
+
+        inspector.querySelectorAll('[data-step-field]').forEach(field => field.addEventListener('change', () => updateStepField(field.dataset.stepField, field.value)));
+        inspector.querySelectorAll('[data-case-action]').forEach(button => {
+            button.addEventListener('click', event => {
+                event.stopPropagation();
+                handleCaseAction(button.dataset.caseAction, Number(button.dataset.index));
+            });
+        });
+        inspector.querySelectorAll('[data-open-case-modal]').forEach(card => {
+            card.addEventListener('click', () => openSwitchCaseModal(switchNode.id, Number(card.dataset.openCaseModal), false));
+        });
+    }
+
+    function updateStepField(field, value) {
+        const step = state.steps.find(item => item.id === selectedStepId);
+        if (!step) return;
+        if (field === 'id') {
+            const nextId = value.trim();
+            if (!nextId || nextId === 'reset' || state.steps.some(item => item.id === nextId)) {
+                alert('Node IDs must be unique, non-empty, and cannot be "reset".');
+                renderFlow();
+                return;
+            }
+            const previousId = step.id;
+            step.id = nextId;
+            state.steps.forEach(item => {
+                if (getNodeType(item) === 'switch') {
+                    if (item.defaultTarget === previousId) item.defaultTarget = nextId;
+                    (item.cases || []).forEach(c => { if (c.target === previousId) c.target = nextId; });
+                } else {
+                    (item.buttons || []).forEach(button => { if (button.target === previousId) button.target = nextId; });
+                }
+            });
+            state.canvas.nodes[nextId] = state.canvas.nodes[previousId];
+            delete state.canvas.nodes[previousId];
+            selectedStepId = nextId;
+        } else {
+            step[field] = value;
+        }
+        render();
+    }
+
+    function handleButtonAction(action, index) {
+        const step = state.steps.find(item => item.id === selectedStepId);
+        if (!step || getNodeType(step) !== 'step') return;
+        if (action === 'add') {
+            step.buttons.push({ label: 'New Button', target: 'reset', style: 'btn-primary' });
+            render();
+            openButtonEditorModal(step.id, step.buttons.length - 1, true);
+            return;
+        }
+        if (action === 'edit') {
+            openButtonEditorModal(step.id, index, false);
+            return;
+        }
+        if (action === 'delete') step.buttons.splice(index, 1);
+        if (action === 'up' && index > 0) [step.buttons[index - 1], step.buttons[index]] = [step.buttons[index], step.buttons[index - 1]];
+        if (action === 'down' && index < step.buttons.length - 1) [step.buttons[index + 1], step.buttons[index]] = [step.buttons[index], step.buttons[index + 1]];
+        render();
+    }
+
+    function handleCaseAction(action, index) {
+        const switchNode = state.steps.find(item => item.id === selectedStepId);
+        if (!switchNode || getNodeType(switchNode) !== 'switch') return;
+        if (action === 'add') {
+            switchNode.cases.push({ label: `Case ${switchNode.cases.length + 1}`, match: 'all', conditions: [], target: 'reset' });
+            render();
+            openSwitchCaseModal(switchNode.id, switchNode.cases.length - 1, true);
+            return;
+        }
+        if (action === 'edit') {
+            openSwitchCaseModal(switchNode.id, index, false);
+            return;
+        }
+        if (action === 'delete') switchNode.cases.splice(index, 1);
+        if (action === 'up' && index > 0) [switchNode.cases[index - 1], switchNode.cases[index]] = [switchNode.cases[index], switchNode.cases[index - 1]];
+        if (action === 'down' && index < switchNode.cases.length - 1) [switchNode.cases[index + 1], switchNode.cases[index]] = [switchNode.cases[index], switchNode.cases[index + 1]];
+        render();
+    }
+
+    /* ---------- Spacious Modal Editors (Button & Switch Case + Inline Variable Creator) ---------- */
+
+    function openButtonEditorModal(stepId, buttonIndex, isNew) {
+        const step = state.steps.find(s => s.id === stepId);
+        if (!step || !step.buttons[buttonIndex]) return;
+        const source = step.buttons[buttonIndex];
+        activeEditorModal = {
+            kind: 'button',
+            stepId,
+            index: buttonIndex,
+            isNew,
+            showQuickVar: false,
+            quickVar: { name: '', label: '', type: 'boolean', default: false, options: '' },
+            draft: {
+                label: source.label || '',
+                target: source.target || 'reset',
+                style: source.style || 'btn-primary',
+                setVariables: JSON.parse(JSON.stringify(source.setVariables || []))
+            }
+        };
+        openModalFrame(`Edit Response Button — ${step.title || step.id}`);
+        renderEditorModalBody();
+    }
+
+    function openSwitchCaseModal(stepId, caseIndex, isNew) {
+        const switchNode = state.steps.find(s => s.id === stepId);
+        if (!switchNode || !switchNode.cases[caseIndex]) return;
+        const source = switchNode.cases[caseIndex];
+        activeEditorModal = {
+            kind: 'case',
+            stepId,
+            index: caseIndex,
+            isNew,
+            showQuickVar: false,
+            quickVar: { name: '', label: '', type: 'boolean', default: false, options: '' },
+            draft: {
+                label: source.label || '',
+                match: source.match === 'any' ? 'any' : 'all',
+                target: source.target || 'reset',
+                conditions: JSON.parse(JSON.stringify(source.conditions || []))
+            }
+        };
+        openModalFrame(`Edit Switch Case — ${switchNode.title || switchNode.id}`);
+        renderEditorModalBody();
+    }
+
+    function openModalFrame(title) {
+        const overlay = document.getElementById('editor-modal-overlay');
+        const dialog = document.getElementById('editor-modal-dialog');
+        document.getElementById('editor-modal-title').textContent = title;
+        if (!overlay.classList.contains('open')) modalReturnFocus = document.activeElement;
+        overlay.classList.add('open');
+        dialog.focus();
+    }
+
+    function closeEditorModal(discardIfNew = true) {
+        if (discardIfNew && activeEditorModal && activeEditorModal.isNew) {
+            const node = state.steps.find(s => s.id === activeEditorModal.stepId);
+            if (node) {
+                if (activeEditorModal.kind === 'button') node.buttons.splice(activeEditorModal.index, 1);
+                else if (activeEditorModal.kind === 'case') node.cases.splice(activeEditorModal.index, 1);
+            }
+            document.getElementById('editor-modal-overlay').classList.remove('open');
+            activeEditorModal = null;
+            render();
+        } else {
+            document.getElementById('editor-modal-overlay').classList.remove('open');
+            activeEditorModal = null;
+        }
+        if (modalReturnFocus && modalReturnFocus.isConnected) modalReturnFocus.focus();
+        modalReturnFocus = null;
+    }
+
+    function renderQuickVarBoxHtml(qv) {
+        const defaultInput = qv.type === 'boolean'
+            ? `<select data-qv-field="default"><option value="false" ${!qv.default ? 'selected' : ''}>false</option><option value="true" ${qv.default ? 'selected' : ''}>true</option></select>`
+            : `<input type="${qv.type === 'number' ? 'number' : 'text'}" data-qv-field="default" value="${safe(qv.default)}" placeholder="${qv.type === 'number' ? '0' : 'Optional default'}">`;
+        return `
+            <div class="quick-var-box">
+                <h5>+ Create New Variable</h5>
+                <div class="grid-3">
+                    <div><label style="margin-top:0">Variable Name</label><input data-qv-field="name" value="${safe(qv.name)}" placeholder="e.g. wantsInternet"></div>
+                    <div><label style="margin-top:0">Display Label</label><input data-qv-field="label" value="${safe(qv.label)}" placeholder="e.g. Wants Internet"></div>
+                    <div><label style="margin-top:0">Type</label><select data-qv-field="type"><option value="boolean" ${qv.type === 'boolean' ? 'selected' : ''}>Boolean</option><option value="text" ${qv.type === 'text' ? 'selected' : ''}>Text</option><option value="number" ${qv.type === 'number' ? 'selected' : ''}>Number</option><option value="select" ${qv.type === 'select' ? 'selected' : ''}>Select</option></select></div>
+                </div>
+                <div class="${qv.type === 'select' ? 'grid-2' : ''}" style="margin-top:8px;">
+                    <div><label style="margin-top:0">Default Value</label>${defaultInput}</div>
+                    ${qv.type === 'select' ? `<div><label style="margin-top:0">Options (comma-separated)</label><input data-qv-field="options" value="${safe(qv.options)}" placeholder="Option A, Option B"></div>` : ''}
+                </div>
+                <div class="quick-var-actions">
+                    <button type="button" class="action btn-muted" data-modal-action="cancel-qv">Cancel</button>
+                    <button type="button" class="action btn-add" data-modal-action="create-qv">Create &amp; Use Variable</button>
+                </div>
+            </div>`;
+    }
+
+    function renderValueControlHtml(varDef, value, dataAttr) {
+        const type = varDef?.type || 'text';
+        if (type === 'boolean') {
+            const boolVal = coerceVarValue('boolean', value);
+            return `<select ${dataAttr}><option value="true" ${boolVal ? 'selected' : ''}>true</option><option value="false" ${!boolVal ? 'selected' : ''}>false</option></select>`;
+        }
+        if (type === 'select' && Array.isArray(varDef.options) && varDef.options.length) {
+            return `<select ${dataAttr}><option value="" ${!value ? 'selected' : ''}>(empty)</option>${varDef.options.map(opt => `<option value="${safe(opt)}" ${String(value ?? '') === opt ? 'selected' : ''}>${safe(opt)}</option>`).join('')}</select>`;
+        }
+        if (type === 'number') {
+            return `<input type="number" ${dataAttr} value="${safe(value ?? 0)}" placeholder="0">`;
+        }
+        return `<input type="text" ${dataAttr} value="${safe(value ?? '')}" placeholder="Value">`;
+    }
+
+    function renderEditorModalBody() {
+        if (!activeEditorModal) return;
+        const body = document.getElementById('editor-modal-body');
+        const footer = document.getElementById('editor-modal-footer');
+
+        if (activeEditorModal.kind === 'button') {
+            const d = activeEditorModal.draft;
+            const actionsHtml = d.setVariables.length === 0
+                ? '<div class="field-note">No variable updates on this button yet. Click <strong>+ Add Variable Update</strong> to set or change any number of variables when this button is clicked.</div>'
+                : `<div class="modal-rule-list">${d.setVariables.map((act, idx) => {
+                    const def = getVarDef(act.var);
+                    const unary = act.op === 'toggle' || act.op === 'clear';
+                    const varOptions = state.variables.map(v => `<option value="${safe(v.name)}" ${act.var === v.name ? 'selected' : ''}>${safe(v.name)} (${v.type})</option>`).join('');
+                    const missingOpt = act.var && !def ? `<option value="${safe(act.var)}" selected>${safe(act.var)} (undeclared)</option>` : '';
+                    return `<div class="modal-rule-row ${unary ? 'unary' : ''}">
+                        <select data-act-index="${idx}" data-act-field="var">${missingOpt}${varOptions || '<option value="">-- No variables --</option>'}</select>
+                        <select data-act-index="${idx}" data-act-field="op">
+                            <option value="set" ${act.op === 'set' ? 'selected' : ''}>Set (=)</option>
+                            <option value="toggle" ${act.op === 'toggle' ? 'selected' : ''}>Toggle (boolean)</option>
+                            <option value="add" ${act.op === 'add' ? 'selected' : ''}>Add (+)</option>
+                            <option value="subtract" ${act.op === 'subtract' ? 'selected' : ''}>Subtract (−)</option>
+                            <option value="clear" ${act.op === 'clear' ? 'selected' : ''}>Reset to default</option>
+                        </select>
+                        ${unary ? '' : renderValueControlHtml(def, act.value, `data-act-index="${idx}" data-act-field="value"`)}
+                        <button type="button" class="mini-btn danger" data-modal-action="remove-act" data-index="${idx}" title="Remove action">×</button>
+                    </div>`;
+                }).join('')}</div>`;
+
+            body.innerHTML = `
+                <div class="modal-preview-strip">
+                    <span class="field-note" style="margin:0">Live Button Preview</span>
+                    <button type="button" class="action ${safe(d.style)}" tabindex="-1">${safe(d.label || 'Button Label')}</button>
+                </div>
+                <label style="margin-top:4px">Button Label</label>
+                <input data-draft-field="label" value="${safe(d.label)}" placeholder="e.g. Wants Internet + Phone Bundle">
+                <div class="grid-2">
+                    <div><label>Destination</label><select data-draft-field="target">${buildTargetOptionsHtml(d.target)}</select></div>
+                    <div><label>Button Style / Theme</label><select data-draft-field="style">${BUTTON_STYLES.map(st => `<option value="${st}" ${d.style === st ? 'selected' : ''}>${st.replace('btn-', '')}</option>`).join('')}</select></div>
+                </div>
+                <div class="modal-subhead">
+                    <h4>Variable Updates on Click (${d.setVariables.length})</h4>
+                    <div class="modal-subhead-actions">
+                        <button type="button" class="action btn-outline" data-modal-action="toggle-qv">+ New Variable</button>
+                        <button type="button" class="action btn-muted" data-modal-action="add-act">+ Add Variable Update</button>
+                    </div>
+                </div>
+                ${activeEditorModal.showQuickVar ? renderQuickVarBoxHtml(activeEditorModal.quickVar) : ''}
+                ${actionsHtml}`;
+
+            footer.innerHTML = `
+                <button type="button" class="action btn-muted" onclick="closeEditorModal()">Cancel</button>
+                <button type="button" class="action btn-add" onclick="saveEditorModal()">Save Button</button>`;
+        } else {
+            const d = activeEditorModal.draft;
+            const condsHtml = d.conditions.length === 0
+                ? '<div class="field-note">Add at least one condition so this case can match. Cases with zero conditions are skipped.</div>'
+                : `<div class="modal-rule-list">${d.conditions.map((cond, idx) => {
+                    const def = getVarDef(cond.var);
+                    const unary = UNARY_OPERATORS.has(cond.operator);
+                    const varOptions = state.variables.map(v => `<option value="${safe(v.name)}" ${cond.var === v.name ? 'selected' : ''}>${safe(v.name)} (${v.type})</option>`).join('');
+                    const missingOpt = cond.var && !def ? `<option value="${safe(cond.var)}" selected>${safe(cond.var)} (undeclared)</option>` : '';
+                    return `<div class="modal-rule-row ${unary ? 'unary' : ''}">
+                        <select data-cond-index="${idx}" data-cond-field="var">${missingOpt}${varOptions || '<option value="">-- No variables --</option>'}</select>
+                        <select data-cond-index="${idx}" data-cond-field="operator">
+                            ${SWITCH_OPERATORS.map(op => `<option value="${op.value}" ${cond.operator === op.value ? 'selected' : ''}>${op.label}</option>`).join('')}
+                        </select>
+                        ${unary ? '' : renderValueControlHtml(def, cond.value, `data-cond-index="${idx}" data-cond-field="value"`)}
+                        <button type="button" class="mini-btn danger" data-modal-action="remove-cond" data-index="${idx}" title="Remove condition">×</button>
+                    </div>`;
+                }).join('')}</div>`;
+
+            body.innerHTML = `
+                <div class="grid-2">
+                    <div><label style="margin-top:0">Case Label</label><input data-draft-field="label" value="${safe(d.label)}" placeholder="e.g. Bundle includes Phone"></div>
+                    <div><label style="margin-top:0">Destination</label><select data-draft-field="target">${buildTargetOptionsHtml(d.target)}</select></div>
+                </div>
+                <label>Match Mode</label>
+                <select data-draft-field="match">
+                    <option value="all" ${d.match === 'all' ? 'selected' : ''}>Match ALL conditions (AND)</option>
+                    <option value="any" ${d.match === 'any' ? 'selected' : ''}>Match ANY condition (OR)</option>
+                </select>
+                <div class="modal-subhead">
+                    <h4>Conditions (${d.conditions.length})</h4>
+                    <div class="modal-subhead-actions">
+                        <button type="button" class="action btn-outline" data-modal-action="toggle-qv">+ New Variable</button>
+                        <button type="button" class="action btn-muted" data-modal-action="add-cond">+ Add Condition</button>
+                    </div>
+                </div>
+                ${activeEditorModal.showQuickVar ? renderQuickVarBoxHtml(activeEditorModal.quickVar) : ''}
+                ${condsHtml}`;
+
+            footer.innerHTML = `
+                <button type="button" class="action btn-muted" onclick="closeEditorModal()">Cancel</button>
+                <button type="button" class="action btn-add" onclick="saveEditorModal()">Save Case</button>`;
+        }
+
+        bindEditorModalEvents(body);
+    }
+
+    function bindEditorModalEvents(body) {
+        body.querySelectorAll('[data-draft-field]').forEach(el => {
+            const eventName = el.tagName === 'INPUT' ? 'input' : 'change';
+            el.addEventListener(eventName, () => {
+                activeEditorModal.draft[el.dataset.draftField] = el.value;
+                if (activeEditorModal.kind === 'button' && (el.dataset.draftField === 'label' || el.dataset.draftField === 'style')) {
+                    const previewBtn = body.querySelector('.modal-preview-strip button');
+                    if (previewBtn) {
+                        previewBtn.className = 'action ' + activeEditorModal.draft.style;
+                        previewBtn.textContent = activeEditorModal.draft.label || 'Button Label';
+                    }
+                }
+            });
+        });
+
+        body.querySelectorAll('[data-qv-field]').forEach(el => {
+            const eventName = el.tagName === 'INPUT' ? 'input' : 'change';
+            el.addEventListener(eventName, () => {
+                const field = el.dataset.qvField;
+                activeEditorModal.quickVar[field] = field === 'default' && activeEditorModal.quickVar.type === 'boolean' ? (el.value === 'true') : el.value;
+                if (field === 'type') {
+                    activeEditorModal.quickVar.default = coerceVarValue(el.value, '');
+                    renderEditorModalBody();
+                }
+            });
+        });
+
+        body.querySelectorAll('[data-act-field]').forEach(el => {
+            const eventName = el.tagName === 'INPUT' ? 'input' : 'change';
+            el.addEventListener(eventName, () => {
+                const idx = Number(el.dataset.actIndex);
+                const field = el.dataset.actField;
+                const act = activeEditorModal.draft.setVariables[idx];
+                if (!act) return;
+                if (field === 'var') {
+                    act.var = el.value;
+                    const def = getVarDef(act.var);
+                    act.value = def ? (def.type === 'boolean' ? true : def.default) : '';
+                    renderEditorModalBody();
+                } else if (field === 'op') {
+                    act.op = el.value;
+                    if (act.op === 'toggle' || act.op === 'clear') delete act.value;
+                    else {
+                        const def = getVarDef(act.var);
+                        if (act.value === undefined) act.value = def ? (def.type === 'boolean' ? true : def.default) : '';
+                    }
+                    renderEditorModalBody();
+                } else if (field === 'value') {
+                    const def = getVarDef(act.var);
+                    act.value = def ? coerceVarValue(def.type, el.value) : el.value;
+                }
+            });
+        });
+
+        body.querySelectorAll('[data-cond-field]').forEach(el => {
+            const eventName = el.tagName === 'INPUT' ? 'input' : 'change';
+            el.addEventListener(eventName, () => {
+                const idx = Number(el.dataset.condIndex);
+                const field = el.dataset.condField;
+                const cond = activeEditorModal.draft.conditions[idx];
+                if (!cond) return;
+                if (field === 'var') {
+                    cond.var = el.value;
+                    const def = getVarDef(cond.var);
+                    if (def?.type === 'boolean') {
+                        cond.operator = 'is_true';
+                        delete cond.value;
+                    } else if (!UNARY_OPERATORS.has(cond.operator)) {
+                        cond.value = def ? def.default : '';
+                    }
+                    renderEditorModalBody();
+                } else if (field === 'operator') {
+                    cond.operator = el.value;
+                    if (UNARY_OPERATORS.has(cond.operator)) delete cond.value;
+                    else if (cond.value === undefined) {
+                        const def = getVarDef(cond.var);
+                        cond.value = def ? def.default : '';
+                    }
+                    renderEditorModalBody();
+                } else if (field === 'value') {
+                    const def = getVarDef(cond.var);
+                    cond.value = def ? coerceVarValue(def.type, el.value) : el.value;
+                }
+            });
+        });
+
+        body.querySelectorAll('[data-modal-action]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const action = btn.dataset.modalAction;
+                if (action === 'toggle-qv') {
+                    activeEditorModal.showQuickVar = !activeEditorModal.showQuickVar;
+                    renderEditorModalBody();
+                } else if (action === 'cancel-qv') {
+                    activeEditorModal.showQuickVar = false;
+                    renderEditorModalBody();
+                } else if (action === 'create-qv') {
+                    createVariableFromModal();
+                } else if (action === 'add-act') {
+                    if (!state.variables.length) {
+                        activeEditorModal.showQuickVar = true;
+                        renderEditorModalBody();
+                        return;
+                    }
+                    const firstVar = state.variables[0];
+                    activeEditorModal.draft.setVariables.push({
+                        var: firstVar.name,
+                        op: 'set',
+                        value: firstVar.type === 'boolean' ? true : firstVar.default
+                    });
+                    renderEditorModalBody();
+                } else if (action === 'remove-act') {
+                    activeEditorModal.draft.setVariables.splice(Number(btn.dataset.index), 1);
+                    renderEditorModalBody();
+                } else if (action === 'add-cond') {
+                    if (!state.variables.length) {
+                        activeEditorModal.showQuickVar = true;
+                        renderEditorModalBody();
+                        return;
+                    }
+                    const firstVar = state.variables[0];
+                    activeEditorModal.draft.conditions.push(
+                        firstVar.type === 'boolean'
+                            ? { var: firstVar.name, operator: 'is_true' }
+                            : { var: firstVar.name, operator: 'equals', value: firstVar.default }
+                    );
+                    renderEditorModalBody();
+                } else if (action === 'remove-cond') {
+                    activeEditorModal.draft.conditions.splice(Number(btn.dataset.index), 1);
+                    renderEditorModalBody();
+                }
+            });
+        });
+    }
+
+    function createVariableFromModal() {
+        const qv = activeEditorModal.quickVar;
+        const name = (qv.name || '').trim();
+        if (!VAR_NAME_REGEX.test(name)) {
+            alert('Variable name must start with a letter or underscore and use only letters, numbers, and underscores (e.g. wantsInternet).');
+            return;
+        }
+        if (state.variables.some(v => v.name === name)) {
+            alert('A variable named "' + name + '" already exists.');
+            return;
+        }
+        const newVar = {
+            name,
+            label: (qv.label || '').trim() || name,
+            type: VAR_TYPES.includes(qv.type) ? qv.type : 'boolean',
+            default: coerceVarValue(qv.type, qv.default)
+        };
+        if (newVar.type === 'select') {
+            newVar.options = String(qv.options || '').split(',').map(s => s.trim()).filter(Boolean);
+        }
+        state.variables.push(newVar);
+        if (activeEditorModal.kind === 'button') {
+            activeEditorModal.draft.setVariables.push({
+                var: newVar.name,
+                op: 'set',
+                value: newVar.type === 'boolean' ? true : newVar.default
+            });
+        } else {
+            activeEditorModal.draft.conditions.push(
+                newVar.type === 'boolean'
+                    ? { var: newVar.name, operator: 'is_true' }
+                    : { var: newVar.name, operator: 'equals', value: newVar.default }
+            );
+        }
+        activeEditorModal.showQuickVar = false;
+        activeEditorModal.quickVar = { name: '', label: '', type: 'boolean', default: false, options: '' };
+        renderVariablesList();
+        renderEditorModalBody();
+    }
+
+    function saveEditorModal() {
+        if (!activeEditorModal) return;
+        const node = state.steps.find(s => s.id === activeEditorModal.stepId);
+        if (!node) { closeEditorModal(); return; }
+
+        if (activeEditorModal.kind === 'button') {
+            const d = activeEditorModal.draft;
+            const cleanedActions = d.setVariables
+                .filter(a => a && a.var && VAR_NAME_REGEX.test(a.var))
+                .map(a => {
+                    const def = getVarDef(a.var);
+                    const op = VAR_OPS.includes(a.op) ? a.op : 'set';
+                    if (op === 'toggle' || op === 'clear') return { var: a.var, op };
+                    return { var: a.var, op, value: def ? coerceVarValue(def.type, a.value) : a.value };
+                });
+            const nextBtn = {
+                label: d.label.trim() || 'New Button',
+                target: d.target || 'reset',
+                style: BUTTON_STYLES.includes(d.style) ? d.style : 'btn-primary'
+            };
+            if (cleanedActions.length) nextBtn.setVariables = cleanedActions;
+            node.buttons[activeEditorModal.index] = nextBtn;
+        } else {
+            const d = activeEditorModal.draft;
+            const cleanedConds = d.conditions
+                .filter(c => c && c.var && VAR_NAME_REGEX.test(c.var) && SWITCH_OPERATOR_VALUES.includes(c.operator))
+                .map(c => {
+                    if (UNARY_OPERATORS.has(c.operator)) return { var: c.var, operator: c.operator };
+                    const def = getVarDef(c.var);
+                    return { var: c.var, operator: c.operator, value: def ? coerceVarValue(def.type, c.value) : c.value };
+                });
+            node.cases[activeEditorModal.index] = {
+                label: d.label.trim() || `Case ${activeEditorModal.index + 1}`,
+                match: d.match === 'any' ? 'any' : 'all',
+                conditions: cleanedConds,
+                target: d.target || 'reset'
+            };
+        }
+        closeEditorModal(false);
+        render();
+    }
+
+    /* ---------- Canvas Interaction & Wiring ---------- */
+
+    function beginConnection(stepId, outputIndex, kind, itemIndex) {
+        connectingSource = { stepId, outputIndex, kind, itemIndex, pointer: null };
+        renderFlow();
+    }
+
+    function finishConnection(targetId) {
+        if (!connectingSource) return;
+        const source = state.steps.find(step => step.id === connectingSource.stepId);
+        if (source) {
+            if (connectingSource.kind === 'button' && source.buttons[connectingSource.itemIndex]) {
+                source.buttons[connectingSource.itemIndex].target = targetId;
+            } else if (connectingSource.kind === 'case' && source.cases[connectingSource.itemIndex]) {
+                source.cases[connectingSource.itemIndex].target = targetId;
+            } else if (connectingSource.kind === 'default') {
+                source.defaultTarget = targetId;
+            }
+        }
+        connectingSource = null;
+        render();
+    }
+
+    function startNodeDrag(event, stepId) {
+        if (event.button !== 0 || event.target.closest('button')) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (stepId !== 'reset') {
+            selectedStepId = stepId;
+            renderInspector();
+            document.querySelectorAll('.graph-node').forEach(node => node.classList.toggle('selected', node.dataset.stepId === stepId));
+        }
+        const position = stepId === 'reset' ? state.canvas.reset : state.canvas.nodes[stepId];
+        dragState = { stepId, startX: event.clientX, startY: event.clientY, nodeX: position.x, nodeY: position.y };
+    }
+
+    function startPan(event) {
+        if (event.button !== 0 || event.target.closest('.graph-node, .reset-node')) return;
+        panState = { startX: event.clientX, startY: event.clientY, viewX: graphView.x, viewY: graphView.y };
+        document.getElementById('graph-viewport').classList.add('panning');
+        event.preventDefault();
+    }
+
+    function movePointer(event) {
+        if (dragState) {
+            const position = dragState.stepId === 'reset' ? state.canvas.reset : state.canvas.nodes[dragState.stepId];
+            position.x = Math.max(10, dragState.nodeX + (event.clientX - dragState.startX) / graphView.scale);
+            position.y = Math.max(10, dragState.nodeY + (event.clientY - dragState.startY) / graphView.scale);
+            const node = [...document.querySelectorAll('.graph-node, .reset-node')].find(item => item.dataset.stepId === dragState.stepId);
+            if (node) { node.style.left = position.x + 'px'; node.style.top = position.y + 'px'; }
+            drawEdges();
+        } else if (panState) {
+            graphView.x = panState.viewX + event.clientX - panState.startX;
+            graphView.y = panState.viewY + event.clientY - panState.startY;
+            applyGraphTransform();
+            drawEdges();
+        } else if (connectingSource) {
+            const viewport = document.getElementById('graph-viewport');
+            const bounds = viewport.getBoundingClientRect();
+            connectingSource.pointer = { x: (event.clientX - bounds.left - graphView.x) / graphView.scale, y: (event.clientY - bounds.top - graphView.y) / graphView.scale };
+            drawEdges();
+        }
+    }
+
+    function endPointer() {
+        dragState = null;
+        panState = null;
+        const viewport = document.getElementById('graph-viewport');
+        if (viewport) viewport.classList.remove('panning');
+    }
+
+    function applyGraphTransform() {
+        const world = document.getElementById('graph-world');
+        if (world) world.style.transform = `translate(${graphView.x}px, ${graphView.y}px) scale(${graphView.scale})`;
+    }
+
+    function zoomGraph(factor) {
+        const viewport = document.getElementById('graph-viewport');
+        const bounds = viewport.getBoundingClientRect();
+        zoomAt(bounds.left + bounds.width / 2, bounds.top + bounds.height / 2, factor);
+    }
+
+    function zoomAtPointer(event) {
+        event.preventDefault();
+        zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 1.1 : 0.9);
+    }
+
+    function zoomAt(clientX, clientY, factor) {
+        const viewport = document.getElementById('graph-viewport');
+        const bounds = viewport.getBoundingClientRect();
+        const localX = clientX - bounds.left;
+        const localY = clientY - bounds.top;
+        const graphX = (localX - graphView.x) / graphView.scale;
+        const graphY = (localY - graphView.y) / graphView.scale;
+        graphView.scale = Math.min(1.8, Math.max(0.08, graphView.scale * factor));
+        graphView.x = localX - graphX * graphView.scale;
+        graphView.y = localY - graphY * graphView.scale;
+        applyGraphTransform();
+        drawEdges();
+    }
+
+    function fitGraph() {
+        const viewport = document.getElementById('graph-viewport');
+        if (!viewport) return;
+        const positions = state.steps.map(step => ({
+            x: state.canvas.nodes[step.id].x,
+            y: state.canvas.nodes[step.id].y,
+            height: 140 + getNodeOutputs(step).length * 34
+        })).concat([{ x: state.canvas.reset.x, y: state.canvas.reset.y, height: 58 }]);
+        const minX = 0;
+        const minY = 0;
+        const maxX = Math.max(1100, ...positions.map(position => position.x + 264 + 180));
+        const maxY = Math.max(700, ...positions.map(position => position.y + position.height + 160));
+        const bounds = viewport.getBoundingClientRect();
+        graphView.scale = Math.min(1.15, Math.max(0.08, Math.min((bounds.width - 80) / (maxX - minX), (bounds.height - 80) / (maxY - minY))));
+        graphView.x = (bounds.width - (maxX - minX) * graphView.scale) / 2 - minX * graphView.scale;
+        graphView.y = (bounds.height - (maxY - minY) * graphView.scale) / 2 - minY * graphView.scale;
+        applyGraphTransform();
+        drawEdges();
+    }
+
+    function autoArrange() {
+        const stepById = new Map(state.steps.map(step => [step.id, step]));
+        const depth = new Map([['step_1', 0]]);
+        const queue = ['step_1'];
+        for (let cursor = 0; cursor < queue.length; cursor++) {
+            const step = stepById.get(queue[cursor]);
+            getNodeOutputs(step).forEach(out => {
+                if (out.target !== 'reset' && stepById.has(out.target) && !depth.has(out.target)) {
+                    depth.set(out.target, depth.get(step.id) + 1);
+                    queue.push(out.target);
+                }
+            });
+        }
+        const lastDepth = Math.max(...depth.values());
+        state.steps.forEach(step => {
+            if (!depth.has(step.id)) depth.set(step.id, lastDepth + 1);
+        });
+        const levels = [...new Set(depth.values())].sort((a, b) => a - b);
+        let column = 0;
+        levels.forEach(level => {
+            const stepsAtLevel = state.steps.filter(step => depth.get(step.id) === level);
+            for (let offset = 0; offset < stepsAtLevel.length; offset += 7) {
+                let rowY = 90;
+                stepsAtLevel.slice(offset, offset + 7).forEach(step => {
+                    state.canvas.nodes[step.id] = { x: 100 + column * 350, y: rowY };
+                    rowY += Math.max(220, 160 + getNodeOutputs(step).length * 34);
+                });
+                column++;
+            }
+        });
+        const resetSources = state.steps.filter(step => getNodeOutputs(step).some(out => out.target === 'reset'));
+        const resetX = 100 + column * 350;
+        const resetY = resetSources.length
+            ? resetSources.reduce((sum, step) => sum + state.canvas.nodes[step.id].y, 0) / resetSources.length
+            : 90;
+        state.canvas.reset = { x: resetX, y: resetY };
+        render();
+        fitGraph();
+    }
+
+    function ensureLayout() {
+        if (!state.canvas || typeof state.canvas !== 'object') state.canvas = { nodes: {} };
+        if (!state.canvas.nodes || typeof state.canvas.nodes !== 'object') state.canvas.nodes = {};
+        state.canvas.nodes = Object.assign(Object.create(null), state.canvas.nodes);
+        if (!state.canvas.reset || !Number.isFinite(state.canvas.reset.x) || !Number.isFinite(state.canvas.reset.y)) state.canvas.reset = { x: 760, y: 145 };
+        state.steps.forEach((step, index) => {
+            const position = state.canvas.nodes[step.id];
+            if (!position || !Number.isFinite(position.x) || !Number.isFinite(position.y)) {
+                state.canvas.nodes[step.id] = index === 0 ? { x: 100, y: 140 } : { x: 380, y: 100 + (index - 1) * 220 };
+            }
+        });
+    }
+
+    function newNodeId(prefix = 'step_') {
+        let id;
+        do { id = prefix + Math.random().toString(36).slice(2, 8); }
+        while (id === 'reset' || state.steps.some(step => step.id === id));
+        return id;
+    }
+
+    function addStep() {
+        const id = newNodeId('step_');
+        const index = state.steps.length;
+        state.steps.push({ id, type: 'step', title: 'New Step', badge: '', alert_type: '', alert_text: '', script: '', note: '', buttons: [] });
+        state.canvas.nodes[id] = { x: 380, y: 100 + Math.max(0, index - 1) * 220 };
+        selectedStepId = id;
+        render();
+    }
+
+    function addSwitch() {
+        const id = newNodeId('switch_');
+        const index = state.steps.length;
+        state.steps.push({ id, type: 'switch', title: 'New Switch', cases: [], defaultTarget: 'reset' });
+        state.canvas.nodes[id] = { x: 380, y: 100 + Math.max(0, index - 1) * 220 };
+        selectedStepId = id;
+        render();
+    }
+
+    function deleteStep(id) {
+        if (id === 'step_1') return;
+        const incoming = state.steps.flatMap(step => getNodeOutputs(step).filter(out => out.target === id).map(() => step.id));
+        if (incoming.length) {
+            alert('This node has incoming connections from: ' + [...new Set(incoming)].join(', ') + '. Retarget or remove those outputs before deleting it.');
+            return;
+        }
+        if (!confirm('Delete node "' + id + '"?')) return;
+        state.steps = state.steps.filter(step => step.id !== id);
+        delete state.canvas.nodes[id];
+        selectedStepId = 'step_1';
+        render();
+    }
+
+    function addItem(key) { state[key].push({ type: 'response', id: '', label: '', content: '' }); render(); }
+    function updateItem(key, idx, field, value) { state[key][idx][field] = value; render(); }
+    function deleteItem(key, idx) { state[key].splice(idx, 1); render(); }
+
+    function normalizeImportedConfig(config) {
+        if (!Array.isArray(config.variables)) config.variables = [];
+        config.variables = config.variables.map(v => {
+            const type = VAR_TYPES.includes(v.type) ? v.type : 'text';
+            const clean = { name: v.name.trim(), label: v.label || v.name.trim(), type, default: coerceVarValue(type, v.default) };
+            if (type === 'select') clean.options = Array.isArray(v.options) ? v.options.map(String) : [];
+            return clean;
+        });
+        config.steps = config.steps.map(step => {
+            const type = step.type || 'step';
+            if (type === 'switch') {
+                return {
+                    id: step.id,
+                    type: 'switch',
+                    title: step.title || '',
+                    cases: Array.isArray(step.cases) ? step.cases.map(c => ({
+                        label: c.label || '',
+                        match: c.match === 'any' ? 'any' : 'all',
+                        conditions: Array.isArray(c.conditions) ? c.conditions : [],
+                        target: c.target || 'reset'
+                    })) : [],
+                    defaultTarget: step.defaultTarget || 'reset'
+                };
+            }
+            return {
+                id: step.id,
+                type: 'step',
+                title: step.title || '',
+                badge: step.badge || '',
+                alert_type: step.alert_type || '',
+                alert_text: step.alert_text || '',
+                script: step.script || '',
+                note: step.note || '',
+                buttons: Array.isArray(step.buttons) ? step.buttons : []
+            };
+        });
+        config.schemaVersion = 3;
+        return config;
+    }
+
+    function validateConfig(config) {
+        if (!config || typeof config !== 'object' || Array.isArray(config)) throw new Error('Configuration must be a JSON object.');
+        if (config.referenceLinks !== undefined) throw new Error('This configuration uses the retired referenceLinks format. Rebuild it with the unified Panic Buttons editor.');
+        if (![2, 3].includes(config.schemaVersion)) throw new Error('Unsupported configuration schema. Expected schemaVersion 2 or 3.');
+        for (const key of ['panicButtons', 'steps']) {
+            if (!Array.isArray(config[key])) throw new Error('"' + key + '" must be an array.');
+        }
+        config.panicButtons.forEach((item, index) => {
+            if (!item || typeof item !== 'object' || Array.isArray(item)) throw new Error('Panic item ' + (index + 1) + ' must be an object.');
+            if (!['response', 'reference'].includes(item.type)) throw new Error('Panic item ' + (index + 1) + ' needs type "response" or "reference".');
+            for (const field of ['id', 'label', 'content']) if (typeof item[field] !== 'string') throw new Error('Panic item ' + (index + 1) + ' needs a string "' + field + '".');
+        });
+        if (config.variables !== undefined) {
+            if (!Array.isArray(config.variables)) throw new Error('"variables" must be an array.');
+            const seenVars = new Set();
+            config.variables.forEach((variable, index) => {
+                if (!variable || typeof variable !== 'object' || Array.isArray(variable)) throw new Error('Variable ' + (index + 1) + ' must be an object.');
+                if (typeof variable.name !== 'string' || !VAR_NAME_REGEX.test(variable.name.trim())) throw new Error('Variable ' + (index + 1) + ' needs a valid identifier name.');
+                const name = variable.name.trim();
+                if (seenVars.has(name)) throw new Error('Duplicate variable name: "' + name + '".');
+                seenVars.add(name);
+                if (!VAR_TYPES.includes(variable.type)) throw new Error('Variable "' + name + '" has an unsupported type.');
+                if (variable.type === 'select' && variable.options !== undefined && !Array.isArray(variable.options)) throw new Error('Select variable "' + name + '" needs an options array.');
+            });
+        }
+        if (!config.theme || typeof config.theme !== 'object' || !THEME_PRESETS[config.theme.presetId] && config.theme.presetId !== 'custom') throw new Error('Theme preset is missing or unsupported.');
+        if (!['light', 'dark'].includes(config.theme.defaultMode)) throw new Error('Theme defaultMode must be "light" or "dark".');
+        if (!config.theme.palettes || typeof config.theme.palettes !== 'object') throw new Error('Theme palettes are missing.');
+        for (const mode of ['light', 'dark']) {
+            const palette = config.theme.palettes[mode];
+            if (!palette || typeof palette !== 'object') throw new Error('Theme palette "' + mode + '" is missing.');
+            const fallbackPalette = createTheme(config.theme.presetId === 'custom' ? config.theme.basePresetId || 'blue' : config.theme.presetId).palettes[mode];
+            if (!palette.manager) palette.manager = { ...fallbackPalette.manager };
+            for (const group of Object.keys(THEME_TOKEN_GROUPS)) {
+                if (!palette[group] || typeof palette[group] !== 'object') throw new Error('Theme color group "' + group + '" is missing from "' + mode + '".');
+                for (const token of THEME_TOKENS[group]) {
+                    if (['primaryButtonBg', 'primaryButtonText'].includes(token) && palette[group][token] === undefined) palette[group][token] = fallbackPalette[group][token];
+                    if (!/^#[0-9a-fA-F]{6}$/.test(palette[group][token] || '')) throw new Error('Theme color "' + group + '.' + token + '" in "' + mode + '" must be a six-digit hex value.');
+                }
+            }
+        }
+        if (!config.steps.length || !config.steps[0] || config.steps[0].id !== 'step_1') throw new Error('The first step must have ID "step_1".');
+        if ((config.steps[0].type || 'step') !== 'step') throw new Error('"step_1" must be a conversational step, not a switch.');
+        const ids = new Set();
+        config.steps.forEach((step, index) => {
+            if (!step || typeof step !== 'object' || typeof step.id !== 'string' || !step.id.trim()) throw new Error('Node ' + (index + 1) + ' needs a non-empty ID.');
+            if (step.id === 'reset') throw new Error('"reset" is reserved for the flow reset action.');
+            if (ids.has(step.id)) throw new Error('Duplicate node ID: "' + step.id + '".');
+            ids.add(step.id);
+            const nodeType = step.type || 'step';
+            if (!['step', 'switch'].includes(nodeType)) throw new Error('Node "' + step.id + '" has unsupported type "' + nodeType + '".');
+            if (nodeType === 'switch') {
+                if (typeof step.title !== 'string') throw new Error('Switch "' + step.id + '" needs a string title.');
+                if (!Array.isArray(step.cases)) throw new Error('Switch "' + step.id + '" needs a cases array.');
+                if (typeof step.defaultTarget !== 'string' || !step.defaultTarget.trim()) throw new Error('Switch "' + step.id + '" needs a defaultTarget.');
+                step.cases.forEach((c, idx) => {
+                    if (!c || typeof c.label !== 'string' || typeof c.target !== 'string' || !Array.isArray(c.conditions)) throw new Error('Case ' + (idx + 1) + ' on switch "' + step.id + '" is invalid.');
+                    if (c.match !== undefined && !['all', 'any'].includes(c.match)) throw new Error('Case ' + (idx + 1) + ' on switch "' + step.id + '" has an invalid match mode.');
+                    c.conditions.forEach((cond, cIdx) => {
+                        if (!cond || typeof cond.var !== 'string' || !VAR_NAME_REGEX.test(cond.var.trim()) || !SWITCH_OPERATOR_VALUES.includes(cond.operator)) throw new Error('Condition ' + (cIdx + 1) + ' in case ' + (idx + 1) + ' on "' + step.id + '" is invalid.');
+                    });
+                });
+            } else {
+                for (const field of ['title', 'badge', 'script']) if (typeof step[field] !== 'string') throw new Error('Step "' + step.id + '" needs a string "' + field + '".');
+                if (!Array.isArray(step.buttons)) throw new Error('Buttons for step "' + step.id + '" must be an array.');
+                if (step.alert_type && !['warning', 'stop', 'info', 'success'].includes(step.alert_type)) throw new Error('Unsupported alert type on step "' + step.id + '".');
+                step.buttons.forEach((button, buttonIndex) => {
+                    if (!button || typeof button.label !== 'string' || typeof button.target !== 'string' || !BUTTON_STYLES.includes(button.style)) throw new Error('Button ' + (buttonIndex + 1) + ' on "' + step.id + '" has an unsupported style or missing values.');
+                    if (button.setVariables !== undefined) {
+                        if (!Array.isArray(button.setVariables)) throw new Error('setVariables on button "' + button.label + '" must be an array.');
+                        button.setVariables.forEach((a, aIdx) => {
+                            if (!a || typeof a.var !== 'string' || !VAR_NAME_REGEX.test(a.var.trim()) || !VAR_OPS.includes(a.op || 'set')) throw new Error('Variable action ' + (aIdx + 1) + ' on button "' + button.label + '" is invalid.');
+                        });
+                    }
+                });
+            }
+        });
+        config.steps.forEach(step => {
+            if ((step.type || 'step') === 'switch') {
+                if (step.defaultTarget !== 'reset' && !ids.has(step.defaultTarget)) throw new Error('Switch "' + step.id + '" defaultTarget points to missing node "' + step.defaultTarget + '".');
+                step.cases.forEach((c, idx) => {
+                    if (c.target !== 'reset' && !ids.has(c.target)) throw new Error('Case ' + (idx + 1) + ' on switch "' + step.id + '" points to missing node "' + c.target + '".');
+                });
+            } else {
+                step.buttons.forEach(button => {
+                    if (button.target !== 'reset' && !ids.has(button.target)) throw new Error('Button "' + button.label + '" on "' + step.id + '" points to missing node "' + button.target + '".');
+                });
+            }
+        });
+        if (config.canvas !== undefined && (!config.canvas || typeof config.canvas !== 'object' || Array.isArray(config.canvas))) throw new Error('"canvas" layout metadata must be an object.');
+        if (config.canvas && config.canvas.nodes !== undefined) {
+            if (!config.canvas.nodes || typeof config.canvas.nodes !== 'object' || Array.isArray(config.canvas.nodes)) throw new Error('"canvas.nodes" must be an object.');
+            Object.entries(config.canvas.nodes).forEach(([id, position]) => {
+                if (!position || typeof position !== 'object' || !Number.isFinite(position.x) || !Number.isFinite(position.y)) throw new Error('Canvas position for "' + id + '" needs numeric x and y values.');
+            });
+        }
+        if (config.canvas && config.canvas.reset !== undefined) {
+            const position = config.canvas.reset;
+            if (!position || typeof position !== 'object' || !Number.isFinite(position.x) || !Number.isFinite(position.y)) throw new Error('Canvas reset position needs numeric x and y values.');
+        }
+    }
+
+    async function copyJSON() {
+        const text = document.getElementById('json-output').innerText;
+        try {
+            await navigator.clipboard.writeText(text);
+            alert('JSON copied to clipboard.');
+        } catch (error) {
+            window.prompt('Copy the configuration JSON:', text);
+        }
+    }
+
+    function importJSON() {
+        try {
+            const parsed = JSON.parse(document.getElementById('import-area').value);
+            validateConfig(parsed);
+            state = normalizeImportedConfig(parsed);
+            ensureLayout();
+            selectedStepId = 'step_1';
+            connectingSource = null;
+            graphHasInitialFit = false;
+            graphView = { x: 30, y: 30, scale: 1 };
+            render();
+            alert('JSON loaded successfully.');
+        } catch (error) {
+            alert('Invalid configuration: ' + error.message);
+        }
+    }
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            if (activeEditorModal) {
+                closeEditorModal();
+                return;
+            }
+            if (connectingSource) {
+                connectingSource = null;
+                renderFlow();
+            }
+        }
+    });
+    document.addEventListener('pointerup', endPointer);
+
+    document.getElementById('meta-updated').value = state.lastUpdated;
+    render();
+</script>
+</body>
+</html>
