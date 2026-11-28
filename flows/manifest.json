@@ -3,6 +3,15 @@
   "title": "Virtual Retail Call Center",
   "sharedResources": "shared-resources.json",
   "includeEmbeddedFlow": false,
+  "tools": [
+    {
+      "id": "sales-scratchpad",
+      "name": "Sales Scratchpad",
+      "icon": "🧮",
+      "description": "Compare current vs. proposed Internet, Voice & Accessory costs with state tax estimates, rebates, and talk track.",
+      "file": "../tools/sales-scratchpad.html"
+    }
+  ],
   "flows": [
     {
       "id": "retail-bundle-sales",

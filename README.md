@@ -1,110 +1,139 @@
 # OpenCallFlow 📞
 
-OpenCallFlow is a lightweight, zero-dependency, browser-based call flow assistant designed specifically for inbound sales and customer service teams. It provides agents with instant access to dynamic scripts, objection-handling "panic buttons," and live reference sheets—all without requiring a backend server or complex database setup.
+OpenCallFlow is a lightweight, zero-dependency, browser-based call flow assistant built for SMB virtual retail sales and customer service teams. It gives agents dynamic conversational scripts, conditional bundle routing, objection-handling "panic buttons," a pluggable side-by-side Toolbox (with Call Notes, CRM wrap-up copy, and an integrated Sales & Savings Scratchpad), and QA call history—without requiring a backend server or database.
 
-## Version 1.0.0
+## Version 2.0.0
 
-This release provides two self-contained offline-capable tools: a visual flow configurator and an agent assistant. It includes a unified searchable response/reference list, validated schema-versioned JSON configuration, editable light/dark palettes, and local history with JSON import/export.
+OpenCallFlow ships two primary self-contained tools alongside optional sidecar directories for multi-flow hosting:
 
-The bundled agent flow is illustrative sample content. Review and replace all scripts, prices, refund terms, security instructions, and other policies with organization-approved material before operational use.
+- **[index.html](index.html)** — Agent Assistant (runs 100% standalone as a single self-contained HTML file offline, or automatically unlocks multi-flow & Toolbox sidecars when hosted alongside `flows/` and `tools/`).
+- **[configurator.html](configurator.html)** — Visual Flow Configurator with Flow Variables, Switch Nodes, spacious Button & Switch Case Modal editors, Flow Health Validator, Interactive Dry-Run Simulator, Undo/Redo, and `manifest.json` generator.
+- **`agent.html` & `manager.htm`** — Retained v1.0.0 legacy files (untouched for backward reference).
 
----
-
-## 🎓 Building Confident Agents
-
-OpenCallFlow replaces rigid scripts with an interactive conversational blueprint. It keeps new hires on track and helps experienced agents maintain a natural call flow.
-
-### Key Benefits for Training:
-* **Dynamic Conversational Flow:** Agents navigate logically through steps based on real-time customer responses.
-* **On-the-Spot Coaching Tips:** Embed custom formatting, visual cues (e.g., `[DISCOVERY]`), and delivery reminders directly inside the script blocks for each step of the call.
-* **Objection-Handling "Panic Buttons":** Keep rebuttals for common hurdles (like *"Price is too high"* or *"I have to talk to my husband/wife"*) permanently visible in the sidebar so agents never freeze.
-
-### How to Create & Deploy Scripts:
-1. **Design the flow:** Open `manager.htm` in a browser and select **Flow Canvas**. Start at `step_1`, use **Auto arrange** to lay out larger flows, or drag node headers to position them manually. The dashed work-area boundary expands as nodes are moved outward. The **Reset flow** terminal is a normal movable node. Connections route around other nodes where possible. Connect a button output to a step input to set that response's destination. Select a node to edit its script, alerts, and ordered response buttons.
-2. **Export the flow:** Open **JSON Import/Export** and copy the configuration. The optional `canvas` property preserves node positions; the agent ignores it and continues to use the existing step and button fields.
-3. **Update the agent:** Use the agent’s **Import Config JSON** control, paste the JSON through **⚙️ Hotfix Config**, or edit the embedded `appConfig` for a managed baseline.
-4. **Performance Reviews:** Have agents use the **📜 View Call History** button to review their exact conversational path and timestamps for self-coaching or QA sessions.
-
-## Configuration, Appearance & Styles
-
-The current configuration format is schema version `2`. Panic responses and reference material share the searchable `panicButtons` collection; each item uses `type: "response"` or `type: "reference"`. The former separate `referenceLinks` format is no longer accepted.
-
-Step scripts, alerts, notes, and panic-button content support Markdown. Use `**bold**` or `__bold__`, `*italic*` or `_italic_`, `++underline++`, `~~strikethrough~~`, and `[link text](https://example.com)` for inline formatting. The renderer also supports headings, paragraphs, blockquotes, inline and fenced code, horizontal rules, ordered and unordered lists, and pipe tables. Use a single newline for a line break and a blank line to start a new paragraph; paragraph breaks include visible spacing. Raw HTML is not supported; use Markdown instead. For safety, links are limited to HTTP(S), email, telephone, and relative URLs.
-
-```json
-{
-	"schemaVersion": 2,
-	"panicButtons": [
-		{ "id": "refunds", "type": "reference", "label": "Refund policy", "content": "Refunds are available within 14 days." },
-		{ "id": "supervisor", "type": "response", "label": "Caller requests supervisor", "content": "I can connect you with a supervisor." }
-	]
-}
-```
-
-The manager’s **Appearance** tab provides paired light and dark palettes for the agent and manager interfaces. Presets include OpenCallFlow Blue, T-Mobile Magenta, Verizon Red, AT&T Sky Blue, Rich Purple, Forest Green, Amber Gold, and Monochrome. Every color token can be edited with a color picker or hex value; custom palettes are included in exported JSON. The agent’s mode switch remembers its choice locally when browser storage is available and otherwise uses the configured default.
-
-Flow steps support these alert types:
-
-| Alert type | Example | Use |
-| --- | --- | --- |
-| `warning` | `"alert_type": "warning"` | Caution or reminder |
-| `stop` | `"alert_type": "stop"` | Required stop or escalation |
-| `info` | `"alert_type": "info"` | Neutral guidance |
-| `success` | `"alert_type": "success"` | Confirmation or successful outcome |
-
-Response buttons support these styles:
-
-| Button style | Appearance |
-| --- | --- |
-| `btn-primary` | Brand color, primary action |
-| `btn-secondary` | Neutral secondary action |
-| `btn-success` | Success color |
-| `btn-danger` | Danger color |
-| `btn-warning` | Warning color |
-| `btn-outline` | Transparent with brand outline |
-
-Example step fragment:
-
-```json
-{
-	"alert_type": "info",
-	"alert_text": "Confirm the preferred installation date.",
-	"buttons": [
-		{ "label": "Confirm", "target": "orderConfirmation", "style": "btn-success" },
-		{ "label": "Review options", "target": "handleObjections", "style": "btn-outline" }
-	]
-}
-```
+> **Note:** Bundled sample flows and tax/pricing estimates are illustrative only. Review and replace all scripts, pricing, promotions, refund terms, and disclosures with organization-approved material before operational use.
 
 ---
 
-## Operational Features
+## Core Capabilities
 
-* **Guided call flows:** Agents navigate configured steps and responses based on the conversation.
-* **Editable references:** Keep response scripts and reference material searchable from one sidebar.
-* **Local history:** Review and export recorded flow paths and timestamps from the current browser profile.
-* **Portable configuration:** Move manager-generated JSON to agent copies without a service or database.
+### 1. Flow Variables, Switch Nodes & Live Placeholders (Schema v3)
+- **Button-Driven Flow Variables:** Declare `boolean`, `text`, `number`, or `select` variables. Any response button can update any number of variables on click (`set`, `toggle`, `add`, `subtract`, `clear`).
+- **Switch Nodes (`type: "switch"`):** Automatically evaluate ordered conditional cases (`ALL`/`ANY` match modes across 11 operators) and route to the first matching branch or `Default (Else)`—ideal for multi-product retail bundles (e.g., selling Internet first, then automatically bringing back the Phone pitch if the customer selected a bundle).
+- **Subtle Routing Pills & Deterministic Backtracking:** Switch transitions show a subtle inline routing pill (`⑂ Switch → Branch`). Clicking a different button on an earlier card cleanly rolls back variable state and prunes downstream cards and pills.
+- **Script Placeholders:** Use `{{varName}}` or `{{varName | fallback}}` inside scripts, alerts, notes, and checklists.
+- **Backward Compatibility:** Both `index.html` and `configurator.html` accept legacy `schemaVersion: 2` JSON configs and automatically normalize them.
+
+### 2. Standalone Single-File Mode vs. Sidecar Multi-Flow Hosting (`flows/`)
+- **Single-File Portability:** Share `index.html` alone (via email, chat, or desktop `file://`). With no sidecar files present, it makes zero network requests and drops directly into `step_1` of the embedded flow.
+- **Automatic Sidecar Discovery (HTTP/HTTPS):** Host `index.html` alongside a `flows/` folder containing `flows/manifest.json` (and optional `flows/shared-resources.json` for organization-wide `theme` and `panicButtons`).
+  - When `manifest.json` provides flows, the built-in embedded flow is hidden by default (set `"includeEmbeddedFlow": true` to include it).
+  - When multiple flows are available, **initial page load** and **🔄 New Call** both open a searchable **Flow Picker** with category badges, `1`–`9` keyboard shortcuts, and a quick **↺ Restart** shortcut for the last used flow.
+- **Offline Local Flow Library (`file://`):** Coworkers without a web server can still use **📂 Manage Flows** (or multi-select `.json` files via **Import Config JSON**) to build a local multi-flow library persisted in `localStorage`.
+
+### 3. Agent Toolbox Split-Pane & Sales Scratchpad (`tools/`)
+- Click **🧰 Toolbox** (or press `Alt+T`) to open a resizable right-hand split pane (full-width overlay on narrow screens).
+- **📝 Call Notes & CRM Wrap-Up (Always Built-In):** Capture a call Disposition, PCI-safe freeform notes, and click **📋 Copy CRM Summary** for a formatted wrap-up note (flow name, duration, disposition, key variables, confirmed disclosures, call path, and notes).
+- **🧮 Sales & Savings Scratchpad (`tools/sales-scratchpad.html`):** Registered via `flows/manifest.json` (`tools` array) or loaded offline via **+ Local Tool** (`srcdoc`). Automatically inherits OpenCallFlow's active light/dark mode and theme palette tokens and silently resets on **🔄 New Call**.
+
+### 4. Call Center Ergonomics & QA
+- **Live Call Timer (AHT):** Displays active handle time (`MM:SS`) in the header with optional soft warning thresholds (`flowMeta.targetHandleMinutes`) and logs `durationSeconds` per call.
+- **Per-Step Compliance Checklists:** Optional `checklist` items on steps (`required: true/false`) lock primary progression buttons until required disclosures are checked while keeping escape/end-call paths clickable.
+- **Sidebar Controls & Shortcuts:** Filter Panic Buttons by `All` / `Responses` / `References`, copy response/reference text in one click, collapse the sidebar (`☰`) for smaller laptop screens, and use keyboard shortcuts (`/` search, `1`–`9` active card buttons or flow picker, `Alt+T` Toolbox, `Alt+N` New Call, `Esc` close modal).
+- **Call History KPIs & CSV Export:** Review Shift KPIs (Calls Logged, Avg Handle Time, Closed/Resolved, Top Disposition), switch hops, final variables, and notes, and export logs to **CSV** or **JSON**.
+
+### 5. Flow Configurator QA & Power Tools (`configurator.html`)
+- **Spacious Modal Editors:** Compact inspector cards for Response Buttons and Switch Cases open roomy modals with live button previews, unlimited variable updates/conditions, and inline **`+ New Variable`** creation.
+- **Flow Health Validator:** Live status badge (`✓ Healthy` / `⚠ Warnings` / `✕ Issues`) flagging unreachable nodes, dead-end steps, switch cycles, broken targets, and undeclared variable references.
+- **Interactive Dry-Run Simulator (`▶ Test Flow`):** Test steps, variable updates, switch branches, and `{{varName}}` interpolation directly inside the configurator with live editable variables.
+- **Power-User Editing:** Duplicate Step/Switch, Undo/Redo (`Ctrl+Z` / `Ctrl+Y`), Download/Upload `.json` files, and a built-in **`flows/manifest.json` Builder**.
+
+---
+
+## Sidecar Directory Structure (Optional)
+
+```text
+OpenCallFlow/
+├── index.html                    # Agent Assistant (works standalone if folders below are omitted)
+├── configurator.html             # Visual Flow Configurator
+├── flows/                        # Optional sidecar multi-flow directory
+│   ├── manifest.json             # Declares flows, optional sharedResources & toolbox tools
+│   ├── shared-resources.json     # Optional shared theme & panicButtons
+│   ├── retail-bundle-sales.json
+│   └── order-support-returns.json
+└── tools/                        # Optional sidecar Toolbox utilities
+    └── sales-scratchpad.html     # OpenCallFlow-themed Sales & Savings Scratchpad
+```
+
+### Local Hosting Quick Start
+
+To test multi-flow discovery and the sidecar Sales Scratchpad locally:
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/index.html` (Agent Assistant) or `http://localhost:8000/configurator.html` (Flow Configurator).
+
+---
+
+## Configuration Reference (Schema v3)
+
+Step scripts, alerts, notes, and panic-button content support Markdown (`**bold**`, `*italic*`, `++underline++`, `~~strikethrough~~`, lists, blockquotes, code, tables, and safe links) plus `{{varName}}` / `{{varName | fallback}}` variable placeholders.
+
+Flow steps support alert types (`warning`, `stop`, `info`, `success`) and button styles (`btn-primary`, `btn-secondary`, `btn-success`, `btn-danger`, `btn-warning`, `btn-outline`).
+
+Example button with variable updates and switch node:
+
+```json
+{
+  "id": "discoverNeeds",
+  "type": "step",
+  "title": "Discover Needs",
+  "badge": "DISCOVERY",
+  "script": "\"Are you looking for Internet, Phone, or a Bundle today?\"",
+  "checklist": [
+    { "id": "chk_rec", "text": "Confirmed call recording disclosure", "required": true }
+  ],
+  "buttons": [
+    {
+      "label": "Wants Internet + Phone Bundle",
+      "target": "pitchInternet",
+      "style": "btn-success",
+      "setVariables": [
+        { "var": "wantsInternet", "op": "set", "value": true },
+        { "var": "wantsPhone", "op": "set", "value": true }
+      ]
+    }
+  ]
+}
+```
+
+```json
+{
+  "id": "switch_pending_phone",
+  "type": "switch",
+  "title": "Check Pending Phone Add-on",
+  "cases": [
+    {
+      "label": "Bundle includes Phone",
+      "match": "all",
+      "conditions": [
+        { "var": "wantsPhone", "operator": "is_true" },
+        { "var": "phoneSold", "operator": "is_false" }
+      ],
+      "target": "pitchPhone"
+    }
+  ],
+  "defaultTarget": "paymentProcessing"
+}
+```
 
 ---
 
 ## Local Operation & Data Handling
 
-OpenCallFlow is a client-side utility built entirely with vanilla HTML5, CSS3, and JavaScript. Each page is self-contained and can be opened locally without a server.
+OpenCallFlow is built entirely with vanilla HTML5, CSS3, and JavaScript with zero external CDNs or runtime dependencies.
 
-### Data Handling:
-* **Local processing:** The HTML files contain no network requests or external runtime dependencies. Hosted demos require a network connection; local copies do not.
-* **Data handling:** Call history records flow paths, configured labels, and timestamps. Custom scripts, references, or labels may contain sensitive information; do not include customer payment data or other unnecessary PII.
-* **Browser storage:** Agent config, theme preference, and history use browser storage when available. Persistence for pages opened as local files varies by browser and profile. Use JSON config/history export for portable backups.
-
-### Technical Specifications:
-* **Stack:** Vanilla JS (ES6+), HTML5, CSS3. No external CDNs or third-party dependencies.
-* **Deployment:** Both HTML files run locally as standalone files without a server. They can also be hosted statically on an internal web server or GitHub Pages.
-* **Configuration:** To ship a managed baseline, paste the manager-generated schema-version 2 JSON object into the embedded `appConfig` in `agent.html`.
-
----
-
-## 🌐 Live Demos & Setup
-
-Test the tools directly in your browser (no installation required):
-* **Agent Interface Demo:** [Test the live Agent view here](https://fortepc.github.io/OpenCallFlow/agent.html)
-* **Manager Configurator Demo:** [Test the live Manager view here](https://fortepc.github.io/OpenCallFlow/manager.htm)
+- **Local processing:** Standalone `index.html` makes zero network requests. Sidecar discovery only runs over `http:`/`https:` against relative `./flows/` paths.
+- **Data handling:** Call history stores flow paths, durations, dispositions, configured labels, variables, and agent notes in browser storage (`localStorage`). Never enter customer credit card numbers, CVV codes, or unnecessary PII.
+- **Deployment:** Run locally as standalone files or host statically on any internal web server, SharePoint/intranet, or GitHub Pages.

@@ -197,7 +197,35 @@
         .alert-banner.info { background: var(--m-info-bg); border-color: var(--m-info-border); color: var(--m-info-text); }
         .alert-banner.success { background: var(--m-success-bg); border-color: var(--m-success-border); color: var(--m-success-text); }
         .list-card label { text-transform: uppercase; }
-        #section-export { max-width: 950px; }
+        #section-export { max-width: 980px; }
+        .export-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .health-btn.ok { background: var(--m-success-bg); color: var(--m-ink); border-color: var(--m-success-border); }
+        .health-btn.warn { background: var(--m-warning-bg); color: var(--m-warning-text); border-color: var(--m-warning-border); }
+        .health-btn.err { background: var(--m-danger-bg); color: var(--m-danger-text); border-color: var(--m-danger-border); }
+        .health-list { display: flex; flex-direction: column; gap: 8px; }
+        .health-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 5px; border: 1px solid var(--m-line); background: var(--m-button-item-bg); font-size: 12px; }
+        .health-item.error { border-color: var(--m-danger-border); background: var(--m-danger-bg); color: var(--m-danger-text); }
+        .health-item.warning { border-color: var(--m-warning-border); background: var(--m-warning-bg); color: var(--m-warning-text); }
+        .chk-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 26px; gap: 6px; align-items: center; margin-top: 6px; }
+        .chk-row input[type="text"] { margin-bottom: 0; }
+        .chk-req-lbl { display: inline-flex; align-items: center; gap: 4px; margin: 0; font-size: 10px; white-space: nowrap; cursor: pointer; }
+        .chk-req-lbl input { width: auto; margin: 0; }
+        .modal-dialog.wide { max-width: 940px; }
+        .sim-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.9fr); gap: 16px; }
+        .sim-stage { display: flex; flex-direction: column; gap: 10px; }
+        .sim-card { border: 1px solid var(--m-line); border-left: 4px solid var(--m-accent); border-radius: 6px; padding: 16px; background: var(--m-panel); }
+        .sim-card h4 { margin: 0 0 8px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .sim-script { padding: 10px 12px; border-left: 3px solid var(--m-accent); background: var(--m-button-item-bg); border-radius: 0 5px 5px 0; white-space: pre-wrap; font-size: 12px; line-height: 1.5; margin-bottom: 10px; }
+        .sim-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+        .sim-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 11px; background: var(--m-warning-bg); color: var(--m-warning-text); border: 1px solid var(--m-warning-border); align-self: flex-start; }
+        .sim-vars { border: 1px solid var(--m-line); border-radius: 6px; padding: 12px; background: var(--m-button-item-bg); display: flex; flex-direction: column; gap: 8px; }
+        .sim-vars h4 { margin: 0; font-size: 12px; text-transform: uppercase; color: var(--m-muted); }
+        .sim-var-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; padding: 5px 0; border-bottom: 1px solid var(--m-row); }
+        .sim-var-row input, .sim-var-row select { width: 110px; padding: 4px 6px; margin: 0; font-size: 11px; }
+        .sim-trail { font-size: 11px; color: var(--m-muted); line-height: 1.5; }
+        .manifest-flow-row { display: grid; grid-template-columns: 1fr 1.2fr 0.8fr 1.2fr 30px; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .manifest-flow-row input { margin-bottom: 0; }
+        @media (max-width: 760px) { .sim-layout, .manifest-flow-row { grid-template-columns: 1fr; } }
         @media (max-width: 1050px) {
             #sidebar { width: 190px; flex-basis: 190px; }
             #main { padding: 18px; }
@@ -244,13 +272,23 @@
 <div id="main">
     <div id="section-meta" class="tab-content">
         <div class="section-header">
-            <h2>Global Settings</h2>
+            <div><p class="eyebrow">Metadata &amp; targets</p><h2>Global Settings</h2><p class="section-subtitle">Configure version info, flow identity for the multi-flow picker, and optional AHT target.</p></div>
         </div>
         <div class="card section-card">
-            <label>Flow Version</label>
-            <input id="meta-version" value="2.0.0" onchange="updateMeta('version', this.value)">
-            <label>Last Updated</label>
-            <input id="meta-updated" type="date" onchange="updateMeta('lastUpdated', this.value)">
+            <div class="grid-2">
+                <div><label style="margin-top:0">Flow Version</label><input id="meta-version" value="2.0.0" onchange="updateMeta('version', this.value)"></div>
+                <div><label style="margin-top:0">Last Updated</label><input id="meta-updated" type="date" onchange="updateMeta('lastUpdated', this.value)"></div>
+            </div>
+            <div class="grid-2">
+                <div><label>Flow ID (slug for sidecar filename)</label><input id="meta-flow-id" placeholder="e.g. retail-bundle-sales" onchange="updateFlowMeta('id', this.value)"></div>
+                <div><label>Flow Display Name</label><input id="meta-flow-name" placeholder="e.g. Inbound Retail & Bundle Sales" onchange="updateFlowMeta('name', this.value)"></div>
+            </div>
+            <div class="grid-2">
+                <div><label>Category</label><input id="meta-flow-category" placeholder="e.g. Sales, Support, Retention" onchange="updateFlowMeta('category', this.value)"></div>
+                <div><label>Target Handle Time (minutes, optional)</label><input id="meta-flow-aht" type="number" min="0" step="1" placeholder="e.g. 8 (leave blank to disable)" onchange="updateFlowMeta('targetHandleMinutes', this.value)"></div>
+            </div>
+            <label>Flow Description (shown in Flow Picker)</label>
+            <textarea id="meta-flow-desc" rows="2" placeholder="Brief summary shown when agents pick a flow for a new call..." onchange="updateFlowMeta('description', this.value)"></textarea>
         </div>
     </div>
 
@@ -306,6 +344,10 @@
             <div class="flow-tools">
                 <button class="action btn-add" onclick="addStep()">+ Add Step</button>
                 <button class="action btn-outline" onclick="addSwitch()">⑂ + Add Switch</button>
+                <button id="health-status-btn" class="action health-btn ok" onclick="openHealthModal()" title="Check flow for dead ends, cycles, and variable issues">✓ Healthy</button>
+                <button class="action btn-success" onclick="openSimulatorModal()" title="Test flow and switch logic interactively">▶ Test Flow</button>
+                <button id="btn-undo" class="tool-btn" title="Undo (Ctrl+Z)" aria-label="Undo" onclick="undoEdit()" disabled>↩</button>
+                <button id="btn-redo" class="tool-btn" title="Redo (Ctrl+Y)" aria-label="Redo" onclick="redoEdit()" disabled>↪</button>
                 <button class="action btn-muted" onclick="autoArrange()">Auto arrange</button>
                 <button class="tool-btn" title="Zoom out" aria-label="Zoom out" onclick="zoomGraph(0.85)">−</button>
                 <button class="tool-btn" title="Zoom in" aria-label="Zoom in" onclick="zoomGraph(1.18)">+</button>
@@ -323,12 +365,37 @@
 
     <div id="section-export" class="tab-content" style="display:none;">
         <div class="section-header">
-            <div><h2>JSON Configuration</h2><p class="section-subtitle">Exports Schema Version 3 (supports importing both Schema Version 2 and 3 JSON).</p></div>
+            <div><h2>JSON Configuration &amp; Sidecar Export</h2><p class="section-subtitle">Exports Schema Version 3 (supports importing both Schema Version 2 and 3 JSON).</p></div>
         </div>
-        <button class="action btn-add" onclick="copyJSON()">Copy to Clipboard</button>
-        <textarea id="import-area" placeholder="Paste Schema v2 or v3 JSON here to import..." style="height: 150px; margin-top:20px;"></textarea>
-        <button class="action btn-muted" onclick="importJSON()">Load JSON</button>
+        <div class="export-actions">
+            <button class="action btn-add" onclick="copyJSON()">Copy to Clipboard</button>
+            <button class="action btn-outline" onclick="downloadJSON()">⬇ Download Flow JSON</button>
+            <label class="action btn-muted" style="cursor:pointer; margin:0;">
+                ⬆ Load JSON File
+                <input type="file" accept="application/json,.json" style="display:none;" onchange="importJSONFile(event)">
+            </label>
+        </div>
+        <textarea id="import-area" placeholder="Paste Schema v2 or v3 JSON here to import..." style="height: 130px; margin-top:6px;"></textarea>
+        <button class="action btn-muted" style="margin-top:6px;" onclick="importJSON()">Load Pasted JSON</button>
+
+        <details class="card" style="margin-top:16px;">
+            <summary style="cursor:pointer; font-weight:800; color:var(--m-accent);">📄 flows/manifest.json Builder (for Multi-Flow Hosting)</summary>
+            <div id="manifest-builder" style="margin-top:12px;"></div>
+        </details>
+
         <pre id="json-output"></pre>
+    </div>
+</div>
+
+<!-- QA / Health Check / Interactive Flow Simulator Modal -->
+<div id="qa-modal-overlay" class="modal-overlay" role="presentation" onclick="closeQaModal()">
+    <div id="qa-modal-dialog" class="modal-dialog wide" role="dialog" aria-modal="true" aria-labelledby="qa-modal-title" tabindex="-1" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="qa-modal-title">Flow QA</h3>
+            <button type="button" class="modal-close" aria-label="Close" onclick="closeQaModal()">×</button>
+        </div>
+        <div id="qa-modal-body" class="modal-body"></div>
+        <div id="qa-modal-footer" class="modal-footer"></div>
     </div>
 </div>
 
@@ -424,10 +491,11 @@
         schemaVersion: 3,
         version: "2.0.0",
         lastUpdated: new Date().toISOString().split('T')[0],
+        flowMeta: { id: "my-call-flow", name: "Inbound Call Flow", category: "Sales", description: "", targetHandleMinutes: "" },
         variables: [],
         panicButtons: [],
         theme: createTheme(),
-        steps: [{ id: "step_1", type: "step", title: "Greeting", badge: "START", alert_type: "", alert_text: "", script: "", note: "", buttons: [] }],
+        steps: [{ id: "step_1", type: "step", title: "Greeting", badge: "START", alert_type: "", alert_text: "", script: "", note: "", buttons: [], checklist: [] }],
         canvas: { nodes: { step_1: { x: 100, y: 140 } }, reset: { x: 760, y: 145 } }
     };
     let selectedStepId = 'step_1';
@@ -439,6 +507,52 @@
     let themeEditMode = 'light';
     let activeEditorModal = null;
     let modalReturnFocus = null;
+    let undoStack = [];
+    let redoStack = [];
+    const MAX_UNDO_HISTORY = 40;
+    let simState = null;
+    let manifestDraft = {
+        schemaVersion: 1,
+        title: 'Virtual Retail Call Center',
+        sharedResources: 'shared-resources.json',
+        includeEmbeddedFlow: false,
+        includeSalesScratchpad: true,
+        flows: [
+            { id: 'retail-bundle-sales', name: 'Inbound Retail & Bundle Sales', category: 'Sales', file: 'retail-bundle-sales.json', description: 'Internet, Phone & Bundle sales flow.' }
+        ]
+    };
+
+    function pushUndoSnapshot() {
+        undoStack.push(JSON.stringify({ state, selectedStepId }));
+        if (undoStack.length > MAX_UNDO_HISTORY) undoStack.shift();
+        redoStack = [];
+        updateUndoRedoButtons();
+    }
+
+    function updateUndoRedoButtons() {
+        const u = document.getElementById('btn-undo');
+        const r = document.getElementById('btn-redo');
+        if (u) u.disabled = undoStack.length === 0;
+        if (r) r.disabled = redoStack.length === 0;
+    }
+
+    function undoEdit() {
+        if (!undoStack.length) return;
+        redoStack.push(JSON.stringify({ state, selectedStepId }));
+        const prev = JSON.parse(undoStack.pop());
+        state = prev.state;
+        selectedStepId = prev.selectedStepId || 'step_1';
+        render();
+    }
+
+    function redoEdit() {
+        if (!redoStack.length) return;
+        undoStack.push(JSON.stringify({ state, selectedStepId }));
+        const next = JSON.parse(redoStack.pop());
+        state = next.state;
+        selectedStepId = next.selectedStepId || 'step_1';
+        render();
+    }
 
     function safe(value) {
         return String(value == null ? '' : value)
@@ -565,11 +679,34 @@
         }
     }
 
-    function updateMeta(field, value) { state[field] = value; render(); }
+    function updateMeta(field, value) { pushUndoSnapshot(); state[field] = value; render(); }
+
+    function updateFlowMeta(field, value) {
+        pushUndoSnapshot();
+        if (!state.flowMeta || typeof state.flowMeta !== 'object') state.flowMeta = {};
+        if (field === 'targetHandleMinutes') {
+            const num = Number(value);
+            state.flowMeta.targetHandleMinutes = value === '' || !Number.isFinite(num) || num <= 0 ? '' : num;
+        } else {
+            state.flowMeta[field] = value;
+        }
+        render();
+    }
 
     function buildExportObject() {
         const exportState = JSON.parse(JSON.stringify(state));
         exportState.schemaVersion = 3;
+        if (exportState.flowMeta && typeof exportState.flowMeta === 'object') {
+            const fm = {};
+            if (exportState.flowMeta.id?.trim()) fm.id = exportState.flowMeta.id.trim();
+            if (exportState.flowMeta.name?.trim()) fm.name = exportState.flowMeta.name.trim();
+            if (exportState.flowMeta.category?.trim()) fm.category = exportState.flowMeta.category.trim();
+            if (exportState.flowMeta.description?.trim()) fm.description = exportState.flowMeta.description.trim();
+            const aht = Number(exportState.flowMeta.targetHandleMinutes);
+            if (Number.isFinite(aht) && aht > 0) fm.targetHandleMinutes = aht;
+            if (Object.keys(fm).length) exportState.flowMeta = fm;
+            else delete exportState.flowMeta;
+        }
         exportState.variables = (exportState.variables || []).map(v => {
             const clean = { name: v.name, label: v.label || v.name, type: v.type, default: coerceVarValue(v.type, v.default) };
             if (v.type === 'select') clean.options = Array.isArray(v.options) ? v.options : [];
@@ -581,6 +718,11 @@
                 if (!step.alert_type) delete step.alert_type;
                 if (!step.alert_text) delete step.alert_text;
                 if (!step.note) delete step.note;
+                if (Array.isArray(step.checklist)) {
+                    step.checklist = step.checklist.filter(c => c && typeof c.text === 'string' && c.text.trim())
+                        .map((c, idx) => ({ id: c.id || `chk_${idx + 1}`, text: c.text.trim(), required: !!c.required }));
+                    if (!step.checklist.length) delete step.checklist;
+                }
                 (step.buttons || []).forEach(btn => {
                     if (!Array.isArray(btn.setVariables) || !btn.setVariables.length) delete btn.setVariables;
                 });
@@ -592,12 +734,22 @@
     function render() {
         document.getElementById('meta-version').value = state.version || '';
         document.getElementById('meta-updated').value = state.lastUpdated || '';
+        const fm = state.flowMeta || {};
+        const setIf = (id, val) => { const el = document.getElementById(id); if (el) el.value = val ?? ''; };
+        setIf('meta-flow-id', fm.id || '');
+        setIf('meta-flow-name', fm.name || '');
+        setIf('meta-flow-category', fm.category || '');
+        setIf('meta-flow-desc', fm.description || '');
+        setIf('meta-flow-aht', fm.targetHandleMinutes || '');
         renderVariablesList();
         renderList('list-panic', 'panicButtons', ['type', 'id', 'label', 'content']);
         renderThemeControls();
         renderThemeEditor();
         ensureLayout();
         renderFlow();
+        updateHealthBadge();
+        updateUndoRedoButtons();
+        renderManifestBuilder();
         document.getElementById('json-output').innerText = JSON.stringify(buildExportObject(), null, 2);
     }
 
@@ -1267,6 +1419,16 @@
             <div class="field-note">Markdown and <code>{{varName}}</code> / <code>{{varName | fallback}}</code> placeholders are supported. Use ++text++ for underline.</div>
             <label>Note</label><textarea rows="3" data-step-field="note">${safe(step.note)}</textarea>
             <div class="button-editor">
+                <div class="button-editor-head"><h4>Compliance Checklist (${(step.checklist || []).length})</h4><span class="field-note">Optional disclosures</span></div>
+                ${(step.checklist || []).map((item, idx) => `
+                    <div class="chk-row">
+                        <input type="text" data-chk-text="${idx}" value="${safe(item.text)}" placeholder="e.g. Disclosed 14-day return policy">
+                        <label class="chk-req-lbl"><input type="checkbox" data-chk-req="${idx}" ${item.required ? 'checked' : ''}> Req</label>
+                        <button type="button" class="mini-btn danger" data-chk-del="${idx}" title="Remove checklist item">×</button>
+                    </div>`).join('')}
+                <button type="button" class="action btn-muted" data-chk-add="1">+ Add checklist item</button>
+            </div>
+            <div class="button-editor">
                 <div class="button-editor-head"><h4>Response buttons (${step.buttons.length})</h4><span class="field-note">Click Edit for details &amp; vars</span></div>
                 ${step.buttons.map((button, index) => {
                     const vars = Array.isArray(button.setVariables) ? button.setVariables : [];
@@ -1288,9 +1450,17 @@
                     </div>`;
                 }).join('')}
                 <button type="button" class="action btn-muted" data-button-action="add">+ Add response button</button>
+                <button type="button" class="action btn-outline" data-duplicate-node="1">⧉ Duplicate Step</button>
             </div>`;
 
         inspector.querySelectorAll('[data-step-field]').forEach(field => field.addEventListener('change', () => updateStepField(field.dataset.stepField, field.value)));
+        inspector.querySelectorAll('[data-chk-text]').forEach(el => el.addEventListener('change', () => updateChecklistItem(Number(el.dataset.chkText), 'text', el.value)));
+        inspector.querySelectorAll('[data-chk-req]').forEach(el => el.addEventListener('change', () => updateChecklistItem(Number(el.dataset.chkReq), 'required', el.checked)));
+        inspector.querySelectorAll('[data-chk-del]').forEach(el => el.addEventListener('click', () => deleteChecklistItem(Number(el.dataset.chkDel))));
+        const chkAdd = inspector.querySelector('[data-chk-add]');
+        if (chkAdd) chkAdd.addEventListener('click', addChecklistItem);
+        const dupBtn = inspector.querySelector('[data-duplicate-node]');
+        if (dupBtn) dupBtn.addEventListener('click', duplicateSelectedNode);
         inspector.querySelectorAll('[data-button-action]').forEach(button => {
             button.addEventListener('click', event => {
                 event.stopPropagation();
@@ -1336,9 +1506,12 @@
                 <label>Default (Else) Destination</label>
                 <select data-step-field="defaultTarget">${buildTargetOptionsHtml(switchNode.defaultTarget)}</select>
                 <div class="field-note">Used when none of the cases above match.</div>
+                <button type="button" class="action btn-outline" data-duplicate-node="1">⧉ Duplicate Switch</button>
             </div>`;
 
         inspector.querySelectorAll('[data-step-field]').forEach(field => field.addEventListener('change', () => updateStepField(field.dataset.stepField, field.value)));
+        const dupBtn = inspector.querySelector('[data-duplicate-node]');
+        if (dupBtn) dupBtn.addEventListener('click', duplicateSelectedNode);
         inspector.querySelectorAll('[data-case-action]').forEach(button => {
             button.addEventListener('click', event => {
                 event.stopPropagation();
@@ -1353,6 +1526,7 @@
     function updateStepField(field, value) {
         const step = state.steps.find(item => item.id === selectedStepId);
         if (!step) return;
+        pushUndoSnapshot();
         if (field === 'id') {
             const nextId = value.trim();
             if (!nextId || nextId === 'reset' || state.steps.some(item => item.id === nextId)) {
@@ -2024,16 +2198,58 @@
         return id;
     }
 
+    function addChecklistItem() {
+        const step = state.steps.find(item => item.id === selectedStepId);
+        if (!step || getNodeType(step) !== 'step') return;
+        pushUndoSnapshot();
+        if (!Array.isArray(step.checklist)) step.checklist = [];
+        step.checklist.push({ id: 'chk_' + Math.random().toString(36).slice(2, 7), text: 'Confirm policy disclosure', required: false });
+        render();
+    }
+
+    function updateChecklistItem(idx, field, value) {
+        const step = state.steps.find(item => item.id === selectedStepId);
+        if (!step || !Array.isArray(step.checklist) || !step.checklist[idx]) return;
+        pushUndoSnapshot();
+        step.checklist[idx][field] = value;
+        render();
+    }
+
+    function deleteChecklistItem(idx) {
+        const step = state.steps.find(item => item.id === selectedStepId);
+        if (!step || !Array.isArray(step.checklist)) return;
+        pushUndoSnapshot();
+        step.checklist.splice(idx, 1);
+        render();
+    }
+
+    function duplicateSelectedNode() {
+        const source = state.steps.find(item => item.id === selectedStepId);
+        if (!source) return;
+        pushUndoSnapshot();
+        const isSwitch = getNodeType(source) === 'switch';
+        const copy = JSON.parse(JSON.stringify(source));
+        copy.id = newNodeId(isSwitch ? 'switch_' : 'step_');
+        copy.title = (copy.title || (isSwitch ? 'Switch' : 'Step')) + ' (Copy)';
+        state.steps.push(copy);
+        const pos = state.canvas.nodes[source.id] || { x: 320, y: 140 };
+        state.canvas.nodes[copy.id] = { x: pos.x + 40, y: pos.y + 40 };
+        selectedStepId = copy.id;
+        render();
+    }
+
     function addStep() {
+        pushUndoSnapshot();
         const id = newNodeId('step_');
         const index = state.steps.length;
-        state.steps.push({ id, type: 'step', title: 'New Step', badge: '', alert_type: '', alert_text: '', script: '', note: '', buttons: [] });
+        state.steps.push({ id, type: 'step', title: 'New Step', badge: '', alert_type: '', alert_text: '', script: '', note: '', buttons: [], checklist: [] });
         state.canvas.nodes[id] = { x: 380, y: 100 + Math.max(0, index - 1) * 220 };
         selectedStepId = id;
         render();
     }
 
     function addSwitch() {
+        pushUndoSnapshot();
         const id = newNodeId('switch_');
         const index = state.steps.length;
         state.steps.push({ id, type: 'switch', title: 'New Switch', cases: [], defaultTarget: 'reset' });
@@ -2050,6 +2266,7 @@
             return;
         }
         if (!confirm('Delete node "' + id + '"?')) return;
+        pushUndoSnapshot();
         state.steps = state.steps.filter(step => step.id !== id);
         delete state.canvas.nodes[id];
         selectedStepId = 'step_1';
@@ -2093,9 +2310,11 @@
                 alert_text: step.alert_text || '',
                 script: step.script || '',
                 note: step.note || '',
-                buttons: Array.isArray(step.buttons) ? step.buttons : []
+                buttons: Array.isArray(step.buttons) ? step.buttons : [],
+                checklist: Array.isArray(step.checklist) ? step.checklist : []
             };
         });
+        if (!config.flowMeta || typeof config.flowMeta !== 'object') config.flowMeta = {};
         config.schemaVersion = 3;
         return config;
     }
@@ -2203,6 +2422,448 @@
         }
     }
 
+    /* ---------- Phase 5: Flow Health Validator, Simulator, File Export & Manifest Builder ---------- */
+
+    function analyzeFlowHealth() {
+        const issues = [];
+        const nodeById = new Map(state.steps.map(s => [s.id, s]));
+        const declaredVars = new Set((state.variables || []).map(v => v.name));
+
+        if (!nodeById.has('step_1')) {
+            issues.push({ severity: 'error', nodeId: null, message: 'Missing required entry step "step_1".' });
+        }
+
+        // BFS reachability from step_1
+        const reachable = new Set();
+        if (nodeById.has('step_1')) {
+            const queue = ['step_1'];
+            reachable.add('step_1');
+            for (let i = 0; i < queue.length; i++) {
+                const node = nodeById.get(queue[i]);
+                getNodeOutputs(node).forEach(out => {
+                    if (out.target && out.target !== 'reset' && nodeById.has(out.target) && !reachable.has(out.target)) {
+                        reachable.add(out.target);
+                        queue.push(out.target);
+                    }
+                });
+            }
+        }
+
+        // Switch-only cycle detection via DFS
+        const switchNodes = state.steps.filter(s => getNodeType(s) === 'switch');
+        const color = new Map();
+        const visitSwitch = (id, stack) => {
+            color.set(id, 1);
+            const node = nodeById.get(id);
+            const targets = [...(node.cases || []).map(c => c.target), node.defaultTarget];
+            for (const target of targets) {
+                if (!target || target === 'reset' || !nodeById.has(target) || getNodeType(nodeById.get(target)) !== 'switch') continue;
+                if (color.get(target) === 1) {
+                    issues.push({ severity: 'error', nodeId: id, message: `Switch cycle detected: ${[...stack, target].join(' → ')}.` });
+                } else if (!color.has(target)) {
+                    visitSwitch(target, [...stack, target]);
+                }
+            }
+            color.set(id, 2);
+        };
+        switchNodes.forEach(sw => { if (!color.has(sw.id)) visitSwitch(sw.id, [sw.id]); });
+
+        // Per-node checks
+        const templateVarRegex = /\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)(?:\s*\|[^}]+)?\s*\}\}/g;
+        state.steps.forEach(node => {
+            if (!reachable.has(node.id)) {
+                issues.push({ severity: 'warning', nodeId: node.id, message: `Unreachable node "${node.id}" (${node.title || 'Untitled'}) cannot be reached from step_1.` });
+            }
+            const outputs = getNodeOutputs(node);
+            outputs.forEach(out => {
+                if (out.target !== 'reset' && !nodeById.has(out.target)) {
+                    issues.push({ severity: 'error', nodeId: node.id, message: `Output "${out.label}" on "${node.id}" points to missing node "${out.target}".` });
+                }
+            });
+
+            if (getNodeType(node) === 'switch') {
+                if (!(node.cases || []).length) {
+                    issues.push({ severity: 'warning', nodeId: node.id, message: `Switch "${node.id}" has 0 cases (it will always route to Default).` });
+                }
+                (node.cases || []).forEach((c, idx) => {
+                    if (!(c.conditions || []).length) {
+                        issues.push({ severity: 'warning', nodeId: node.id, message: `Case ${idx + 1} ("${c.label || 'Untitled'}") on "${node.id}" has no conditions and will never match.` });
+                    }
+                    (c.conditions || []).forEach(cond => {
+                        if (cond.var && !declaredVars.has(cond.var)) {
+                            issues.push({ severity: 'warning', nodeId: node.id, message: `Switch "${node.id}" references undeclared variable "${cond.var}".` });
+                        }
+                    });
+                });
+            } else {
+                if (!(node.buttons || []).length) {
+                    issues.push({ severity: 'warning', nodeId: node.id, message: `Dead-end step "${node.id}" (${node.title || 'Untitled'}) has no response buttons.` });
+                }
+                (node.buttons || []).forEach(btn => {
+                    (btn.setVariables || []).forEach(act => {
+                        if (act.var && !declaredVars.has(act.var)) {
+                            issues.push({ severity: 'warning', nodeId: node.id, message: `Button "${btn.label}" on "${node.id}" updates undeclared variable "${act.var}".` });
+                        }
+                    });
+                });
+                [node.script, node.alert_text, node.note].forEach(txt => {
+                    if (typeof txt !== 'string') return;
+                    let match;
+                    while ((match = templateVarRegex.exec(txt)) !== null) {
+                        if (!declaredVars.has(match[1])) {
+                            issues.push({ severity: 'warning', nodeId: node.id, message: `Placeholder "{{${match[1]}}}" on "${node.id}" references an undeclared variable.` });
+                        }
+                    }
+                });
+            }
+        });
+        return issues;
+    }
+
+    function updateHealthBadge() {
+        const btn = document.getElementById('health-status-btn');
+        if (!btn) return;
+        const issues = analyzeFlowHealth();
+        const errCount = issues.filter(i => i.severity === 'error').length;
+        btn.classList.remove('ok', 'warn', 'err');
+        if (errCount > 0) {
+            btn.classList.add('err');
+            btn.textContent = `✕ ${issues.length} Issue${issues.length === 1 ? '' : 's'}`;
+        } else if (issues.length > 0) {
+            btn.classList.add('warn');
+            btn.textContent = `⚠ ${issues.length} Warning${issues.length === 1 ? '' : 's'}`;
+        } else {
+            btn.classList.add('ok');
+            btn.textContent = '✓ Healthy';
+        }
+    }
+
+    function openQaModal(title) {
+        const overlay = document.getElementById('qa-modal-overlay');
+        const dialog = document.getElementById('qa-modal-dialog');
+        document.getElementById('qa-modal-title').textContent = title;
+        overlay.classList.add('open');
+        dialog.focus();
+    }
+
+    function closeQaModal() {
+        document.getElementById('qa-modal-overlay').classList.remove('open');
+        simState = null;
+    }
+
+    function openHealthModal() {
+        const issues = analyzeFlowHealth();
+        openQaModal('Flow Health Check Report');
+        const body = document.getElementById('qa-modal-body');
+        const footer = document.getElementById('qa-modal-footer');
+        if (!issues.length) {
+            body.innerHTML = '<div class="alert-banner success"><strong>All checks passed!</strong> No unreachable steps, dead ends, switch cycles, or undeclared variable references were found.</div>';
+        } else {
+            body.innerHTML = `<div class="health-list">${issues.map((issue, idx) => `
+                <div class="health-item ${issue.severity}">
+                    <span><strong>${issue.severity === 'error' ? 'ERROR' : 'WARNING'}:</strong> ${safe(issue.message)}</span>
+                    ${issue.nodeId ? `<button type="button" class="mini-btn" data-jump-node="${safe(issue.nodeId)}">Inspect</button>` : ''}
+                </div>`).join('')}</div>`;
+            body.querySelectorAll('[data-jump-node]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectStep(btn.dataset.jumpNode);
+                    closeQaModal();
+                });
+            });
+        }
+        footer.innerHTML = '<button type="button" class="action btn-add" onclick="closeQaModal()">Close</button>';
+    }
+
+    /* ---------- Interactive Dry-Run Flow Simulator ---------- */
+
+    function simInterpolate(text, vars) {
+        if (typeof text !== 'string' || !text.includes('{{')) return text || '';
+        return text.replace(/\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*)(?:\s*\|\s*([^}]+?))?\s*\}\}/g, (_, name, fallback) => {
+            const v = vars[name];
+            if (v === undefined || v === null || v === '') return fallback !== undefined ? fallback.trim() : `[${name}]`;
+            if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+            return String(v);
+        });
+    }
+
+    function simEvalCondition(cond, vars) {
+        const val = vars[cond.var];
+        const op = cond.operator;
+        if (op === 'is_true') return val === true || val === 'true';
+        if (op === 'is_false') return val === false || val === 'false' || val === undefined || val === null || val === '';
+        if (op === 'is_empty') return val === undefined || val === null || String(val).trim() === '';
+        if (op === 'is_not_empty') return !(val === undefined || val === null || String(val).trim() === '');
+        if (op === 'equals' || op === 'not_equals') {
+            const def = getVarDef(cond.var);
+            const eq = def?.type === 'boolean' || typeof val === 'boolean'
+                ? coerceVarValue('boolean', val) === coerceVarValue('boolean', cond.value)
+                : def?.type === 'number' ? Number(val) === Number(cond.value)
+                : String(val ?? '') === String(cond.value ?? '');
+            return op === 'equals' ? eq : !eq;
+        }
+        if (op === 'contains') return String(val ?? '').toLowerCase().includes(String(cond.value ?? '').toLowerCase());
+        if (['gt', 'gte', 'lt', 'lte'].includes(op)) {
+            const l = Number(val), r = Number(cond.value);
+            if (!Number.isFinite(l) || !Number.isFinite(r) || val === '' || val === undefined) return false;
+            return op === 'gt' ? l > r : op === 'gte' ? l >= r : op === 'lt' ? l < r : l <= r;
+        }
+        return false;
+    }
+
+    function openSimulatorModal() {
+        const vars = {};
+        (state.variables || []).forEach(v => { vars[v.name] = coerceVarValue(v.type, v.default); });
+        simState = { nodeId: 'step_1', vars, lastHops: [], trail: ['step_1'], finished: false, error: '' };
+        openQaModal('Interactive Flow Simulator (Dry Run)');
+        renderSimulatorModal();
+    }
+
+    function simChooseButton(buttonIndex) {
+        if (!simState) return;
+        const node = state.steps.find(s => s.id === simState.nodeId);
+        const btn = node?.buttons?.[buttonIndex];
+        if (!btn) return;
+        (btn.setVariables || []).forEach(act => {
+            const def = getVarDef(act.var);
+            const op = act.op || 'set';
+            if (op === 'set') simState.vars[act.var] = coerceVarValue(def?.type || typeof act.value, act.value);
+            else if (op === 'toggle') simState.vars[act.var] = !Boolean(simState.vars[act.var]);
+            else if (op === 'add') simState.vars[act.var] = (Number(simState.vars[act.var]) || 0) + (Number(act.value) || 0);
+            else if (op === 'subtract') simState.vars[act.var] = (Number(simState.vars[act.var]) || 0) - (Number(act.value) || 0);
+            else if (op === 'clear') simState.vars[act.var] = def ? coerceVarValue(def.type, def.default) : '';
+        });
+
+        let targetId = btn.target;
+        const hops = [];
+        const nodeById = new Map(state.steps.map(s => [s.id, s]));
+        while (targetId && targetId !== 'reset' && getNodeType(nodeById.get(targetId)) === 'switch') {
+            if (hops.length >= 20) {
+                simState.error = `Switch routing cycle detected after 20 hops at "${targetId}".`;
+                renderSimulatorModal();
+                return;
+            }
+            const sw = nodeById.get(targetId);
+            let matched = null;
+            let matchedIdx = -1;
+            for (let i = 0; i < (sw.cases || []).length; i++) {
+                const c = sw.cases[i];
+                if (!(c.conditions || []).length) continue;
+                const ok = c.match === 'any'
+                    ? c.conditions.some(cd => simEvalCondition(cd, simState.vars))
+                    : c.conditions.every(cd => simEvalCondition(cd, simState.vars));
+                if (ok) { matched = c; matchedIdx = i; break; }
+            }
+            const next = matched ? matched.target : sw.defaultTarget;
+            hops.push({ switchTitle: sw.title || sw.id, branchLabel: matched ? (matched.label || `Case ${matchedIdx + 1}`) : 'Default' });
+            targetId = next;
+        }
+        simState.lastHops = hops;
+        simState.error = '';
+        if (targetId === 'reset') {
+            simState.finished = true;
+            simState.trail.push(`Reset flow (${btn.label})`);
+        } else if (!nodeById.has(targetId)) {
+            simState.error = `Target node "${targetId}" does not exist.`;
+        } else {
+            simState.nodeId = targetId;
+            simState.trail.push(targetId);
+        }
+        renderSimulatorModal();
+    }
+
+    function renderSimulatorModal() {
+        if (!simState) return;
+        const body = document.getElementById('qa-modal-body');
+        const footer = document.getElementById('qa-modal-footer');
+        const node = state.steps.find(s => s.id === simState.nodeId);
+
+        const hopsHtml = simState.lastHops.length
+            ? `<div class="sim-pill">⑂ ${simState.lastHops.map(h => `${safe(h.switchTitle)} → <strong>${safe(h.branchLabel)}</strong>`).join(' · ')}</div>`
+            : '';
+
+        let stageHtml = '';
+        if (simState.error) {
+            stageHtml = `<div class="alert-banner stop">${safe(simState.error)}</div>`;
+        } else if (simState.finished) {
+            stageHtml = `<div class="sim-card"><h4>Call Flow Complete (Reset Reached)</h4><p class="section-subtitle">The call reached the Reset Flow terminal cleanly. Click <strong>Restart Simulation</strong> below to test another path.</p></div>`;
+        } else if (node) {
+            const alertHtml = node.alert_text ? `<div class="alert-banner ${safe(node.alert_type || 'info')}" style="margin-bottom:8px;">${safe(simInterpolate(node.alert_text, simState.vars))}</div>` : '';
+            const chkHtml = (node.checklist || []).length
+                ? `<div style="margin:8px 0; font-size:11px;"><strong>Checklist:</strong> ${(node.checklist || []).map(c => `<label style="display:flex; gap:6px; align-items:center; margin:4px 0;"><input type="checkbox" style="width:auto; margin:0"> ${safe(simInterpolate(c.text, simState.vars))}${c.required ? ' <em>(Required)</em>' : ''}</label>`).join('')}</div>`
+                : '';
+            stageHtml = `
+                ${hopsHtml}
+                <div class="sim-card">
+                    <h4><span>${safe(node.title || node.id)}</span><span class="node-chip">${safe(node.badge || node.id)}</span></h4>
+                    ${alertHtml}
+                    <div class="sim-script">${safe(simInterpolate(node.script || '(No script text)', simState.vars))}</div>
+                    ${node.note ? `<div class="field-note"><strong>Note:</strong> ${safe(simInterpolate(node.note, simState.vars))}</div>` : ''}
+                    ${chkHtml}
+                    <div class="sim-btns">
+                        ${(node.buttons || []).map((b, i) => `<button type="button" class="action ${safe(b.style)}" data-sim-btn="${i}">${safe(b.label)}</button>`).join('') || '<span class="field-note">No buttons on this step.</span>'}
+                    </div>
+                </div>`;
+        }
+
+        const varsHtml = (state.variables || []).length === 0
+            ? '<div class="field-note">No variables defined in this flow.</div>'
+            : state.variables.map(v => {
+                const cur = simState.vars[v.name];
+                const ctrl = v.type === 'boolean'
+                    ? `<select data-sim-var="${safe(v.name)}"><option value="false" ${!cur ? 'selected' : ''}>false</option><option value="true" ${cur ? 'selected' : ''}>true</option></select>`
+                    : v.type === 'select' && (v.options || []).length
+                        ? `<select data-sim-var="${safe(v.name)}"><option value="" ${!cur ? 'selected' : ''}>(empty)</option>${v.options.map(o => `<option value="${safe(o)}" ${String(cur ?? '') === o ? 'selected' : ''}>${safe(o)}</option>`).join('')}</select>`
+                        : `<input type="${v.type === 'number' ? 'number' : 'text'}" data-sim-var="${safe(v.name)}" value="${safe(cur ?? '')}">`;
+                return `<div class="sim-var-row"><code>${safe(v.name)}</code>${ctrl}</div>`;
+            }).join('');
+
+        body.innerHTML = `
+            <div class="sim-layout">
+                <div class="sim-stage">
+                    ${stageHtml}
+                    <div class="sim-trail"><strong>Path:</strong> ${simState.trail.map(safe).join(' → ')}</div>
+                </div>
+                <div class="sim-vars">
+                    <h4>Live Variables (Editable)</h4>
+                    ${varsHtml}
+                </div>
+            </div>`;
+
+        body.querySelectorAll('[data-sim-btn]').forEach(btn => btn.addEventListener('click', () => simChooseButton(Number(btn.dataset.simBtn))));
+        body.querySelectorAll('[data-sim-var]').forEach(el => el.addEventListener('change', () => {
+            const def = getVarDef(el.dataset.simVar);
+            simState.vars[el.dataset.simVar] = coerceVarValue(def?.type || 'text', el.value);
+            renderSimulatorModal();
+        }));
+
+        footer.innerHTML = `
+            <button type="button" class="action btn-outline" onclick="openSimulatorModal()">↺ Restart Simulation</button>
+            <button type="button" class="action btn-add" onclick="closeQaModal()">Close</button>`;
+    }
+
+    /* ---------- File Download / Upload & Manifest Builder ---------- */
+
+    function downloadJSON() {
+        const exportObj = buildExportObject();
+        const slug = (exportObj.flowMeta?.id || 'open-call-flow').replace(/[^a-zA-Z0-9_-]+/g, '-');
+        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importJSONFile(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            document.getElementById('import-area').value = String(reader.result || '');
+            importJSON();
+            event.target.value = '';
+        };
+        reader.readAsText(file);
+    }
+
+    function buildManifestObject() {
+        const obj = {
+            schemaVersion: 1,
+            title: manifestDraft.title || 'Virtual Retail Call Center',
+            includeEmbeddedFlow: !!manifestDraft.includeEmbeddedFlow
+        };
+        if (manifestDraft.sharedResources?.trim()) obj.sharedResources = manifestDraft.sharedResources.trim();
+        if (manifestDraft.includeSalesScratchpad) {
+            obj.tools = [{
+                id: 'sales-scratchpad',
+                name: 'Sales Scratchpad',
+                icon: '🧮',
+                description: 'Compare current vs. proposed Internet, Voice & Accessory costs with state tax estimates and rebates.',
+                file: '../tools/sales-scratchpad.html'
+            }];
+        }
+        obj.flows = (manifestDraft.flows || []).filter(f => f.id && f.file).map(f => ({
+            id: f.id,
+            name: f.name || f.id,
+            category: f.category || 'Flow',
+            description: f.description || '',
+            file: f.file
+        }));
+        return obj;
+    }
+
+    function addCurrentFlowToManifest() {
+        const fm = state.flowMeta || {};
+        const id = (fm.id || 'new-flow').trim();
+        const entry = {
+            id,
+            name: (fm.name || id).trim(),
+            category: (fm.category || 'Flow').trim(),
+            file: `${id}.json`,
+            description: (fm.description || '').trim()
+        };
+        const existingIdx = manifestDraft.flows.findIndex(f => f.id === id);
+        if (existingIdx !== -1) manifestDraft.flows[existingIdx] = entry;
+        else manifestDraft.flows.push(entry);
+        renderManifestBuilder();
+    }
+
+    function renderManifestBuilder() {
+        const host = document.getElementById('manifest-builder');
+        if (!host) return;
+        const manifestJson = JSON.stringify(buildManifestObject(), null, 2);
+        host.innerHTML = `
+            <div class="grid-2">
+                <div><label style="margin-top:0">Workspace Title</label><input data-mf-field="title" value="${safe(manifestDraft.title)}"></div>
+                <div><label style="margin-top:0">Shared Resources File (optional)</label><input data-mf-field="sharedResources" value="${safe(manifestDraft.sharedResources)}" placeholder="shared-resources.json"></div>
+            </div>
+            <div style="display:flex; gap:16px; flex-wrap:wrap; margin:10px 0;">
+                <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeEmbeddedFlow" ${manifestDraft.includeEmbeddedFlow ? 'checked' : ''}> Include built-in embedded flow in picker</label>
+                <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeSalesScratchpad" ${manifestDraft.includeSalesScratchpad ? 'checked' : ''}> Include Sales Scratchpad in Toolbox</label>
+            </div>
+            <div class="export-actions" style="margin-top:10px;">
+                <button type="button" class="action btn-outline" data-mf-add-current="1">+ Add Current Flow to Manifest</button>
+                <button type="button" class="action btn-muted" data-mf-add-blank="1">+ Add Blank Entry</button>
+                <button type="button" class="action btn-add" onclick="copyManifestJSON()">Copy manifest.json</button>
+                <button type="button" class="action btn-muted" onclick="downloadManifestJSON()">⬇ Download manifest.json</button>
+            </div>
+            ${manifestDraft.flows.map((f, idx) => `
+                <div class="manifest-flow-row">
+                    <input data-mf-idx="${idx}" data-mf-key="id" value="${safe(f.id)}" placeholder="flow-id">
+                    <input data-mf-idx="${idx}" data-mf-key="name" value="${safe(f.name)}" placeholder="Display Name">
+                    <input data-mf-idx="${idx}" data-mf-key="category" value="${safe(f.category)}" placeholder="Category">
+                    <input data-mf-idx="${idx}" data-mf-key="file" value="${safe(f.file)}" placeholder="flow.json">
+                    <button type="button" class="mini-btn danger" data-mf-del="${idx}" title="Remove">×</button>
+                </div>`).join('')}
+            <pre style="margin-top:10px;">${safe(manifestJson)}</pre>`;
+
+        host.querySelectorAll('[data-mf-field]').forEach(el => el.addEventListener('change', () => { manifestDraft[el.dataset.mfField] = el.value; renderManifestBuilder(); }));
+        host.querySelectorAll('[data-mf-bool]').forEach(el => el.addEventListener('change', () => { manifestDraft[el.dataset.mfBool] = el.checked; renderManifestBuilder(); }));
+        host.querySelectorAll('[data-mf-key]').forEach(el => el.addEventListener('change', () => { manifestDraft.flows[Number(el.dataset.mfIdx)][el.dataset.mfKey] = el.value; renderManifestBuilder(); }));
+        host.querySelectorAll('[data-mf-del]').forEach(btn => btn.addEventListener('click', () => { manifestDraft.flows.splice(Number(btn.dataset.mfDel), 1); renderManifestBuilder(); }));
+        const addCur = host.querySelector('[data-mf-add-current]');
+        if (addCur) addCur.addEventListener('click', addCurrentFlowToManifest);
+        const addBlank = host.querySelector('[data-mf-add-blank]');
+        if (addBlank) addBlank.addEventListener('click', () => { manifestDraft.flows.push({ id: 'new-flow', name: 'New Flow', category: 'Flow', file: 'new-flow.json', description: '' }); renderManifestBuilder(); });
+    }
+
+    async function copyManifestJSON() {
+        const text = JSON.stringify(buildManifestObject(), null, 2);
+        try { await navigator.clipboard.writeText(text); alert('manifest.json copied to clipboard.'); }
+        catch (e) { window.prompt('Copy manifest.json:', text); }
+    }
+
+    function downloadManifestJSON() {
+        const blob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'manifest.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
     async function copyJSON() {
         const text = document.getElementById('json-output').innerText;
         try {
@@ -2217,6 +2878,7 @@
         try {
             const parsed = JSON.parse(document.getElementById('import-area').value);
             validateConfig(parsed);
+            pushUndoSnapshot();
             state = normalizeImportedConfig(parsed);
             ensureLayout();
             selectedStepId = 'step_1';
@@ -2232,6 +2894,10 @@
 
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
+            if (document.getElementById('qa-modal-overlay')?.classList.contains('open')) {
+                closeQaModal();
+                return;
+            }
             if (activeEditorModal) {
                 closeEditorModal();
                 return;
@@ -2240,6 +2906,13 @@
                 connectingSource = null;
                 renderFlow();
             }
+            return;
+        }
+        const tag = event.target?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if ((event.ctrlKey || event.metaKey) && !event.altKey) {
+            if (event.key.toLowerCase() === 'z' && !event.shiftKey) { event.preventDefault(); undoEdit(); }
+            else if (event.key.toLowerCase() === 'y' || (event.key.toLowerCase() === 'z' && event.shiftKey)) { event.preventDefault(); redoEdit(); }
         }
     });
     document.addEventListener('pointerup', endPointer);

@@ -22,11 +22,16 @@
         body { background-color: var(--a-page); color: var(--a-text); display: flex; height: 100vh; overflow: hidden; }
         #app-container { display: flex; width: 100%; height: 100%; }
 
-        #sidebar { width: 320px; background-color: var(--a-sidebar); color: var(--a-sidebar-text); padding: 20px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; border-right: 4px solid var(--a-brand); }
+        #sidebar { width: 320px; background-color: var(--a-sidebar); color: var(--a-sidebar-text); padding: 20px; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; border-right: 4px solid var(--a-brand); transition: width 0.2s ease; }
+        #sidebar.collapsed { display: none; }
         #sidebar h2 { font-size: 0.9rem; color: var(--a-brand); margin-top: 10px; text-transform: uppercase; letter-spacing: 1px; }
 
-        #panic-search { width: 100%; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--a-input-border); background: var(--a-input-bg); color: var(--a-input-text); margin-bottom: 5px; }
+        #panic-search { width: 100%; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--a-input-border); background: var(--a-input-bg); color: var(--a-input-text); margin-bottom: 0; }
         #panic-search::placeholder { color: var(--a-muted); }
+        .panic-filter-tabs { display: flex; gap: 6px; }
+        .panic-filter-btn { flex: 1; padding: 5px 8px; border-radius: 4px; border: 1px solid var(--a-border); background: transparent; color: var(--a-sidebar-text); font-size: 0.72rem; font-weight: 700; cursor: pointer; opacity: 0.78; }
+        .panic-filter-btn:hover { opacity: 1; border-color: var(--a-brand); }
+        .panic-filter-btn.active { opacity: 1; background: var(--a-primary-button-bg); color: var(--a-primary-button-text); border-color: var(--a-primary-button-bg); }
 
         .sidebar-item-list { display: flex; flex-direction: column; gap: 10px; }
         .objection-btn { background: color-mix(in srgb, var(--a-sidebar-text) 8%, var(--a-sidebar)); color: var(--a-sidebar-text); border: 1px solid var(--a-border); padding: 10px 12px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 0.9rem; transition: all 0.2s ease; }
@@ -36,18 +41,74 @@
         .hotfix-btn { background: transparent; color: var(--a-muted); border: 1px solid var(--a-border); padding: 8px 10px; font-size: 0.75rem; cursor: pointer; border-radius: 4px; width: 100%; }
         .hotfix-btn:hover { background: var(--a-subtle-surface); color: var(--a-text); }
 
-        .floating-reset { position: fixed; bottom: 30px; right: 30px; background: var(--a-primary-button-bg); color: var(--a-primary-button-text); border: none; padding: 15px 25px; border-radius: 30px; box-shadow: 0 4px 15px color-mix(in srgb, var(--a-shadow) 40%, transparent); cursor: pointer; font-weight: bold; z-index: 999; }
+        .floating-reset { position: absolute; bottom: 24px; right: 24px; background: var(--a-primary-button-bg); color: var(--a-primary-button-text); border: none; padding: 14px 22px; border-radius: 30px; box-shadow: 0 4px 15px color-mix(in srgb, var(--a-shadow) 40%, transparent); cursor: pointer; font-weight: bold; z-index: 40; }
         .floating-reset:hover { filter: brightness(0.9); }
 
         #main-content { flex: 1; display: flex; flex-direction: column; height: 100%; background-color: var(--a-page); min-width: 0; }
         header { background-color: var(--a-panel); padding: 15px 30px; border-bottom: 1px solid var(--a-border); }
         .header-brand { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex-wrap: wrap; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .logo-text { font-size: 1.2rem; font-weight: 800; color: var(--a-brand); }
         .active-flow-pill { display: none; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--a-subtle-surface); color: var(--a-subtle-text); border: 1px solid var(--a-border); }
         .active-flow-pill.visible { display: inline-flex; align-items: center; gap: 6px; }
-        .theme-toggle { background: var(--a-panel); color: var(--a-text); border: 1px solid var(--a-border); border-radius: 4px; padding: 8px 12px; cursor: pointer; }
-        .theme-toggle:hover { border-color: var(--a-brand); }
+        .theme-toggle, .toolbox-toggle, .sidebar-toggle { background: var(--a-panel); color: var(--a-text); border: 1px solid var(--a-border); border-radius: 4px; padding: 8px 12px; cursor: pointer; font-size: 0.85rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+        .sidebar-toggle { padding: 6px 10px; font-size: 0.95rem; }
+        .theme-toggle:hover, .toolbox-toggle:hover, .sidebar-toggle:hover { border-color: var(--a-brand); }
+        .toolbox-toggle[aria-pressed="true"] { background: var(--a-script-bg); border-color: var(--a-brand); color: var(--a-brand); }
+        .toolbox-count-badge { font-size: 0.7rem; padding: 1px 6px; border-radius: 999px; background: var(--a-subtle-surface); color: var(--a-subtle-text); border: 1px solid var(--a-border); }
+        .call-timer-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; font-family: Consolas, monospace; background: var(--a-subtle-surface); color: var(--a-text); border: 1px solid var(--a-border); }
+        .call-timer-pill.timer-warn { background: var(--a-warning-bg); color: var(--a-warning-text); border-color: var(--a-warning-border); }
+        .call-timer-pill.timer-over { background: var(--a-danger-bg); color: var(--a-danger-text); border-color: var(--a-danger-border); }
+        .call-timer-pill[hidden] { display: none; }
+
+        #workspace-split { flex: 1; min-height: 0; display: flex; position: relative; overflow: hidden; }
+        #flow-column { flex: 1; min-width: 280px; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .toolbox-splitter { width: 6px; flex: 0 0 6px; cursor: col-resize; background: var(--a-border); transition: background-color 0.15s; touch-action: none; }
+        .toolbox-splitter:hover, .toolbox-splitter.dragging { background: var(--a-brand); }
+        .toolbox-pane { width: 480px; min-width: 340px; max-width: 72%; flex: 0 0 auto; display: flex; flex-direction: column; background: var(--a-panel); border-left: 1px solid var(--a-border); height: 100%; min-height: 0; }
+        .toolbox-pane[hidden], .toolbox-splitter[hidden] { display: none; }
+        .toolbox-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-bottom: 1px solid var(--a-border); background: var(--a-subtle-surface); }
+        .toolbox-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; min-width: 0; flex: 1; }
+        .toolbox-tab { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 5px; border: 1px solid transparent; background: transparent; color: var(--a-subtle-text); font-size: 0.8rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .toolbox-tab:hover { background: var(--a-panel); color: var(--a-text); }
+        .toolbox-tab.active { background: var(--a-panel); color: var(--a-brand); border-color: var(--a-border); box-shadow: 0 1px 2px color-mix(in srgb, var(--a-overlay) 8%, transparent); }
+        .toolbox-tab-close { border: 0; background: transparent; color: var(--a-muted); font-size: 0.85rem; line-height: 1; padding: 0 2px; border-radius: 3px; cursor: pointer; }
+        .toolbox-tab-close:hover { color: var(--a-danger); }
+        .toolbox-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .toolbox-icon-btn { background: var(--a-panel); color: var(--a-text); border: 1px solid var(--a-border); border-radius: 4px; padding: 5px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .toolbox-icon-btn:hover { border-color: var(--a-brand); color: var(--a-brand); }
+        .toolbox-body { flex: 1; min-height: 0; position: relative; background: var(--a-page); }
+        .toolbox-iframe { width: 100%; height: 100%; border: 0; display: none; background: var(--a-page); }
+        .toolbox-iframe.active { display: block; }
+        .toolbox-native-panel { display: none; height: 100%; overflow-y: auto; padding: 16px; background: var(--a-panel); color: var(--a-text); flex-direction: column; gap: 12px; }
+        .toolbox-native-panel.active { display: flex; }
+        .crm-field-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--a-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+        .crm-select { width: 100%; padding: 8px 10px; border-radius: 5px; border: 1px solid var(--a-input-border); background: var(--a-input-bg); color: var(--a-input-text); font-size: 0.88rem; }
+        .crm-textarea { width: 100%; min-height: 140px; padding: 10px; border-radius: 5px; border: 1px solid var(--a-input-border); background: var(--a-input-bg); color: var(--a-input-text); font-family: inherit; font-size: 0.88rem; line-height: 1.5; resize: vertical; margin-top: 0; }
+        .crm-pci-note { font-size: 0.74rem; padding: 7px 10px; border-radius: 5px; background: var(--a-warning-bg); color: var(--a-warning-text); border: 1px solid var(--a-warning-border); }
+        .crm-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .crm-summary-preview { font-family: Consolas, monospace; font-size: 0.74rem; white-space: pre-wrap; padding: 10px; border-radius: 5px; background: var(--a-subtle-surface); border: 1px solid var(--a-border); color: var(--a-subtle-text); max-height: 220px; overflow-y: auto; }
+        .toolbox-body.resizing .toolbox-iframe { pointer-events: none; }
+        .checklist-box { margin-top: 14px; padding: 12px 14px; border-radius: 6px; background: var(--a-subtle-surface); border: 1px solid var(--a-border); display: flex; flex-direction: column; gap: 8px; }
+        .checklist-title { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--a-muted); }
+        .checklist-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.9rem; cursor: pointer; }
+        .checklist-item input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--a-brand); cursor: pointer; }
+        .checklist-req-badge { font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--a-warning-bg); color: var(--a-warning-text); border: 1px solid var(--a-warning-border); margin-left: 6px; }
+        .checklist-hint { font-size: 0.78rem; color: var(--a-warning-text); background: var(--a-warning-bg); border: 1px solid var(--a-warning-border); border-radius: 4px; padding: 6px 10px; margin-top: 8px; }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .history-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+        .history-kpi-card { padding: 10px 12px; border-radius: 6px; background: var(--a-subtle-surface); border: 1px solid var(--a-border); }
+        .history-kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--a-muted); font-weight: 700; }
+        .history-kpi-val { font-size: 1.15rem; font-weight: 800; color: var(--a-brand); margin-top: 2px; }
+        .history-meta-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 5px; align-items: center; }
+        .history-disp-badge { font-size: 0.7rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--a-success-bg); color: var(--a-success-text); border: 1px solid var(--a-success-border); }
+        .history-duration { font-size: 0.72rem; font-family: Consolas, monospace; color: var(--a-muted); }
+        .history-notes-snippet { font-size: 0.78rem; color: var(--a-subtle-text); background: var(--a-subtle-surface); border-left: 3px solid var(--a-border); padding: 4px 8px; margin-top: 6px; white-space: pre-wrap; }
+        .modal-footer-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+        .toolbox-empty { padding: 28px 22px; text-align: center; color: var(--a-muted); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .toolbox-empty h3 { font-size: 1rem; color: var(--a-text); }
+        .toolbox-empty p { font-size: 0.86rem; line-height: 1.5; max-width: 340px; }
 
         .flow-picker { width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 18px; }
         .flow-picker-header { background: var(--a-panel); border-radius: 8px; padding: 24px 28px; border-left: 4px solid var(--a-brand); box-shadow: 0 4px 15px color-mix(in srgb, var(--a-shadow) 8%, transparent); }
@@ -131,6 +192,10 @@
         .reference-content { overflow-x: auto; }
         button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--a-input-focus); outline-offset: 2px; }
 
+        @media (max-width: 960px) {
+          .toolbox-splitter { display: none !important; }
+          .toolbox-pane { position: absolute; inset: 0; width: 100% !important; max-width: 100%; min-width: 0; z-index: 60; border-left: 0; box-shadow: -6px 0 24px color-mix(in srgb, var(--a-overlay) 25%, transparent); }
+        }
         @media (max-width: 760px) {
           body { height: 100dvh; }
           #app-container { flex-direction: column; min-height: 0; }
@@ -176,12 +241,15 @@
 </head>
 <body>
 
-    <button class="floating-reset" onclick="resetCall()">🔄 New Call</button>
-
     <div id="app-container">
         <aside id="sidebar">
             <h2>Panic Buttons</h2>
-            <input type="search" id="panic-search" oninput="filterPanicItems()" placeholder="Search buttons and references..." aria-label="Search panic buttons">
+            <input type="search" id="panic-search" oninput="filterPanicItems()" placeholder="Search buttons & references (/)..." aria-label="Search panic buttons">
+            <div class="panic-filter-tabs" role="tablist" aria-label="Filter panic items by type">
+              <button type="button" class="panic-filter-btn active" data-panic-filter="all" onclick="setPanicFilter('all')">All</button>
+              <button type="button" class="panic-filter-btn" data-panic-filter="response" onclick="setPanicFilter('response')">Responses</button>
+              <button type="button" class="panic-filter-btn" data-panic-filter="reference" onclick="setPanicFilter('reference')">References</button>
+            </div>
             <div id="sidebar-panic-container" class="sidebar-item-list"></div>
 
             <div id="sidebar-footer">
@@ -204,13 +272,39 @@
             <header>
               <div class="header-brand">
                 <div class="header-left">
+                  <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-pressed="false" title="Toggle Panic Sidebar" aria-label="Toggle sidebar" onclick="toggleSidebar()">☰</button>
                   <div class="logo-text" id="workspace-title-display">OpenCallFlow Assistant</div>
                   <span id="active-flow-badge" class="active-flow-pill"></span>
                 </div>
-                <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" onclick="toggleTheme()">Dark mode</button>
+                <div class="header-actions">
+                  <span id="call-timer" class="call-timer-pill" title="Current call handle time" hidden>⏱ 00:00</span>
+                  <button id="toolbox-toggle" class="toolbox-toggle" type="button" aria-pressed="false" title="Toggle Agent Toolbox (Alt+T)" onclick="toggleToolbox()">
+                    <span aria-hidden="true">🧰</span><span>Toolbox</span><span id="toolbox-count" class="toolbox-count-badge" hidden>0</span>
+                  </button>
+                  <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" onclick="toggleTheme()">Dark mode</button>
+                </div>
               </div>
             </header>
-            <div class="flow-container" id="flow-scroll-wrapper"></div>
+            <div id="workspace-split">
+              <div id="flow-column">
+                <div class="flow-container" id="flow-scroll-wrapper"></div>
+                <button class="floating-reset" onclick="resetCall()">🔄 New Call</button>
+              </div>
+              <div id="toolbox-splitter" class="toolbox-splitter" role="separator" aria-orientation="vertical" aria-label="Resize toolbox" hidden></div>
+              <aside id="toolbox-pane" class="toolbox-pane" aria-label="Agent Toolbox" hidden>
+                <div class="toolbox-header">
+                  <div id="toolbox-tabs" class="toolbox-tabs" role="tablist"></div>
+                  <div class="toolbox-actions">
+                    <label class="toolbox-icon-btn" title="Load a local .html tool file into the Toolbox">
+                      + Local Tool
+                      <input type="file" accept=".html,.htm,text/html" style="display:none;" onchange="importLocalToolFile(event)">
+                    </label>
+                    <button type="button" class="toolbox-icon-btn" title="Close Toolbox (Alt+T)" aria-label="Close Toolbox" onclick="toggleToolbox(false)">✕</button>
+                  </div>
+                </div>
+                <div id="toolbox-body" class="toolbox-body"></div>
+              </aside>
+            </div>
         </main>
     </div>
 
@@ -630,6 +724,30 @@
         let flowPickerError = '';
         let flowPickerQuery = '';
 
+        // Phase 3: Pluggable Agent Toolbox state
+        let sidecarTools = [];
+        let localTools = [];
+        let toolboxTools = [];
+        let isToolboxOpen = false;
+        let activeToolId = null;
+        const mountedToolFrames = new Map();
+
+        // Phase 4: SMB Call Center Operational state
+        let panicFilterType = 'all';
+        let callStartMs = null;
+        let callDurationSeconds = 0;
+        let callTimerInterval = null;
+        let callDisposition = '';
+        let callNotes = '';
+        const CALL_DISPOSITIONS = ['Sale Closed', 'No Sale', 'Follow-Up / Callback', 'Support Resolved', 'Escalated', 'Transferred', 'Abandoned / Junk'];
+        const BUILTIN_NOTES_TOOL = {
+          id: 'builtin-call-notes',
+          name: 'Call Notes',
+          icon: '📝',
+          description: 'Scratchpad, disposition & one-click CRM wrap-up summary.',
+          source: 'builtin'
+        };
+
         const BUTTON_STYLES = ['btn-primary', 'btn-secondary', 'btn-success', 'btn-danger', 'btn-warning', 'btn-outline'];
         const ALERT_TYPES = ['warning', 'stop', 'info', 'success'];
         const VAR_NAME_REGEX = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
@@ -786,6 +904,12 @@
             } else {
               if (['title', 'badge', 'script'].some(field => typeof step[field] !== 'string') || !Array.isArray(step.buttons)) throw new Error('Step "' + step.id + '" is missing required text or buttons.');
               if (step.alert_type && !ALERT_TYPES.includes(step.alert_type)) throw new Error('Step "' + step.id + '" has an unsupported alert style.');
+              if (step.checklist !== undefined) {
+                if (!Array.isArray(step.checklist)) throw new Error('Checklist on step "' + step.id + '" must be an array.');
+                step.checklist.forEach((item, cIdx) => {
+                  if (!item || typeof item.text !== 'string' || !item.text.trim()) throw new Error('Checklist item ' + (cIdx + 1) + ' on "' + step.id + '" needs text.');
+                });
+              }
               step.buttons.forEach((button, buttonIndex) => {
                 if (!button || typeof button.label !== 'string' || typeof button.target !== 'string' || !BUTTON_STYLES.includes(button.style)) throw new Error('Button ' + (buttonIndex + 1) + ' on "' + step.id + '" has an invalid target or style.');
                 if (button.setVariables !== undefined) {
@@ -824,6 +948,7 @@
           toggle.textContent = mode === 'dark' ? 'Light mode' : 'Dark mode';
           toggle.setAttribute('aria-pressed', mode === 'dark' ? 'true' : 'false');
           toggle.setAttribute('aria-label', 'Switch to ' + (mode === 'dark' ? 'light' : 'dark') + ' mode');
+          syncThemeToTools();
         }
 
         function toggleTheme() {
@@ -850,20 +975,42 @@
               button.className = 'objection-btn panic-item';
               button.textContent = item.label;
               button.title = item.type === 'reference' ? 'Open reference' : 'Open quick response';
+              button.dataset.type = item.type;
               button.dataset.search = `${item.label} ${markdownAsPlainText(item.content)}`.toLowerCase();
               button.addEventListener('click', () => {
                 renderModal(item.label, item.content, item.type === 'reference', item.type === 'reference' ? 'reference-content' : 'script-box');
               });
               panicContainer.appendChild(button);
             });
+            filterPanicItems();
+        }
+
+        function setPanicFilter(type) {
+            panicFilterType = ['all', 'response', 'reference'].includes(type) ? type : 'all';
+            document.querySelectorAll('.panic-filter-btn').forEach(btn => {
+              btn.classList.toggle('active', btn.dataset.panicFilter === panicFilterType);
+            });
+            filterPanicItems();
         }
 
         function filterPanicItems() {
-            const input = document.getElementById('panic-search').value.toLowerCase();
+            const input = (document.getElementById('panic-search')?.value || '').toLowerCase();
             const items = document.querySelectorAll('.panic-item');
             items.forEach(item => {
-              item.hidden = !item.dataset.search.includes(input);
+              const matchesText = item.dataset.search.includes(input);
+              const matchesType = panicFilterType === 'all' || item.dataset.type === panicFilterType;
+              item.hidden = !(matchesText && matchesType);
             });
+        }
+
+        function toggleSidebar(forceCollapsed) {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('sidebar-toggle');
+            if (!sidebar) return;
+            const collapsed = typeof forceCollapsed === 'boolean' ? forceCollapsed : !sidebar.classList.contains('collapsed');
+            sidebar.classList.toggle('collapsed', collapsed);
+            if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(!collapsed));
+            storageSet('sidebarCollapsed', collapsed ? '1' : '0');
         }
 
         function escapeHtml(value) {
@@ -1132,6 +1279,28 @@
             return { targetId, hops, cycleError: null };
         }
 
+        async function copyTextWithFeedback(text, btnEl, defaultLabel) {
+            try {
+              if (navigator.clipboard?.writeText) {
+                await navigator.clipboard.writeText(text);
+              } else {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand?.('copy');
+                ta.remove();
+              }
+              if (btnEl) {
+                const prev = defaultLabel || btnEl.textContent;
+                btnEl.textContent = '✓ Copied!';
+                setTimeout(() => { btnEl.textContent = prev; }, 1400);
+              }
+            } catch (error) {
+              alert('Unable to copy automatically.');
+            }
+        }
+
         function renderModal(title, content, isWide = false, markdownClass = '') {
             const modalBody = document.getElementById('modal-body');
             const modalTitle = document.getElementById('modal-title');
@@ -1147,11 +1316,24 @@
               modalBody.appendChild(markdown);
             }
             else modalBody.innerHTML = content;
+
+            const actions = document.createElement('div');
+            actions.className = 'modal-footer-actions';
+            if (markdownClass) {
+              const copyBtn = document.createElement('button');
+              copyBtn.type = 'button';
+              copyBtn.className = 'btn btn-primary';
+              copyBtn.textContent = '📋 Copy Text';
+              copyBtn.addEventListener('click', () => copyTextWithFeedback(markdownAsPlainText(content), copyBtn, '📋 Copy Text'));
+              actions.appendChild(copyBtn);
+            }
             const close = document.createElement('button');
+            close.type = 'button';
             close.className = 'btn btn-secondary';
             close.textContent = 'Close';
             close.addEventListener('click', closeModal);
-            modalBody.append(document.createElement('br'), document.createElement('br'), close);
+            actions.appendChild(close);
+            modalBody.appendChild(actions);
 
             if(isWide) modalContent.classList.add('modal-wide');
             else modalContent.classList.remove('modal-wide');
@@ -1321,9 +1503,24 @@
                   source: 'sidecar',
                   cachedConfig: null
                 }));
+
+              if (Array.isArray(manifest.tools)) {
+                const flowsBase = new URL('./flows/', window.location.href);
+                sidecarTools = manifest.tools
+                  .filter(t => t && typeof t.id === 'string' && typeof t.file === 'string')
+                  .map(t => ({
+                    id: t.id,
+                    name: typeof t.name === 'string' && t.name.trim() ? t.name.trim() : t.id,
+                    icon: typeof t.icon === 'string' && t.icon.trim() ? t.icon.trim() : '🧰',
+                    description: typeof t.description === 'string' ? t.description : '',
+                    url: new URL(t.file, flowsBase).href,
+                    source: 'sidecar'
+                  }));
+              }
             } catch (error) {
               // Silent fallback to embedded standalone mode when flows/manifest.json is absent
               sidecarFlows = [];
+              sidecarTools = [];
             }
         }
 
@@ -1383,6 +1580,7 @@
 
         function showFlowPicker() {
             isFlowPickerOpen = true;
+            stopCallTimer();
             currentPath = [];
             flowVars = {};
             updateHeaderContext();
@@ -1525,6 +1723,57 @@
             }
         }
 
+        function formatDuration(totalSeconds) {
+            const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+            const hrs = Math.floor(sec / 3600);
+            const mins = Math.floor((sec % 3600) / 60);
+            const rem = sec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(rem)}` : `${pad(mins)}:${pad(rem)}`;
+        }
+
+        function updateCallTimerDisplay() {
+            const el = document.getElementById('call-timer');
+            if (!el) return;
+            if (isFlowPickerOpen || callStartMs === null) {
+              el.hidden = true;
+              return;
+            }
+            callDurationSeconds = Math.max(0, Math.floor((Date.now() - callStartMs) / 1000));
+            el.hidden = false;
+            el.textContent = `⏱ ${formatDuration(callDurationSeconds)}`;
+            const targetMins = Number(appConfig?.flowMeta?.targetHandleMinutes);
+            el.classList.remove('timer-warn', 'timer-over');
+            if (Number.isFinite(targetMins) && targetMins > 0) {
+              const targetSec = targetMins * 60;
+              if (callDurationSeconds >= targetSec * 1.35) el.classList.add('timer-over');
+              else if (callDurationSeconds >= targetSec) el.classList.add('timer-warn');
+            }
+        }
+
+        function startCallTimer() {
+            stopCallTimer();
+            callStartMs = Date.now();
+            callDurationSeconds = 0;
+            updateCallTimerDisplay();
+            if (typeof setInterval === 'function') {
+              callTimerInterval = setInterval(updateCallTimerDisplay, 1000);
+            }
+        }
+
+        function stopCallTimer() {
+            if (callTimerInterval) {
+              clearInterval(callTimerInterval);
+              callTimerInterval = null;
+            }
+            if (callStartMs !== null) {
+              callDurationSeconds = Math.max(callDurationSeconds, Math.floor((Date.now() - callStartMs) / 1000));
+            }
+            callStartMs = null;
+            const el = document.getElementById('call-timer');
+            if (el) el.hidden = true;
+        }
+
         function initFlow() {
             isFlowPickerOpen = false;
             flowMap = Object.fromEntries(appConfig.steps.map(s => [s.id, s]));
@@ -1536,11 +1785,14 @@
               title: flowMap['step_1'].title,
               label: 'Started',
               varsSnapshot: cloneVars(flowVars),
-              routedVia: []
+              routedVia: [],
+              checkedItems: []
             }];
+            startCallTimer();
             updateHeaderContext();
             document.getElementById('flow-scroll-wrapper').innerHTML = '';
             renderNode('step_1', 0, []);
+            refreshCrmSummaryPreview();
         }
 
         function saveToHistory(entry) {
@@ -1553,23 +1805,33 @@
         }
 
         function resetCall() {
+            if (callStartMs !== null) {
+              callDurationSeconds = Math.max(callDurationSeconds, Math.floor((Date.now() - callStartMs) / 1000));
+            }
             if (!isFlowPickerOpen && currentPath.length > 0) {
               const cleanPath = currentPath.map(step => ({
                 id: step.id,
                 title: step.title,
                 label: step.label,
                 ...(step.timestamp ? { timestamp: step.timestamp } : {}),
-                ...(Array.isArray(step.routedVia) && step.routedVia.length ? { routedVia: step.routedVia } : {})
+                ...(Array.isArray(step.routedVia) && step.routedVia.length ? { routedVia: step.routedVia } : {}),
+                ...(Array.isArray(step.checkedItems) && step.checkedItems.length ? { checkedItems: step.checkedItems } : {})
               }));
               const hasVars = Object.keys(flowVars).length > 0;
               saveToHistory({
                 timestamp: new Date().toLocaleString(),
                 ...(activeFlowMeta ? { flowId: activeFlowMeta.id, flowName: activeFlowMeta.name } : {}),
+                durationSeconds: callDurationSeconds,
+                ...(callDisposition ? { disposition: callDisposition } : {}),
+                ...(callNotes.trim() ? { notes: callNotes.trim() } : {}),
                 path: cleanPath,
                 ...(hasVars ? { variables: cloneVars(flowVars) } : {})
               });
             }
+            stopCallTimer();
+            clearCallNotes();
             if (activeFlowMeta) lastFlowId = activeFlowMeta.id;
+            resetAllTools();
             startCallEntry();
         }
 
@@ -1655,16 +1917,79 @@
               card.appendChild(note);
             }
 
+            const checklistItems = Array.isArray(node.checklist) ? node.checklist.filter(c => c && typeof c.text === 'string' && c.text.trim()) : [];
+            const checkedIds = new Set();
+            let checklistHint = null;
+            if (checklistItems.length) {
+              const box = document.createElement('div');
+              box.className = 'checklist-box';
+              const boxTitle = document.createElement('div');
+              boxTitle.className = 'checklist-title';
+              boxTitle.textContent = 'Compliance & Verification Checklist';
+              box.appendChild(boxTitle);
+
+              checklistItems.forEach((item, idx) => {
+                const itemId = item.id || `chk_${idx}`;
+                const row = document.createElement('label');
+                row.className = 'checklist-item';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.dataset.checklistId = itemId;
+                cb.addEventListener('change', () => {
+                  if (cb.checked) checkedIds.add(itemId);
+                  else checkedIds.delete(itemId);
+                  const pathItem = currentPath.find(p => p.instanceIndex === instanceIndex);
+                  if (pathItem) {
+                    pathItem.checkedItems = checklistItems
+                      .filter((c, i) => checkedIds.has(c.id || `chk_${i}`))
+                      .map(c => c.text);
+                  }
+                  updateChecklistGuard();
+                  refreshCrmSummaryPreview();
+                });
+                const textSpan = document.createElement('span');
+                textSpan.textContent = interpolateTemplate(item.text, flowVars);
+                if (item.required) {
+                  const req = document.createElement('span');
+                  req.className = 'checklist-req-badge';
+                  req.textContent = 'Required';
+                  textSpan.appendChild(req);
+                }
+                row.append(cb, textSpan);
+                box.appendChild(row);
+              });
+              card.appendChild(box);
+              if (checklistItems.some(c => c.required)) {
+                checklistHint = document.createElement('div');
+                checklistHint.className = 'checklist-hint';
+                checklistHint.textContent = 'Complete all required checklist items above to unlock progression buttons.';
+                card.appendChild(checklistHint);
+              }
+            }
+
             const buttons = document.createElement('div');
             buttons.className = 'btn-container';
+            const buttonEls = [];
             node.buttons.forEach(buttonConfig => {
               const button = document.createElement('button');
               button.className = `btn ${buttonConfig.style}`;
               button.textContent = buttonConfig.label;
               button.addEventListener('click', () => handleChoice(button, instanceIndex, buttonConfig));
               buttons.appendChild(button);
+              buttonEls.push({ el: button, config: buttonConfig });
             });
             card.appendChild(buttons);
+
+            function updateChecklistGuard() {
+              const missingRequired = checklistItems.some((item, idx) => item.required && !checkedIds.has(item.id || `chk_${idx}`));
+              buttonEls.forEach(({ el, config }) => {
+                const isEscape = config.style === 'btn-danger' || config.style === 'btn-secondary' || config.target === 'reset';
+                el.disabled = missingRequired && !isEscape;
+              });
+              if (checklistHint) checklistHint.hidden = !missingRequired;
+            }
+            if (checklistItems.length) updateChecklistGuard();
+
             document.getElementById('flow-scroll-wrapper').appendChild(card);
             card.scrollIntoView({ behavior: 'smooth' });
         }
@@ -1731,15 +2056,60 @@
               title: flowMap[resolved.targetId].title,
               label: '...',
               varsSnapshot: cloneVars(flowVars),
-              routedVia: resolved.hops
+              routedVia: resolved.hops,
+              checkedItems: []
             });
 
             renderNode(resolved.targetId, nextInstanceIndex, resolved.hops);
+            refreshCrmSummaryPreview();
         }
 
         function formatVarDisplay(value) {
             if (typeof value === 'boolean') return value ? 'true' : 'false';
             return String(value);
+        }
+
+        function csvEscape(value) {
+            const str = String(value == null ? '' : value);
+            return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+        }
+
+        function buildHistoryCsv(history = getCallHistory()) {
+            const headers = ['Timestamp', 'Flow', 'Duration (sec)', 'Duration', 'Disposition', 'Variables', 'Notes', 'Path'];
+            const rows = history.map(h => {
+              const dur = Number.isFinite(Number(h.durationSeconds)) ? Number(h.durationSeconds) : '';
+              const varsStr = h.variables && typeof h.variables === 'object'
+                ? Object.entries(h.variables).map(([k, v]) => `${k}=${formatVarDisplay(v)}`).join('; ')
+                : '';
+              const pathStr = (h.path || []).map(step => {
+                const hops = Array.isArray(step.routedVia) && step.routedVia.length
+                  ? `[${step.routedVia.map(hp => `${hp.switchTitle} -> ${hp.branchLabel}`).join(' | ')}] `
+                  : '';
+                return `${hops}${step.title}: ${step.label}`;
+              }).join(' -> ');
+              return [
+                h.timestamp || '',
+                h.flowName || '',
+                dur,
+                dur === '' ? '' : formatDuration(dur),
+                h.disposition || '',
+                varsStr,
+                h.notes || '',
+                pathStr
+              ].map(csvEscape).join(',');
+            });
+            return [headers.join(','), ...rows].join('\r\n');
+        }
+
+        function exportHistoryCsv() {
+            const csv = buildHistoryCsv(getCallHistory());
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `OpenCallFlow_History_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         function showHistory(page = 0) {
@@ -1751,8 +2121,25 @@
             const slice = history.slice(start, end);
             const totalPages = Math.ceil(history.length / perPage);
 
-            let html = history.length === 0 ? '<p>No history found.</p>' :
-                `<table><thead><tr><th>Time Ended</th><th>Path &amp; Variables</th><th>Action</th></tr></thead><tbody>` +
+            const timedCalls = history.filter(h => Number.isFinite(Number(h.durationSeconds)));
+            const avgSec = timedCalls.length
+              ? Math.round(timedCalls.reduce((sum, h) => sum + Number(h.durationSeconds), 0) / timedCalls.length)
+              : 0;
+            const positiveCount = history.filter(h => ['Sale Closed', 'Support Resolved'].includes(h.disposition)).length;
+            const dispCounts = new Map();
+            history.forEach(h => { if (h.disposition) dispCounts.set(h.disposition, (dispCounts.get(h.disposition) || 0) + 1); });
+            const topDisp = [...dispCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+
+            const kpiHtml = history.length === 0 ? '' : `
+              <div class="history-kpis">
+                <div class="history-kpi-card"><div class="history-kpi-label">Calls Logged</div><div class="history-kpi-val">${history.length}</div></div>
+                <div class="history-kpi-card"><div class="history-kpi-label">Avg Handle Time</div><div class="history-kpi-val">${timedCalls.length ? formatDuration(avgSec) : '—'}</div></div>
+                <div class="history-kpi-card"><div class="history-kpi-label">Closed / Resolved</div><div class="history-kpi-val">${positiveCount}</div></div>
+                <div class="history-kpi-card"><div class="history-kpi-label">Top Disposition</div><div class="history-kpi-val" style="font-size:0.9rem">${topDisp ? escapeHtml(`${topDisp[0]} (${topDisp[1]})`) : '—'}</div></div>
+              </div>`;
+
+            let html = kpiHtml + (history.length === 0 ? '<p>No history found.</p>' :
+                `<table><thead><tr><th>Time &amp; Duration</th><th>Path, Variables &amp; Notes</th><th>Action</th></tr></thead><tbody>` +
                 slice.map((h, i) => {
                   const pathHtml = h.path.map(step => {
                     const hopsHtml = Array.isArray(step.routedVia) && step.routedVia.length
@@ -1766,13 +2153,20 @@
                     ? `<div class="history-vars">${varEntries.map(([k, v]) => `<span class="history-var-chip">${escapeHtml(k)}=${escapeHtml(formatVarDisplay(v))}</span>`).join('')}</div>`
                     : '';
 
-                  const flowBadgeHtml = h.flowName ? `<div class="history-flow-badge">${escapeHtml(h.flowName)}</div><br>` : '';
+                  const metaPills = [
+                    h.flowName ? `<span class="history-flow-badge" style="margin-bottom:0">${escapeHtml(h.flowName)}</span>` : '',
+                    h.disposition ? `<span class="history-disp-badge">${escapeHtml(h.disposition)}</span>` : ''
+                  ].filter(Boolean).join('');
+                  const metaRowHtml = metaPills ? `<div class="history-meta-row">${metaPills}</div>` : '';
+                  const notesHtml = h.notes ? `<div class="history-notes-snippet">${escapeHtml(h.notes)}</div>` : '';
+                  const durHtml = Number.isFinite(Number(h.durationSeconds)) ? `<div class="history-duration">⏱ ${formatDuration(h.durationSeconds)}</div>` : '';
+
                   return `<tr>
-                    <td>${escapeHtml(h.timestamp)}</td>
-                    <td>${flowBadgeHtml}${pathHtml}${varsHtml}</td>
+                    <td>${escapeHtml(h.timestamp)}${durHtml}</td>
+                    <td>${metaRowHtml}${pathHtml}${varsHtml}${notesHtml}</td>
                     <td><button class="btn btn-danger" style="padding: 5px 10px;" onclick="deleteHistoryItem(${start + i})">Delete</button></td>
                   </tr>`;
-                }).join('') + `</tbody></table>`;
+                }).join('') + `</tbody></table>`);
 
             html += `
             <div style="margin-top:20px; display:flex; justify-content: space-between; align-items:center; flex-wrap:wrap; gap:10px;">
@@ -1783,6 +2177,7 @@
                 </div>
                 <div style="display:flex; gap: 10px; flex-wrap:wrap;">
                     <button class="btn btn-danger" onclick="clearHistory()">Clear All Logs</button>
+                    <button class="btn btn-outline" onclick="exportHistoryCsv()">Export CSV</button>
                     <button class="btn btn-primary" onclick="exportHistory()">Export JSON</button>
                     <label class="btn btn-secondary" style="cursor: pointer; margin:0;">
                         Import JSON <input type="file" style="display:none;" onchange="importHistory(event)">
@@ -2060,23 +2455,435 @@
             return;
           }
 
-          // Number keys 1-9 launch visible flows when Flow Picker is active
-          if (isFlowPickerOpen && /^[1-9]$/.test(event.key) && !event.ctrlKey && !event.altKey && !event.metaKey) {
-            const tag = event.target?.tagName;
-            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-            const items = getFilteredPickerFlows();
-            const chosen = items[Number(event.key) - 1];
-            if (chosen) {
-              event.preventDefault();
-              selectFlow(chosen.id);
+          // Alt+T toggles the Agent Toolbox; Alt+N starts a New Call
+          if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 't') {
+            event.preventDefault();
+            toggleToolbox();
+            return;
+          }
+          if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'n') {
+            event.preventDefault();
+            resetCall();
+            return;
+          }
+
+          const tag = event.target?.tagName;
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+          // '/' focuses Panic Search (expanding sidebar if collapsed)
+          if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+            event.preventDefault();
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar && sidebar.classList.contains('collapsed')) toggleSidebar(false);
+            document.getElementById('panic-search')?.focus();
+            return;
+          }
+
+          // Number keys 1-9 launch visible flows on Flow Picker, OR click buttons on the active step card
+          if (/^[1-9]$/.test(event.key) && !event.ctrlKey && !event.altKey && !event.metaKey) {
+            const idx = Number(event.key) - 1;
+            if (isFlowPickerOpen) {
+              const items = getFilteredPickerFlows();
+              const chosen = items[idx];
+              if (chosen) {
+                event.preventDefault();
+                selectFlow(chosen.id);
+              }
+            } else {
+              const activeCard = document.querySelector('#flow-scroll-wrapper .phase-card.active-focus');
+              if (activeCard) {
+                const btns = [...activeCard.querySelectorAll('.btn-container .btn')];
+                const btn = btns[idx];
+                if (btn && !btn.disabled) {
+                  event.preventDefault();
+                  btn.click();
+                }
+              }
             }
           }
+        });
+
+        /* ---------- Phase 3 & 4: Agent Toolbox Split-Pane, Built-In Call Notes & Bridge ---------- */
+
+        function buildCrmSummaryText() {
+          const elapsed = callStartMs !== null
+            ? Math.max(callDurationSeconds, Math.floor((Date.now() - callStartMs) / 1000))
+            : callDurationSeconds;
+          const lines = [
+            `Call Summary — ${new Date().toLocaleString()}`,
+            `Flow: ${activeFlowMeta?.name || appConfig?.flowMeta?.name || 'OpenCallFlow'}`,
+            `Duration: ${formatDuration(elapsed)}`
+          ];
+          if (callDisposition) lines.push(`Disposition: ${callDisposition}`);
+          const varEntries = Object.entries(flowVars || {}).filter(([, v]) => v !== '' && v !== false && v !== null && v !== undefined);
+          if (varEntries.length) {
+            lines.push(`Key Selections: ${varEntries.map(([k, v]) => `${k}=${formatVarDisplay(v)}`).join(', ')}`);
+          }
+          const completedChecks = currentPath.flatMap(step => step.checkedItems || []);
+          if (completedChecks.length) {
+            lines.push(`Disclosures Confirmed: ${completedChecks.join('; ')}`);
+          }
+          if (currentPath.length) {
+            const pathText = currentPath.map(step => `${step.title} (${step.label})`).join(' -> ');
+            lines.push(`Call Path: ${pathText}`);
+          }
+          if (callNotes.trim()) {
+            lines.push(`Notes:\n${callNotes.trim()}`);
+          }
+          return lines.join('\n');
+        }
+
+        function refreshCrmSummaryPreview() {
+          const preview = document.getElementById('crm-summary-preview');
+          if (preview) preview.textContent = buildCrmSummaryText();
+        }
+
+        function clearCallNotes() {
+          callDisposition = '';
+          callNotes = '';
+          const dispEl = document.getElementById('crm-disposition');
+          const notesEl = document.getElementById('crm-notes-input');
+          if (dispEl) dispEl.value = '';
+          if (notesEl) notesEl.value = '';
+          refreshCrmSummaryPreview();
+        }
+
+        function copyCrmSummary(btnEl) {
+          copyTextWithFeedback(buildCrmSummaryText(), btnEl, '📋 Copy CRM Summary');
+        }
+
+        function ensureCallNotesPanelMounted() {
+          const body = document.getElementById('toolbox-body');
+          if (!body) return null;
+          let panel = document.getElementById('toolbox-panel-builtin-call-notes');
+          if (panel) return panel;
+          panel = document.createElement('div');
+          panel.id = 'toolbox-panel-builtin-call-notes';
+          panel.className = 'toolbox-native-panel';
+          panel.innerHTML = `
+            <div class="crm-pci-note"><strong>PCI Reminder:</strong> Never enter credit card numbers, CVV codes, or SSNs in call notes.</div>
+            <div>
+              <label class="crm-field-label" for="crm-disposition">Call Disposition</label>
+              <select id="crm-disposition" class="crm-select">
+                <option value="">-- Select outcome --</option>
+                ${CALL_DISPOSITIONS.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="crm-field-label" for="crm-notes-input">Agent Call Notes</label>
+              <textarea id="crm-notes-input" class="crm-textarea" placeholder="Customer pain points, follow-up details, order/ticket reference..."></textarea>
+            </div>
+            <div class="crm-actions">
+              <button type="button" id="crm-copy-btn" class="btn btn-primary" style="padding:8px 14px; font-size:0.85rem;">📋 Copy CRM Summary</button>
+              <button type="button" id="crm-clear-btn" class="btn btn-secondary" style="padding:8px 12px; font-size:0.85rem;">Clear</button>
+            </div>
+            <div>
+              <span class="crm-field-label">Live Wrap-Up Preview</span>
+              <div id="crm-summary-preview" class="crm-summary-preview"></div>
+            </div>`;
+          body.appendChild(panel);
+          const dispEl = panel.querySelector('#crm-disposition');
+          const notesEl = panel.querySelector('#crm-notes-input');
+          if (dispEl) {
+            dispEl.value = callDisposition;
+            dispEl.addEventListener('change', () => { callDisposition = dispEl.value; refreshCrmSummaryPreview(); });
+          }
+          if (notesEl) {
+            notesEl.value = callNotes;
+            notesEl.addEventListener('input', () => { callNotes = notesEl.value; refreshCrmSummaryPreview(); });
+          }
+          const copyBtn = panel.querySelector('#crm-copy-btn');
+          if (copyBtn) copyBtn.addEventListener('click', () => copyCrmSummary(copyBtn));
+          const clearBtn = panel.querySelector('#crm-clear-btn');
+          if (clearBtn) clearBtn.addEventListener('click', clearCallNotes);
+          refreshCrmSummaryPreview();
+          return panel;
+        }
+
+        function rebuildToolboxTools() {
+          const list = [];
+          const seen = new Set();
+          [BUILTIN_NOTES_TOOL, ...sidecarTools, ...localTools].forEach(tool => {
+            if (!tool || !tool.id || seen.has(tool.id)) return;
+            seen.add(tool.id);
+            list.push(tool);
+          });
+          toolboxTools = list;
+          // Default to first sidecar/local tool if available when opening, otherwise Call Notes
+          if (activeToolId && !toolboxTools.some(t => t.id === activeToolId)) {
+            activeToolId = sidecarTools[0]?.id || localTools[0]?.id || BUILTIN_NOTES_TOOL.id;
+          }
+          if (!activeToolId && toolboxTools.length) {
+            activeToolId = sidecarTools[0]?.id || BUILTIN_NOTES_TOOL.id;
+          }
+          updateToolboxCountBadge();
+          renderToolboxUI();
+        }
+
+        function updateToolboxCountBadge() {
+          const badge = document.getElementById('toolbox-count');
+          if (!badge) return;
+          if (toolboxTools.length > 0) {
+            badge.textContent = String(toolboxTools.length);
+            badge.hidden = false;
+          } else {
+            badge.hidden = true;
+          }
+        }
+
+        function postToToolFrame(toolId, payload) {
+          const frame = mountedToolFrames.get(toolId);
+          if (!frame || !frame.contentWindow) return;
+          try {
+            frame.contentWindow.postMessage(payload, '*');
+          } catch (error) {
+            // Ignore cross-origin or detached iframe errors
+          }
+        }
+
+        function getThemeMessagePayload() {
+          const palette = appConfig?.theme?.palettes?.[activeThemeMode]?.agent || null;
+          return { type: 'ocf:theme', mode: activeThemeMode, palette, embedded: true };
+        }
+
+        function syncThemeToTools() {
+          const payload = getThemeMessagePayload();
+          mountedToolFrames.forEach((_frame, toolId) => {
+            postToToolFrame(toolId, payload);
+          });
+        }
+
+        function resetAllTools() {
+          mountedToolFrames.forEach((_frame, toolId) => {
+            postToToolFrame(toolId, { type: 'ocf:reset', silent: true });
+          });
+        }
+
+        function ensureToolFrameMounted(tool) {
+          if (!tool) return null;
+          if (mountedToolFrames.has(tool.id)) return mountedToolFrames.get(tool.id);
+          const body = document.getElementById('toolbox-body');
+          if (!body) return null;
+          const empty = body.querySelector('.toolbox-empty');
+          if (empty) empty.remove();
+
+          const frame = document.createElement('iframe');
+          frame.className = 'toolbox-iframe';
+          frame.dataset.toolId = tool.id;
+          frame.title = tool.name;
+          if (tool.source === 'local' && typeof tool.srcdoc === 'string') {
+            frame.srcdoc = tool.srcdoc;
+          } else if (tool.url) {
+            frame.src = tool.url;
+          }
+          frame.addEventListener('load', () => {
+            postToToolFrame(tool.id, getThemeMessagePayload());
+            if (isToolboxOpen && activeToolId === tool.id) {
+              postToToolFrame(tool.id, { type: 'ocf:visible', visible: true });
+            }
+          });
+          body.appendChild(frame);
+          mountedToolFrames.set(tool.id, frame);
+          return frame;
+        }
+
+        function renderToolboxUI() {
+          const tabs = document.getElementById('toolbox-tabs');
+          const body = document.getElementById('toolbox-body');
+          if (!tabs || !body) return;
+
+          tabs.replaceChildren();
+          if (!toolboxTools.length) {
+            const label = document.createElement('span');
+            label.style.fontSize = '0.82rem';
+            label.style.fontWeight = '700';
+            label.style.color = 'var(--a-muted)';
+            label.textContent = '🧰 Toolbox';
+            tabs.appendChild(label);
+
+            if (!body.querySelector('.toolbox-empty')) {
+              const empty = document.createElement('div');
+              empty.className = 'toolbox-empty';
+              empty.innerHTML = `
+                <h3>No Toolbox tools detected</h3>
+                <p>When hosted alongside a <code>tools/</code> folder registered in <code>flows/manifest.json</code>, utilities like the Sales Scratchpad appear here automatically.</p>
+                <p>Running standalone offline? Click <strong>+ Local Tool</strong> above to snap any local <code>.html</code> utility (such as <code>sales-scratchpad.html</code>) straight into this pane.</p>`;
+              body.appendChild(empty);
+            }
+            return;
+          }
+
+          toolboxTools.forEach(tool => {
+            const tab = document.createElement('button');
+            tab.type = 'button';
+            tab.className = 'toolbox-tab' + (tool.id === activeToolId ? ' active' : '');
+            tab.setAttribute('role', 'tab');
+            tab.setAttribute('aria-selected', String(tool.id === activeToolId));
+            tab.title = tool.description || tool.name;
+            tab.append(document.createTextNode(`${tool.icon || '🧰'} ${tool.name}`));
+
+            if (tool.source === 'local') {
+              const closeBtn = document.createElement('span');
+              closeBtn.className = 'toolbox-tab-close';
+              closeBtn.textContent = '×';
+              closeBtn.title = 'Remove local tool';
+              closeBtn.addEventListener('click', event => {
+                event.stopPropagation();
+                removeLocalTool(tool.id);
+              });
+              tab.appendChild(closeBtn);
+            }
+            tab.addEventListener('click', () => selectToolboxTool(tool.id));
+            tabs.appendChild(tab);
+          });
+
+          if (isToolboxOpen && activeToolId) {
+            const activeTool = toolboxTools.find(t => t.id === activeToolId);
+            if (activeTool?.source === 'builtin') {
+              ensureCallNotesPanelMounted();
+              refreshCrmSummaryPreview();
+            } else if (activeTool) {
+              ensureToolFrameMounted(activeTool);
+            }
+          }
+
+          const notesPanel = document.getElementById('toolbox-panel-builtin-call-notes');
+          if (notesPanel) notesPanel.classList.toggle('active', activeToolId === BUILTIN_NOTES_TOOL.id);
+
+          mountedToolFrames.forEach((frame, id) => {
+            frame.classList.toggle('active', id === activeToolId);
+          });
+        }
+
+        function selectToolboxTool(toolId) {
+          if (!toolboxTools.some(t => t.id === toolId)) return;
+          activeToolId = toolId;
+          renderToolboxUI();
+          if (isToolboxOpen) {
+            postToToolFrame(toolId, getThemeMessagePayload());
+            postToToolFrame(toolId, { type: 'ocf:visible', visible: true });
+          }
+        }
+
+        function toggleToolbox(forceState) {
+          const pane = document.getElementById('toolbox-pane');
+          const splitter = document.getElementById('toolbox-splitter');
+          const toggleBtn = document.getElementById('toolbox-toggle');
+          if (!pane || !splitter || !toggleBtn) return;
+
+          isToolboxOpen = typeof forceState === 'boolean' ? forceState : !isToolboxOpen;
+          pane.hidden = !isToolboxOpen;
+          splitter.hidden = !isToolboxOpen;
+          toggleBtn.setAttribute('aria-pressed', String(isToolboxOpen));
+
+          if (isToolboxOpen) {
+            const savedWidth = parseInt(storageGet('toolboxWidth') || '', 10);
+            if (Number.isFinite(savedWidth) && savedWidth >= 340) {
+              pane.style.width = savedWidth + 'px';
+            }
+            if (!activeToolId && toolboxTools.length) activeToolId = toolboxTools[0].id;
+            renderToolboxUI();
+            if (activeToolId) {
+              postToToolFrame(activeToolId, getThemeMessagePayload());
+              postToToolFrame(activeToolId, { type: 'ocf:visible', visible: true });
+            }
+          }
+        }
+
+        function importLocalToolFile(event) {
+          const file = event.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const baseName = file.name.replace(/\.(html?|HTML?)$/, '') || 'Local Tool';
+            const id = 'local-tool-' + baseName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+            const existingFrame = mountedToolFrames.get(id);
+            if (existingFrame) {
+              existingFrame.remove();
+              mountedToolFrames.delete(id);
+            }
+            const entry = {
+              id,
+              name: baseName,
+              icon: '🧮',
+              description: `Loaded locally from ${file.name}`,
+              srcdoc: String(reader.result || ''),
+              source: 'local'
+            };
+            const existingIdx = localTools.findIndex(t => t.id === id);
+            if (existingIdx !== -1) localTools[existingIdx] = entry;
+            else localTools.push(entry);
+            activeToolId = id;
+            rebuildToolboxTools();
+            if (!isToolboxOpen) toggleToolbox(true);
+            else selectToolboxTool(id);
+            event.target.value = '';
+          };
+          reader.readAsText(file);
+        }
+
+        function removeLocalTool(toolId) {
+          localTools = localTools.filter(t => t.id !== toolId);
+          const frame = mountedToolFrames.get(toolId);
+          if (frame) {
+            frame.remove();
+            mountedToolFrames.delete(toolId);
+          }
+          if (activeToolId === toolId) activeToolId = null;
+          rebuildToolboxTools();
+        }
+
+        function initToolboxSplitter() {
+          const splitter = document.getElementById('toolbox-splitter');
+          const pane = document.getElementById('toolbox-pane');
+          const split = document.getElementById('workspace-split');
+          const body = document.getElementById('toolbox-body');
+          if (!splitter || !pane || !split || !body) return;
+
+          let dragging = false;
+          splitter.addEventListener('pointerdown', event => {
+            if (event.button !== 0) return;
+            dragging = true;
+            splitter.classList.add('dragging');
+            body.classList.add('resizing');
+            event.preventDefault();
+          });
+          document.addEventListener('pointermove', event => {
+            if (!dragging) return;
+            const rect = split.getBoundingClientRect();
+            const minWidth = 340;
+            const maxWidth = Math.max(minWidth, Math.floor(rect.width * 0.72));
+            const nextWidth = Math.min(maxWidth, Math.max(minWidth, Math.round(rect.right - event.clientX)));
+            pane.style.width = nextWidth + 'px';
+            storageSet('toolboxWidth', String(nextWidth));
+          });
+          document.addEventListener('pointerup', () => {
+            if (!dragging) return;
+            dragging = false;
+            splitter.classList.remove('dragging');
+            body.classList.remove('resizing');
+          });
+        }
+
+        window.addEventListener('message', event => {
+          const msg = event.data;
+          if (!msg || typeof msg !== 'object' || msg.type !== 'ocf:ready') return;
+          mountedToolFrames.forEach((frame, toolId) => {
+            if (frame.contentWindow === event.source || (msg.toolId && msg.toolId === toolId)) {
+              postToToolFrame(toolId, getThemeMessagePayload());
+              if (isToolboxOpen && activeToolId === toolId) {
+                postToToolFrame(toolId, { type: 'ocf:visible', visible: true });
+              }
+            }
+          });
         });
 
         window.onload = async () => {
           localFlows = loadLocalFlowsFromStorage();
           await discoverSidecarWorkspace();
           rebuildAvailableFlows();
+          rebuildToolboxTools();
+          initToolboxSplitter();
 
           const initialTheme = sharedResources?.theme || appConfig.theme;
           if (initialTheme) appConfig.theme = JSON.parse(JSON.stringify(initialTheme));
@@ -2084,6 +2891,7 @@
           validateConfig(appConfig);
           const preference = storageGet('themeMode');
           applyTheme(['light', 'dark'].includes(preference) ? preference : appConfig.theme.defaultMode);
+          if (storageGet('sidebarCollapsed') === '1') toggleSidebar(true);
           initSidebar();
           updateHeaderContext();
           await startCallEntry();
