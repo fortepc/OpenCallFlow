@@ -37,7 +37,10 @@
         .objection-btn { background: color-mix(in srgb, var(--a-sidebar-text) 8%, var(--a-sidebar)); color: var(--a-sidebar-text); border: 1px solid var(--a-border); padding: 10px 12px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 0.9rem; transition: all 0.2s ease; }
         .objection-btn:hover { background: var(--a-primary-button-bg); color: var(--a-primary-button-text); border-color: var(--a-primary-button-bg); }
 
-        #sidebar-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--a-border); display: flex; flex-direction: column; gap: 10px; }
+        #sidebar-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--a-sidebar-text) 16%, transparent); display: flex; flex-direction: column; gap: 8px; }
+        .sidebar-footer-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .sidebar-footer-btn { background: color-mix(in srgb, var(--a-sidebar-text) 8%, var(--a-sidebar)); color: var(--a-sidebar-text); border: 1px solid color-mix(in srgb, var(--a-sidebar-text) 20%, transparent); padding: 8px 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; transition: background-color 0.15s, border-color 0.15s; }
+        .sidebar-footer-btn:hover { background: var(--a-primary-button-bg); color: var(--a-primary-button-text); border-color: var(--a-primary-button-bg); }
         .hotfix-btn { background: transparent; color: var(--a-muted); border: 1px solid var(--a-border); padding: 8px 10px; font-size: 0.75rem; cursor: pointer; border-radius: 4px; width: 100%; }
         .hotfix-btn:hover { background: var(--a-subtle-surface); color: var(--a-text); }
 
@@ -184,10 +187,25 @@
         .history-vars { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
         .history-var-chip { font-size: 0.72rem; background: var(--a-subtle-surface); color: var(--a-subtle-text); border: 1px solid var(--a-border); border-radius: 4px; padding: 2px 6px; font-family: Consolas, monospace; }
 
-        .config-import-label { display: block; text-align: center; }
-        .config-import-input { display: none; }
-        .sidebar-divider { border-color: var(--a-border); }
-        .version-meta { font-size: 0.7rem; color: var(--a-muted); }
+        .version-meta { font-size: 0.68rem; color: color-mix(in srgb, var(--a-sidebar-text) 65%, var(--a-sidebar)); text-align: center; line-height: 1.4; }
+        .version-meta a { color: inherit; text-decoration: underline; }
+        .cfg-tabs { display: flex; gap: 6px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--a-border); flex-wrap: wrap; }
+        .cfg-tab { padding: 7px 12px; border-radius: 6px; border: 1px solid var(--a-border); background: var(--a-subtle-surface); color: var(--a-subtle-text); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+        .cfg-tab:hover { border-color: var(--a-brand); color: var(--a-brand); }
+        .cfg-tab.active { background: var(--a-primary-button-bg); color: var(--a-primary-button-text); border-color: var(--a-primary-button-bg); }
+        .cfg-card { border: 1px solid var(--a-border); border-radius: 7px; padding: 14px 16px; background: var(--a-subtle-surface); margin-bottom: 12px; }
+        .cfg-card h3 { font-size: 0.88rem; margin-bottom: 6px; color: var(--a-text); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .cfg-card-sub { font-size: 0.8rem; color: var(--a-muted); line-height: 1.45; margin-bottom: 10px; }
+        .cfg-stat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+        .cfg-stat-chip { font-size: 0.74rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--a-panel); color: var(--a-subtle-text); border: 1px solid var(--a-border); }
+        .cfg-dropzone { border: 2px dashed var(--a-border); border-radius: 7px; padding: 16px 14px; text-align: center; background: var(--a-panel); color: var(--a-muted); font-size: 0.82rem; transition: border-color 0.15s, background-color 0.15s; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .cfg-dropzone:hover, .cfg-dropzone.drag-over { border-color: var(--a-brand); background: var(--a-script-bg); color: var(--a-text); }
+        .cfg-preview { margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: 0.82rem; line-height: 1.45; border: 1px solid var(--a-border); background: var(--a-panel); }
+        .cfg-preview.valid { border-color: var(--a-success-border); background: var(--a-success-bg); color: var(--a-success-text); }
+        .cfg-preview.invalid { border-color: var(--a-danger-border); background: var(--a-danger-bg); color: var(--a-danger-text); }
+        .cfg-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+        .cfg-details { margin-top: 10px; }
+        .cfg-details summary { cursor: pointer; font-size: 0.8rem; font-weight: 700; color: var(--a-brand); }
         .modal-title { color: var(--a-brand); margin-bottom: 15px; }
         .reference-content { overflow-x: auto; }
         button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--a-input-focus); outline-offset: 2px; }
@@ -253,17 +271,12 @@
             <div id="sidebar-panic-container" class="sidebar-item-list"></div>
 
             <div id="sidebar-footer">
-                <button class="hotfix-btn" onclick="showHistory()">📜 View Call History</button>
-                <button class="hotfix-btn" onclick="openManageFlowsModal()">📂 Manage Flows</button>
-                <button class="hotfix-btn" onclick="openHotfixModal()">⚙️ Hotfix Config</button>
-                <button class="hotfix-btn" onclick="exportConfig()">Export Config JSON</button>
-                <label class="hotfix-btn config-import-label">Import Config JSON<input class="config-import-input" type="file" accept="application/json,.json" multiple onchange="importConfigFile(event)"></label>
-                <hr class="sidebar-divider">
+                <div class="sidebar-footer-actions">
+                    <button type="button" class="sidebar-footer-btn" onclick="showHistory()">📜 History</button>
+                    <button type="button" class="sidebar-footer-btn" onclick="openFlowsConfigModal('flows')">⚙️ Flows &amp; Config</button>
+                </div>
                 <div class="version-meta">
-                    OpenCallFlow Version: <strong>2.0.0</strong><br>
-                    Flow Version: <strong id="version-display"></strong><br>
-                    Updated: <strong id="updated-display"></strong><br><br>
-                    GitHub: <a href="https://github.com/fortepc/OpenCallFlow" target="_blank" rel="noopener noreferrer">OpenCallFlow</a>
+                    v2.0.0 · Flow <strong id="version-display"></strong> · <span id="updated-display"></span> · <a href="https://github.com/fortepc/OpenCallFlow" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
         </aside>
@@ -2247,35 +2260,260 @@
             }
         }
 
-        function openManageFlowsModal() {
-          const sourceLabels = { sidecar: 'Sidecar (flows/)', local: 'Local Library', embedded: 'Built-In Default' };
-          const rowsHtml = availableFlows.map(flow => `
-            <div class="manage-flow-row">
-              <div class="manage-flow-info">
-                <div class="manage-flow-name">${escapeHtml(flow.name)}</div>
-                <div class="manage-flow-sub">${escapeHtml(flow.category || 'Flow')} · ${escapeHtml(sourceLabels[flow.source] || flow.source)}</div>
-              </div>
-              <div style="display:flex; gap:6px; flex-shrink:0;">
-                <button class="btn btn-primary" style="padding:5px 10px; font-size:0.8rem;" onclick="closeModal(); selectFlow('${escapeHtml(flow.id)}')">Start</button>
-                ${flow.source === 'local' && localFlows.some(lf => lf.id === flow.id)
-                  ? `<button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="removeLocalFlow('${escapeHtml(flow.id)}')">Remove</button>`
-                  : ''}
-              </div>
-            </div>`).join('');
+        let flowsConfigTab = 'flows';
+        let pendingImportCandidate = null;
 
-          const html = `
-            <p style="font-size:0.88rem; color:var(--a-muted); line-height:1.45;">
-              ${sidecarFlows.length ? 'Sidecar flows detected from <code>flows/manifest.json</code>.' : 'Running in standalone mode. Add one or more flow JSON files below to enable the New Call flow picker offline.'}
-            </p>
-            <div class="manage-flows-list">${rowsHtml}</div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-              <label class="btn btn-primary" style="cursor:pointer; margin:0;">
-                + Add Flow JSON(s) to Library
+        function getConfigSummaryStats(config) {
+          const steps = Array.isArray(config?.steps) ? config.steps : [];
+          const switchCount = steps.filter(s => (s?.type || 'step') === 'switch').length;
+          const stepCount = steps.length - switchCount;
+          return {
+            name: config?.flowMeta?.name || activeFlowMeta?.name || 'OpenCallFlow Configuration',
+            id: config?.flowMeta?.id || activeFlowMeta?.id || 'open-call-flow',
+            version: config?.version || '2.0.0',
+            schema: config?.schemaVersion || 3,
+            stepCount,
+            switchCount,
+            varCount: Array.isArray(config?.variables) ? config.variables.length : 0,
+            panicCount: Array.isArray(config?.panicButtons) ? config.panicButtons.length : 0
+          };
+        }
+
+        function inspectConfigJsonText(rawText, filename = '') {
+          const trimmed = String(rawText || '').trim();
+          if (!trimmed) return null;
+          try {
+            const parsed = JSON.parse(trimmed);
+            const clone = JSON.parse(JSON.stringify(parsed));
+            const merged = mergeWithSharedResources(clone);
+            const normalized = normalizeConfig(merged);
+            validateConfig(normalized);
+            const stats = getConfigSummaryStats(normalized);
+            if (!normalized.flowMeta?.name && filename) {
+              stats.name = filename.replace(/\.json$/i, '') || stats.name;
+            }
+            return { ok: true, raw: parsed, normalized, stats, filename };
+          } catch (error) {
+            return { ok: false, error: error.message, filename };
+          }
+        }
+
+        function downloadConfigObject(config, slugBase = 'open-call-flow') {
+          const slug = String(slugBase || 'open-call-flow').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'open-call-flow';
+          const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${slug}.json`;
+          link.click();
+          URL.revokeObjectURL(url);
+        }
+
+        async function exportFlowById(flowId) {
+          const entry = availableFlows.find(f => f.id === flowId);
+          if (!entry) return;
+          try {
+            const cfg = await loadFlowConfigForEntry(entry);
+            downloadConfigObject(cfg, cfg.flowMeta?.id || entry.id);
+          } catch (error) {
+            alert(`Unable to export "${entry.name}": ${error.message}`);
+          }
+        }
+
+        function renderImportPreviewMarkup(candidate) {
+          if (!candidate) return '';
+          if (!candidate.ok) {
+            return `<div class="cfg-preview invalid"><strong>Invalid JSON${candidate.filename ? ` (${escapeHtml(candidate.filename)})` : ''}:</strong> ${escapeHtml(candidate.error)}</div>`;
+          }
+          const s = candidate.stats;
+          return `
+            <div class="cfg-preview valid">
+              <strong>✓ Valid Schema v${escapeHtml(s.schema)}</strong> — ${escapeHtml(s.name)}
+              <div style="margin-top:4px; font-size:0.78rem;">
+                ${s.stepCount} step${s.stepCount === 1 ? '' : 's'} · ${s.switchCount} switch${s.switchCount === 1 ? '' : 'es'} · ${s.varCount} variable${s.varCount === 1 ? '' : 's'} · ${s.panicCount} panic item${s.panicCount === 1 ? '' : 's'}
+              </div>
+              <div class="cfg-actions">
+                <button type="button" class="btn btn-primary" style="padding:7px 12px; font-size:0.82rem;" onclick="applyPendingImport('active')">Load as Active Flow</button>
+                <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.82rem;" onclick="applyPendingImport('library')">+ Add to Flow Library</button>
+              </div>
+            </div>`;
+        }
+
+        function setPendingImportFromText(text, filename = '') {
+          pendingImportCandidate = inspectConfigJsonText(text, filename);
+          const box = document.getElementById('cfg-import-preview');
+          if (box) box.innerHTML = renderImportPreviewMarkup(pendingImportCandidate);
+        }
+
+        function handleTransferImportFiles(files) {
+          const file = Array.from(files || [])[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const text = String(reader.result || '');
+            const pasteEl = document.getElementById('cfg-paste-input');
+            if (pasteEl) pasteEl.value = text;
+            setPendingImportFromText(text, file.name);
+          };
+          reader.readAsText(file);
+        }
+
+        function applyPendingImport(mode) {
+          if (!pendingImportCandidate || !pendingImportCandidate.ok) return;
+          const { raw, filename } = pendingImportCandidate;
+          pendingImportCandidate = null;
+          if (mode === 'library') {
+            upsertLocalFlow(raw, filename || 'Imported Flow');
+            saveLocalFlowsToStorage();
+            rebuildAvailableFlows();
+            openFlowsConfigModal('flows');
+            if (availableFlows.length > 1) showFlowPicker();
+          } else {
+            installConfig(raw);
+          }
+        }
+
+        function formatHotfixJson() {
+          const area = document.getElementById('hotfix-input');
+          if (!area) return;
+          try {
+            const parsed = JSON.parse(area.value);
+            area.value = JSON.stringify(parsed, null, 2);
+            updateHotfixValidationBadge();
+          } catch (error) {
+            updateHotfixValidationBadge();
+          }
+        }
+
+        function updateHotfixValidationBadge() {
+          const area = document.getElementById('hotfix-input');
+          const status = document.getElementById('hotfix-status');
+          if (!area || !status) return;
+          const check = inspectConfigJsonText(area.value);
+          if (!check) {
+            status.className = 'cfg-preview';
+            status.textContent = 'Paste or edit configuration JSON above.';
+          } else if (check.ok) {
+            status.className = 'cfg-preview valid';
+            status.textContent = `✓ Valid Schema v${check.stats.schema} (${check.stats.stepCount} steps, ${check.stats.switchCount} switches, ${check.stats.varCount} variables)`;
+          } else {
+            status.className = 'cfg-preview invalid';
+            status.textContent = `✕ ${check.error}`;
+          }
+        }
+
+        function bindDropzone(zoneEl, onFiles) {
+          if (!zoneEl) return;
+          zoneEl.addEventListener('dragover', event => { event.preventDefault(); zoneEl.classList.add('drag-over'); });
+          zoneEl.addEventListener('dragleave', () => zoneEl.classList.remove('drag-over'));
+          zoneEl.addEventListener('drop', event => {
+            event.preventDefault();
+            zoneEl.classList.remove('drag-over');
+            if (event.dataTransfer?.files?.length) onFiles(event.dataTransfer.files);
+          });
+        }
+
+        function openFlowsConfigModal(tab = 'flows') {
+          flowsConfigTab = ['flows', 'transfer', 'hotfix'].includes(tab) ? tab : 'flows';
+          const sourceLabels = { sidecar: 'Sidecar (flows/)', local: 'Local Library', embedded: 'Built-In Default' };
+          const tabsHtml = `
+            <div class="cfg-tabs" role="tablist" aria-label="Flows and configuration sections">
+              <button type="button" class="cfg-tab${flowsConfigTab === 'flows' ? ' active' : ''}" role="tab" aria-selected="${flowsConfigTab === 'flows'}" onclick="openFlowsConfigModal('flows')">📂 Flows (${availableFlows.length})</button>
+              <button type="button" class="cfg-tab${flowsConfigTab === 'transfer' ? ' active' : ''}" role="tab" aria-selected="${flowsConfigTab === 'transfer'}" onclick="openFlowsConfigModal('transfer')">⇄ Import / Export</button>
+              <button type="button" class="cfg-tab${flowsConfigTab === 'hotfix' ? ' active' : ''}" role="tab" aria-selected="${flowsConfigTab === 'hotfix'}" onclick="openFlowsConfigModal('hotfix')">🛠️ Hotfix JSON</button>
+            </div>`;
+
+          let panelHtml = '';
+          if (flowsConfigTab === 'flows') {
+            const rowsHtml = availableFlows.map(flow => `
+              <div class="manage-flow-row">
+                <div class="manage-flow-info">
+                  <div class="manage-flow-name">${escapeHtml(flow.name)}</div>
+                  <div class="manage-flow-sub">${escapeHtml(flow.category || 'Flow')} · ${escapeHtml(sourceLabels[flow.source] || flow.source)}</div>
+                </div>
+                <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" style="padding:5px 10px; font-size:0.78rem;" onclick="closeModal(); selectFlow('${escapeHtml(flow.id)}')">Start</button>
+                  <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:0.78rem;" onclick="exportFlowById('${escapeHtml(flow.id)}')">⬇ Export</button>
+                  ${flow.source === 'local' && localFlows.some(lf => lf.id === flow.id)
+                    ? `<button type="button" class="btn btn-danger" style="padding:5px 10px; font-size:0.78rem;" onclick="removeLocalFlow('${escapeHtml(flow.id)}')">Remove</button>`
+                    : ''}
+                </div>
+              </div>`).join('');
+
+            panelHtml = `
+              <p class="cfg-card-sub">
+                ${sidecarFlows.length ? 'Sidecar flows detected from <code>flows/manifest.json</code>.' : 'Running in standalone mode. Add one or more flow JSON files below to enable the New Call flow picker offline.'}
+              </p>
+              <div class="manage-flows-list">${rowsHtml}</div>
+              <label id="flows-library-dropzone" class="cfg-dropzone">
+                <strong>+ Drop flow .json file(s) here or click to add to Local Library</strong>
+                <span>Supports Schema v2 and v3 JSON files (multi-select enabled)</span>
                 <input type="file" accept="application/json,.json" multiple style="display:none;" onchange="addFilesToLocalLibrary(event)">
               </label>
-              ${localFlows.length ? '<button class="btn btn-danger" onclick="clearLocalFlows()">Clear Local Library</button>' : ''}
-            </div>`;
-          renderModal('Manage Call Flows', html, true);
+              ${localFlows.length ? '<div class="cfg-actions"><button type="button" class="btn btn-danger" style="padding:7px 12px; font-size:0.82rem;" onclick="clearLocalFlows()">Clear Local Library</button></div>' : ''}`;
+          } else if (flowsConfigTab === 'transfer') {
+            const s = getConfigSummaryStats(appConfig);
+            panelHtml = `
+              <div class="cfg-card">
+                <h3><span>Active Flow: ${escapeHtml(s.name)}</span><span class="cfg-stat-chip">Schema v${escapeHtml(s.schema)} · v${escapeHtml(s.version)}</span></h3>
+                <div class="cfg-stat-chips">
+                  <span class="cfg-stat-chip">${s.stepCount} Steps</span>
+                  <span class="cfg-stat-chip">${s.switchCount} Switches</span>
+                  <span class="cfg-stat-chip">${s.varCount} Variables</span>
+                  <span class="cfg-stat-chip">${s.panicCount} Panic Items</span>
+                </div>
+                <div class="cfg-actions">
+                  <button type="button" class="btn btn-primary" style="padding:8px 14px; font-size:0.84rem;" onclick="exportConfig()">⬇ Download Active Flow (.json)</button>
+                  <button type="button" class="btn btn-outline" style="padding:8px 14px; font-size:0.84rem;" onclick="copyTextWithFeedback(JSON.stringify(appConfig, null, 2), this, '📋 Copy Active JSON')">📋 Copy Active JSON</button>
+                </div>
+              </div>
+
+              <div class="cfg-card">
+                <h3>Import Flow Configuration</h3>
+                <p class="cfg-card-sub">Drop or select a Schema v2/v3 JSON file (or paste JSON below) to validate before loading.</p>
+                <label id="cfg-transfer-dropzone" class="cfg-dropzone">
+                  <strong>⬆ Drop a .json flow file here or click to browse</strong>
+                  <span>Preview &amp; validate before replacing active flow or adding to library</span>
+                  <input type="file" accept="application/json,.json" style="display:none;" onchange="handleTransferImportFiles(this.files); this.value='';">
+                </label>
+                <details class="cfg-details">
+                  <summary>Or paste raw JSON</summary>
+                  <textarea id="cfg-paste-input" placeholder="Paste Schema v2 or v3 configuration JSON here..." oninput="setPendingImportFromText(this.value, 'Pasted JSON')"></textarea>
+                </details>
+                <div id="cfg-import-preview">${renderImportPreviewMarkup(pendingImportCandidate)}</div>
+              </div>
+
+              <div class="cfg-card" style="margin-bottom:0;">
+                <h3>Reset Active Configuration</h3>
+                <p class="cfg-card-sub">Clear any locally overridden single-flow config and restore the built-in default flow.</p>
+                <button type="button" class="btn btn-outline" style="padding:7px 12px; font-size:0.82rem;" onclick="resetToEmbeddedConfig()">↺ Restore Built-In Default</button>
+              </div>`;
+          } else {
+            panelHtml = `
+              <p class="cfg-card-sub">Directly edit the active flow JSON in place. Changes are validated before applying.</p>
+              <textarea id="hotfix-input" style="height:260px; margin-top:0;" oninput="updateHotfixValidationBadge()"></textarea>
+              <div id="hotfix-status" class="cfg-preview valid" style="margin-top:8px;">✓ Ready to apply</div>
+              <div class="cfg-actions">
+                <button type="button" class="btn btn-primary" onclick="applyHotfix()">Apply Hotfix</button>
+                <button type="button" class="btn btn-outline" onclick="formatHotfixJson()">Format JSON</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+              </div>`;
+          }
+
+          renderModal('Flows & Config', tabsHtml + panelHtml, true);
+          if (flowsConfigTab === 'flows') {
+            bindDropzone(document.getElementById('flows-library-dropzone'), files => addFilesToLocalLibrary({ target: { files, value: '' } }));
+          } else if (flowsConfigTab === 'transfer') {
+            bindDropzone(document.getElementById('cfg-transfer-dropzone'), handleTransferImportFiles);
+          } else if (flowsConfigTab === 'hotfix') {
+            const hotfixEl = document.getElementById('hotfix-input');
+            if (hotfixEl) hotfixEl.value = JSON.stringify(appConfig, null, 2);
+            updateHotfixValidationBadge();
+          }
+        }
+
+        function openManageFlowsModal() {
+          openFlowsConfigModal('flows');
         }
 
         function upsertLocalFlow(rawConfig, fallbackName = 'Imported Flow') {
@@ -2317,7 +2555,7 @@
               errors.push(`${file.name}: ${err.message}`);
             }
           }
-          event.target.value = '';
+          if (event.target) event.target.value = '';
           if (addedCount > 0) {
             saveLocalFlowsToStorage();
             rebuildAvailableFlows();
@@ -2326,7 +2564,7 @@
             alert('Some files could not be imported:\n' + errors.join('\n'));
           }
           if (document.getElementById('modal-overlay').style.display === 'flex') {
-            openManageFlowsModal();
+            openFlowsConfigModal('flows');
           }
           if (addedCount > 0 && availableFlows.length > 1) {
             showFlowPicker();
@@ -2337,7 +2575,7 @@
           localFlows = localFlows.filter(f => f.id !== flowId);
           saveLocalFlowsToStorage();
           rebuildAvailableFlows();
-          openManageFlowsModal();
+          openFlowsConfigModal('flows');
           if (availableFlows.length === 1) {
             selectFlow(availableFlows[0].id);
           } else if (isFlowPickerOpen) {
@@ -2355,7 +2593,7 @@
         }
 
         function openHotfixModal() {
-          renderModal('System Hotfix', `<textarea id="hotfix-input">${escapeHtml(JSON.stringify(appConfig, null, 2))}</textarea><div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;"><button class="btn btn-primary" onclick="applyHotfix()">Apply</button><button class="btn btn-outline" onclick="resetToEmbeddedConfig()">Restore Built-In Default</button><button class="btn btn-secondary" onclick="closeModal()">Cancel</button></div>`);
+          openFlowsConfigModal('hotfix');
         }
 
         function resetToEmbeddedConfig() {
@@ -2401,13 +2639,8 @@
         }
 
         function exportConfig() {
-          const blob = new Blob([JSON.stringify(appConfig, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = url;
-          link.download = `OpenCallFlow_Config_${new Date().toISOString().split('T')[0]}.json`;
-          link.click();
-          URL.revokeObjectURL(url);
+          const slug = appConfig?.flowMeta?.id || `OpenCallFlow_Config_${new Date().toISOString().split('T')[0]}`;
+          downloadConfigObject(appConfig, slug);
         }
 
         function importConfigFile(event) {

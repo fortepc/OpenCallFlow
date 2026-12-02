@@ -27,7 +27,12 @@
         body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; color: var(--m-ink); background: var(--m-paper); margin: 0; display: flex; height: 100vh; overflow: hidden; }
         button, input, textarea, select { font: inherit; }
         button { cursor: pointer; }
-        #sidebar { width: 226px; background: var(--m-sidebar); color: var(--m-sidebar-text); padding: 24px 16px; flex: 0 0 226px; overflow-y: auto; }
+        #sidebar { width: 226px; background: var(--m-sidebar); color: var(--m-sidebar-text); padding: 24px 16px 16px; flex: 0 0 226px; overflow-y: auto; display: flex; flex-direction: column; }
+        .sidebar-quick { margin-top: auto; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--m-sidebar-text) 16%, transparent); display: flex; flex-direction: column; gap: 7px; }
+        .sidebar-flow-pill { font-size: 10px; color: var(--m-sidebar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+        .sidebar-quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .sidebar-quick-btn { padding: 7px 6px; border-radius: 5px; border: 1px solid color-mix(in srgb, var(--m-sidebar-text) 22%, transparent); background: color-mix(in srgb, var(--m-sidebar-text) 8%, var(--m-sidebar)); color: var(--m-sidebar-text); font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; }
+        .sidebar-quick-btn:hover { background: var(--m-nav-active); color: var(--m-nav-active-text); border-color: var(--m-nav-active); }
         .brand { display: flex; align-items: center; gap: 10px; margin: 0 8px 30px; }
         .brand-mark { width: 29px; height: 29px; display: grid; place-items: center; border: 2px solid var(--m-brand-ring); border-radius: 50%; color: var(--m-brand-mark); font-size: 15px; font-weight: 800; }
         .brand h1 { font-size: 15px; line-height: 1.15; margin: 0; letter-spacing: 0; }
@@ -198,7 +203,28 @@
         .alert-banner.success { background: var(--m-success-bg); border-color: var(--m-success-border); color: var(--m-success-text); }
         .list-card label { text-transform: uppercase; }
         #section-export { max-width: 980px; }
-        .export-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+        .export-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+        .io-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+        .io-card-head h3 { margin: 0; font-size: 15px; }
+        .io-summary-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+        .io-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--m-button-item-bg); border: 1px solid var(--m-line); color: var(--m-ink); }
+        .io-dropzone { border: 2px dashed var(--m-control-border); border-radius: 6px; padding: 18px 14px; text-align: center; background: var(--m-button-item-bg); color: var(--m-muted); font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: border-color 0.15s, background-color 0.15s; }
+        .io-dropzone:hover, .io-dropzone.drag-over { border-color: var(--m-accent); background: color-mix(in srgb, var(--m-accent) 7%, var(--m-panel)); color: var(--m-ink); }
+        .io-dropzone strong { color: var(--m-ink); }
+        .io-preview { margin-top: 10px; padding: 10px 12px; border-radius: 5px; font-size: 12px; border: 1px solid var(--m-line); background: var(--m-button-item-bg); }
+        .io-preview.valid { border-color: var(--m-success-border); background: var(--m-success-bg); color: var(--m-ink); }
+        .io-preview.invalid { border-color: var(--m-danger-border); background: var(--m-danger-bg); color: var(--m-danger-text); }
+        .io-details { margin-top: 10px; }
+        .io-details summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--m-accent); }
+        .template-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .template-card { border: 1px solid var(--m-line); border-top: 3px solid var(--m-accent); border-radius: 6px; padding: 14px; background: var(--m-button-item-bg); display: flex; flex-direction: column; gap: 8px; text-align: left; }
+        .template-card:hover { border-color: var(--m-accent); background: var(--m-panel); }
+        .template-card h4 { margin: 0; font-size: 14px; color: var(--m-ink); }
+        .template-card p { margin: 0; font-size: 12px; color: var(--m-muted); line-height: 1.45; flex: 1; }
+        .template-meta { font-size: 10px; font-weight: 700; color: var(--m-accent); text-transform: uppercase; letter-spacing: 0.4px; }
+        #cfg-toast { position: fixed; right: 20px; bottom: 20px; z-index: 2500; background: var(--m-panel); color: var(--m-ink); border: 2px solid var(--m-accent); border-radius: 6px; padding: 10px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity 0.18s ease, transform 0.18s ease; }
+        #cfg-toast.visible { opacity: 1; transform: translateY(0); }
+        #cfg-toast.err { border-color: var(--m-danger-border); background: var(--m-danger-bg); color: var(--m-danger-text); }
         .health-btn.ok { background: var(--m-success-bg); color: var(--m-ink); border-color: var(--m-success-border); }
         .health-btn.warn { background: var(--m-warning-bg); color: var(--m-warning-text); border-color: var(--m-warning-border); }
         .health-btn.err { background: var(--m-danger-bg); color: var(--m-danger-text); border-color: var(--m-danger-border); }
@@ -239,6 +265,9 @@
             .nav-list { display: flex; overflow-x: auto; gap: 4px; }
             .nav-btn { width: auto; flex: 0 0 auto; margin: 0; padding: 9px; font-size: 11px; }
             .nav-glyph { display: none; }
+            .sidebar-quick { margin-top: 8px; padding-top: 8px; flex-direction: row; align-items: center; justify-content: space-between; }
+            .sidebar-flow-pill { display: none; }
+            .sidebar-quick-grid { width: 100%; }
             #main { padding: 14px; overflow: visible; }
             #section-steps { min-height: calc(100dvh - 110px); }
             .section-header { align-items: flex-start; flex-wrap: wrap; }
@@ -265,7 +294,14 @@
         <button class="nav-btn" onclick="showSection('panic', this)"><span class="nav-glyph">!</span>Panic Buttons</button>
         <button class="nav-btn" onclick="showSection('appearance', this)"><span class="nav-glyph">◐</span>Appearance</button>
         <button class="nav-btn" onclick="showSection('steps', this)"><span class="nav-glyph">⌘</span>Flow Canvas</button>
-        <button class="nav-btn" onclick="showSection('export', this)"><span class="nav-glyph">{ }</span>JSON Import/Export</button>
+        <button class="nav-btn" onclick="showSection('export', this)"><span class="nav-glyph">⇄</span>Import / Export</button>
+    </div>
+    <div class="sidebar-quick">
+        <div id="sidebar-flow-name" class="sidebar-flow-pill" title="Current flow">my-call-flow.json</div>
+        <div class="sidebar-quick-grid">
+            <button type="button" class="sidebar-quick-btn" onclick="openNewFlowModal()" title="Start a new flow from a template">＋ New Flow</button>
+            <button type="button" class="sidebar-quick-btn" onclick="downloadJSON()" title="Download current flow JSON">⬇ Export</button>
+        </div>
     </div>
 </div>
 
@@ -365,27 +401,57 @@
 
     <div id="section-export" class="tab-content" style="display:none;">
         <div class="section-header">
-            <div><h2>JSON Configuration &amp; Sidecar Export</h2><p class="section-subtitle">Exports Schema Version 3 (supports importing both Schema Version 2 and 3 JSON).</p></div>
+            <div><p class="eyebrow">Files &amp; sidecar bundles</p><h2>Import &amp; Export</h2><p class="section-subtitle">Export Schema v3 flow configs, validate files before loading, or build sidecar manifests.</p></div>
+            <button type="button" class="action btn-outline" onclick="openNewFlowModal()">＋ New Flow Template</button>
         </div>
-        <div class="export-actions">
-            <button class="action btn-add" onclick="copyJSON()">Copy to Clipboard</button>
-            <button class="action btn-outline" onclick="downloadJSON()">⬇ Download Flow JSON</button>
-            <label class="action btn-muted" style="cursor:pointer; margin:0;">
-                ⬆ Load JSON File
+
+        <div class="card">
+            <div class="io-card-head">
+                <h3>Export Current Flow</h3>
+                <button type="button" id="export-health-chip" class="action health-btn ok" style="padding:5px 10px; font-size:11px;" onclick="openHealthModal()">✓ Healthy</button>
+            </div>
+            <div id="export-summary-bar" class="io-summary-bar"></div>
+            <div class="export-actions" style="margin-bottom:0;">
+                <button type="button" class="action btn-add" onclick="downloadJSON()">⬇ Download Flow (.json)</button>
+                <button type="button" class="action btn-outline" onclick="copyJSON(this)">📋 Copy Flow JSON</button>
+                <button type="button" class="action btn-muted" onclick="downloadSharedResourcesJSON()" title="Export theme + panic buttons as shared-resources.json for multi-flow hosting">⬇ Export Shared Resources (.json)</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="io-card-head">
+                <h3>Import Flow Configuration</h3>
+                <span class="section-subtitle" style="margin:0;">Supports Schema v2 &amp; v3 JSON</span>
+            </div>
+            <label id="cfg-import-dropzone" class="io-dropzone">
+                <strong>⬆ Drop a .json flow file here or click to browse</strong>
+                <span>Validates schema &amp; previews node counts before replacing your canvas</span>
                 <input type="file" accept="application/json,.json" style="display:none;" onchange="importJSONFile(event)">
             </label>
+            <details class="io-details">
+                <summary>Or paste raw JSON</summary>
+                <textarea id="import-area" placeholder="Paste Schema v2 or v3 JSON here to validate &amp; import..." style="height: 130px; margin-top:8px;" oninput="previewImportText(this.value, 'Pasted JSON')"></textarea>
+                <button type="button" class="action btn-muted" style="margin-top:6px;" onclick="importJSON()">Load Pasted JSON</button>
+            </details>
+            <div id="cfg-import-preview"></div>
         </div>
-        <textarea id="import-area" placeholder="Paste Schema v2 or v3 JSON here to import..." style="height: 130px; margin-top:6px;"></textarea>
-        <button class="action btn-muted" style="margin-top:6px;" onclick="importJSON()">Load Pasted JSON</button>
 
-        <details class="card" style="margin-top:16px;">
-            <summary style="cursor:pointer; font-weight:800; color:var(--m-accent);">📄 flows/manifest.json Builder (for Multi-Flow Hosting)</summary>
+        <details class="card">
+            <summary style="cursor:pointer; font-weight:800; color:var(--m-accent);">📄 flows/manifest.json Builder (Multi-Flow Hosting)</summary>
             <div id="manifest-builder" style="margin-top:12px;"></div>
         </details>
 
-        <pre id="json-output"></pre>
+        <details class="card">
+            <summary style="cursor:pointer; font-weight:800; color:var(--m-muted);">{ } Inspect Raw Flow JSON</summary>
+            <div class="export-actions" style="margin-top:10px;">
+                <button type="button" class="action btn-outline" onclick="copyJSON(this)">📋 Copy Raw JSON</button>
+            </div>
+            <pre id="json-output" style="margin-top:6px;"></pre>
+        </details>
     </div>
 </div>
+
+<div id="cfg-toast" role="status" aria-live="polite"></div>
 
 <!-- QA / Health Check / Interactive Flow Simulator Modal -->
 <div id="qa-modal-overlay" class="modal-overlay" role="presentation" onclick="closeQaModal()">
@@ -750,6 +816,7 @@
         renderFlow();
         updateHealthBadge();
         updateUndoRedoButtons();
+        renderExportSummary();
         renderManifestBuilder();
         document.getElementById('json-output').innerText = JSON.stringify(buildExportObject(), null, 2);
     }
@@ -2522,21 +2589,19 @@
     }
 
     function updateHealthBadge() {
-        const btn = document.getElementById('health-status-btn');
-        if (!btn) return;
         const issues = analyzeFlowHealth();
         const errCount = issues.filter(i => i.severity === 'error').length;
-        btn.classList.remove('ok', 'warn', 'err');
-        if (errCount > 0) {
-            btn.classList.add('err');
-            btn.textContent = `✕ ${issues.length} Issue${issues.length === 1 ? '' : 's'}`;
-        } else if (issues.length > 0) {
-            btn.classList.add('warn');
-            btn.textContent = `⚠ ${issues.length} Warning${issues.length === 1 ? '' : 's'}`;
-        } else {
-            btn.classList.add('ok');
-            btn.textContent = '✓ Healthy';
-        }
+        const cls = errCount > 0 ? 'err' : (issues.length > 0 ? 'warn' : 'ok');
+        const label = errCount > 0
+            ? `✕ ${issues.length} Issue${issues.length === 1 ? '' : 's'}`
+            : (issues.length > 0 ? `⚠ ${issues.length} Warning${issues.length === 1 ? '' : 's'}` : '✓ Healthy');
+        ['health-status-btn', 'export-health-chip'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.classList.remove('ok', 'warn', 'err');
+            btn.classList.add(cls);
+            btn.textContent = label;
+        });
     }
 
     function openQaModal(title) {
@@ -2742,27 +2807,384 @@
             <button type="button" class="action btn-add" onclick="closeQaModal()">Close</button>`;
     }
 
-    /* ---------- File Download / Upload & Manifest Builder ---------- */
+    /* ---------- Starter Templates, Toast, File Download / Upload & Manifest Builder ---------- */
 
-    function downloadJSON() {
-        const exportObj = buildExportObject();
-        const slug = (exportObj.flowMeta?.id || 'open-call-flow').replace(/[^a-zA-Z0-9_-]+/g, '-');
-        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+    let cfgToastTimer = null;
+    let pendingCfgImport = null;
+
+    function showToast(message, isError = false) {
+        const el = document.getElementById('cfg-toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.toggle('err', !!isError);
+        el.classList.add('visible');
+        if (cfgToastTimer) clearTimeout(cfgToastTimer);
+        if (typeof setTimeout === 'function') {
+            cfgToastTimer = setTimeout(() => el.classList.remove('visible'), 3600);
+        }
+    }
+
+    function buildStarterTemplate(templateId) {
+        const today = new Date().toISOString().split('T')[0];
+        const baseTheme = createTheme(state.theme?.presetId && state.theme.presetId !== 'custom' ? state.theme.presetId : 'blue');
+
+        if (templateId === 'retail-sales') {
+            return {
+                schemaVersion: 3,
+                version: '2.0.0',
+                lastUpdated: today,
+                flowMeta: {
+                    id: 'retail-bundle-sales',
+                    name: 'Inbound Retail & Bundle Sales',
+                    category: 'Sales',
+                    description: 'Internet, Phone & Bundle sales flow with automatic pending add-on switch routing.',
+                    targetHandleMinutes: 8
+                },
+                variables: [
+                    { name: 'wantsInternet', label: 'Wants Internet', type: 'boolean', default: false },
+                    { name: 'wantsPhone', label: 'Wants Phone', type: 'boolean', default: false },
+                    { name: 'internetSold', label: 'Internet Sold', type: 'boolean', default: false },
+                    { name: 'selectedBundle', label: 'Selected Interest', type: 'select', options: ['Internet Only', 'Phone Only', 'Internet + Phone Bundle'], default: '' }
+                ],
+                panicButtons: [
+                    { id: 'pricing', type: 'reference', label: '📑 Standard Pricing', content: '| Plan | Monthly |\n| --- | --- |\n| Home Internet | $49.99/mo |\n| Unlimited Voice | $35.00/line |' },
+                    { id: 'supervisor', type: 'response', label: '🛑 Supervisor Request', content: '"I completely understand. Let me place you on a brief hold while I bring a supervisor onto the line."' }
+                ],
+                theme: baseTheme,
+                steps: [
+                    {
+                        id: 'step_1', type: 'step', title: 'Greeting & Discovery', badge: 'START',
+                        script: '"Thank you for calling! Are you looking for **Internet**, **Phone**, or a **Bundle** today?"',
+                        note: 'Confirm call recording disclosure before quoting.',
+                        checklist: [{ id: 'chk_1', text: 'Disclosed call recording notice', required: true }],
+                        buttons: [
+                            { label: 'Internet Only', target: 'pitchInternet', style: 'btn-primary', setVariables: [{ var: 'wantsInternet', op: 'set', value: true }, { var: 'wantsPhone', op: 'set', value: false }, { var: 'selectedBundle', op: 'set', value: 'Internet Only' }] },
+                            { label: 'Phone Only', target: 'pitchPhone', style: 'btn-primary', setVariables: [{ var: 'wantsInternet', op: 'set', value: false }, { var: 'wantsPhone', op: 'set', value: true }, { var: 'selectedBundle', op: 'set', value: 'Phone Only' }] },
+                            { label: 'Internet + Phone Bundle', target: 'pitchInternet', style: 'btn-success', setVariables: [{ var: 'wantsInternet', op: 'set', value: true }, { var: 'wantsPhone', op: 'set', value: true }, { var: 'selectedBundle', op: 'set', value: 'Internet + Phone Bundle' }] }
+                        ]
+                    },
+                    {
+                        id: 'pitchInternet', type: 'step', title: 'Pitch Internet Solution', badge: 'INTERNET',
+                        script: '"For your **{{selectedBundle | Internet}}** setup, our high-speed plan includes price-lock protection and zero annual contracts."',
+                        buttons: [
+                            { label: 'Internet Accepted', target: 'switch_pending_phone', style: 'btn-success', setVariables: [{ var: 'internetSold', op: 'set', value: true }] },
+                            { label: 'Not Interested', target: 'reset', style: 'btn-secondary' }
+                        ]
+                    },
+                    {
+                        id: 'switch_pending_phone', type: 'switch', title: 'Check Pending Phone Add-on',
+                        cases: [
+                            { label: 'Bundle includes Phone', match: 'all', conditions: [{ var: 'wantsPhone', operator: 'is_true' }], target: 'pitchPhone' }
+                        ],
+                        defaultTarget: 'checkout'
+                    },
+                    {
+                        id: 'pitchPhone', type: 'step', title: 'Pitch Phone Solution', badge: 'PHONE',
+                        script: '"Now let\'s add your mobile lines for **{{selectedBundle | Phone}}** with unlimited talk, text, and 5G data!"',
+                        buttons: [
+                            { label: 'Phone Accepted', target: 'checkout', style: 'btn-success' },
+                            { label: 'Skip Phone', target: 'checkout', style: 'btn-secondary' }
+                        ]
+                    },
+                    {
+                        id: 'checkout', type: 'step', title: 'Confirm Order & Wrap Up', badge: 'CLOSE',
+                        script: '"Let\'s review your **{{selectedBundle | order}}** details and get your confirmation number sent out."',
+                        buttons: [{ label: 'Complete Call', target: 'reset', style: 'btn-success' }]
+                    }
+                ]
+            };
+        }
+
+        if (templateId === 'customer-support') {
+            return {
+                schemaVersion: 3,
+                version: '2.0.0',
+                lastUpdated: today,
+                flowMeta: {
+                    id: 'customer-support-returns',
+                    name: 'Customer Support & Returns',
+                    category: 'Support',
+                    description: 'Issue triage with automatic 14-day refund eligibility switch routing.',
+                    targetHandleMinutes: 6
+                },
+                variables: [
+                    { name: 'within14Days', label: 'Within 14-Day Window', type: 'boolean', default: true },
+                    { name: 'issueType', label: 'Issue Category', type: 'select', options: ['Billing', 'Shipping', 'Return / Refund'], default: '' }
+                ],
+                panicButtons: [
+                    { id: 'refund_policy', type: 'reference', label: '📄 14-Day Refund Policy', content: 'Full refunds apply within **14 days** of delivery. After 14 days, offer an account credit or replacement.' }
+                ],
+                theme: baseTheme,
+                steps: [
+                    {
+                        id: 'step_1', type: 'step', title: 'Greeting & Verify Account', badge: 'START',
+                        script: '"Thank you for calling Customer Support! How can I help you today?"',
+                        buttons: [
+                            { label: 'Return / Refund Request', target: 'checkWindow', style: 'btn-primary', setVariables: [{ var: 'issueType', op: 'set', value: 'Return / Refund' }] },
+                            { label: 'General Support', target: 'resolveIssue', style: 'btn-secondary', setVariables: [{ var: 'issueType', op: 'set', value: 'Billing' }] }
+                        ]
+                    },
+                    {
+                        id: 'checkWindow', type: 'step', title: 'Verify Delivery Date', badge: 'POLICY',
+                        script: '"Let me check the delivery date on your order to confirm the best return option."',
+                        buttons: [
+                            { label: 'Within 14 Days', target: 'switch_refund', style: 'btn-success', setVariables: [{ var: 'within14Days', op: 'set', value: true }] },
+                            { label: 'Over 14 Days', target: 'switch_refund', style: 'btn-warning', setVariables: [{ var: 'within14Days', op: 'set', value: false }] }
+                        ]
+                    },
+                    {
+                        id: 'switch_refund', type: 'switch', title: 'Refund Eligibility Check',
+                        cases: [
+                            { label: 'Eligible for Full Refund', match: 'all', conditions: [{ var: 'within14Days', operator: 'is_true' }], target: 'issueRefund' }
+                        ],
+                        defaultTarget: 'offerCredit'
+                    },
+                    {
+                        id: 'issueRefund', type: 'step', title: 'Process Full Refund', badge: 'REFUND',
+                        script: '"Great news — your **{{issueType | order}}** is within our 14-day return window. I\'ll issue a full refund back to your original payment method."',
+                        buttons: [{ label: 'Wrap Up Call', target: 'reset', style: 'btn-success' }]
+                    },
+                    {
+                        id: 'offerCredit', type: 'step', title: 'Offer Account Credit', badge: 'RETENTION',
+                        script: '"Your order is outside our 14-day cash refund window, but I can issue a store credit or replacement right away."',
+                        buttons: [{ label: 'Wrap Up Call', target: 'reset', style: 'btn-primary' }]
+                    },
+                    {
+                        id: 'resolveIssue', type: 'step', title: 'Resolve Support Request', badge: 'SUPPORT',
+                        script: '"I\'ve updated your account regarding **{{issueType | your request}}**. Is there anything else I can assist with?"',
+                        buttons: [{ label: 'End Call', target: 'reset', style: 'btn-success' }]
+                    }
+                ]
+            };
+        }
+
+        return {
+            schemaVersion: 3,
+            version: '2.0.0',
+            lastUpdated: today,
+            flowMeta: { id: 'new-call-flow', name: 'New Call Flow', category: 'General', description: '', targetHandleMinutes: '' },
+            variables: [],
+            panicButtons: [],
+            theme: baseTheme,
+            steps: [
+                {
+                    id: 'step_1', type: 'step', title: 'Greeting', badge: 'START',
+                    alert_type: '', alert_text: '',
+                    script: '"Thank you for calling! How can I help you today?"',
+                    note: '',
+                    buttons: [{ label: 'End Call', target: 'reset', style: 'btn-primary' }],
+                    checklist: []
+                }
+            ]
+        };
+    }
+
+    function openNewFlowModal() {
+        openQaModal('Start a New Flow');
+        const body = document.getElementById('qa-modal-body');
+        const footer = document.getElementById('qa-modal-footer');
+        body.innerHTML = `
+            <p class="section-subtitle" style="margin:0 0 14px;">Choose a starter template below. Your current flow is saved to Undo history (<code>Ctrl+Z</code>) before replacing.</p>
+            <div class="template-grid">
+                <button type="button" class="template-card" data-tpl="blank">
+                    <span class="template-meta">Minimal · 1 Step</span>
+                    <h4>📄 Blank Starter</h4>
+                    <p>Clean entry step wired to Reset so you can build your own flow from scratch.</p>
+                </button>
+                <button type="button" class="template-card" data-tpl="retail-sales">
+                    <span class="template-meta">Sales · 4 Steps + 1 Switch + 4 Vars</span>
+                    <h4>🛍️ Retail Bundle Sales</h4>
+                    <p>Internet, Phone &amp; Bundle discovery with automatic Switch routing and compliance checklist.</p>
+                </button>
+                <button type="button" class="template-card" data-tpl="customer-support">
+                    <span class="template-meta">Support · 5 Steps + 1 Switch + 2 Vars</span>
+                    <h4>🛟 Customer Support &amp; Returns</h4>
+                    <p>Issue triage with a 14-day refund eligibility Switch routing to Refund vs. Account Credit.</p>
+                </button>
+            </div>`;
+        body.querySelectorAll('[data-tpl]').forEach(btn => {
+            btn.addEventListener('click', () => applyFlowTemplate(btn.dataset.tpl));
+        });
+        footer.innerHTML = `<button type="button" class="action btn-muted" onclick="closeQaModal()">Cancel</button>`;
+    }
+
+    function applyFlowTemplate(templateId) {
+        const tpl = buildStarterTemplate(templateId);
+        pushUndoSnapshot();
+        state = normalizeImportedConfig(tpl);
+        ensureLayout();
+        selectedStepId = 'step_1';
+        connectingSource = null;
+        graphHasInitialFit = false;
+        graphView = { x: 30, y: 30, scale: 1 };
+        autoArrange();
+        closeQaModal();
+        showToast(`Loaded "${state.flowMeta?.name || 'New Flow'}" template (Ctrl+Z to undo).`);
+    }
+
+    function getExportFilenameSlug() {
+        return (state.flowMeta?.id || 'open-call-flow').replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'open-call-flow';
+    }
+
+    function renderExportSummary() {
+        const slug = getExportFilenameSlug();
+        const sidePill = document.getElementById('sidebar-flow-name');
+        if (sidePill) {
+            sidePill.textContent = `${slug}.json`;
+            sidePill.title = state.flowMeta?.name || `${slug}.json`;
+        }
+        const bar = document.getElementById('export-summary-bar');
+        if (!bar) return;
+        const switches = (state.steps || []).filter(s => getNodeType(s) === 'switch').length;
+        const steps = (state.steps || []).length - switches;
+        const vars = (state.variables || []).length;
+        const panics = (state.panicButtons || []).length;
+        bar.innerHTML = `
+            <span class="io-chip">📄 ${safe(slug)}.json</span>
+            <span class="io-chip">Schema v3</span>
+            <span class="io-chip">${steps} Step${steps === 1 ? '' : 's'}</span>
+            <span class="io-chip">${switches} Switch${switches === 1 ? '' : 'es'}</span>
+            <span class="io-chip">${vars} Variable${vars === 1 ? '' : 's'}</span>
+            <span class="io-chip">${panics} Panic Item${panics === 1 ? '' : 's'}</span>`;
+    }
+
+    function buildSharedResourcesObject() {
+        return {
+            theme: JSON.parse(JSON.stringify(state.theme)),
+            panicButtons: JSON.parse(JSON.stringify(state.panicButtons || []))
+        };
+    }
+
+    function downloadBlobJson(obj, filename) {
+        const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${slug}.json`;
+        a.download = filename;
         a.click();
         URL.revokeObjectURL(url);
+    }
+
+    function downloadJSON() {
+        const exportObj = buildExportObject();
+        const filename = `${getExportFilenameSlug()}.json`;
+        downloadBlobJson(exportObj, filename);
+        showToast(`Downloaded ${filename}`);
+    }
+
+    function downloadSharedResourcesJSON() {
+        downloadBlobJson(buildSharedResourcesObject(), 'shared-resources.json');
+        showToast('Downloaded shared-resources.json');
+    }
+
+    function previewImportText(rawText, filename = '') {
+        const trimmed = String(rawText || '').trim();
+        const box = document.getElementById('cfg-import-preview');
+        if (!trimmed) {
+            pendingCfgImport = null;
+            if (box) box.innerHTML = '';
+            return null;
+        }
+        try {
+            const parsed = JSON.parse(trimmed);
+            const clone = JSON.parse(JSON.stringify(parsed));
+            validateConfig(clone);
+            const normalized = normalizeImportedConfig(clone);
+            const switches = normalized.steps.filter(s => getNodeType(s) === 'switch').length;
+            const steps = normalized.steps.length - switches;
+            const name = normalized.flowMeta?.name || filename.replace(/\.json$/i, '') || 'Untitled Flow';
+            pendingCfgImport = { ok: true, normalized, name, schema: parsed.schemaVersion || 3, steps, switches, vars: (normalized.variables || []).length };
+            if (box) {
+                box.innerHTML = `
+                    <div class="io-preview valid">
+                        <strong>✓ Valid Schema v${safe(pendingCfgImport.schema)}</strong> — ${safe(name)}
+                        <div style="margin-top:4px; font-size:11px;">${steps} step${steps === 1 ? '' : 's'} · ${switches} switch${switches === 1 ? '' : 'es'} · ${pendingCfgImport.vars} variable${pendingCfgImport.vars === 1 ? '' : 's'}</div>
+                        <div class="export-actions" style="margin:8px 0 0;">
+                            <button type="button" class="action btn-add" onclick="loadPreviewedImport()">Load into Configurator</button>
+                        </div>
+                    </div>`;
+            }
+            return pendingCfgImport;
+        } catch (error) {
+            pendingCfgImport = { ok: false, error: error.message };
+            if (box) {
+                box.innerHTML = `<div class="io-preview invalid"><strong>Invalid JSON${filename ? ` (${safe(filename)})` : ''}:</strong> ${safe(error.message)}</div>`;
+            }
+            return pendingCfgImport;
+        }
+    }
+
+    function loadPreviewedImport() {
+        if (!pendingCfgImport || !pendingCfgImport.ok) return;
+        const nextState = JSON.parse(JSON.stringify(pendingCfgImport.normalized));
+        const name = pendingCfgImport.name;
+        pushUndoSnapshot();
+        state = nextState;
+        ensureLayout();
+        selectedStepId = 'step_1';
+        connectingSource = null;
+        graphHasInitialFit = false;
+        graphView = { x: 30, y: 30, scale: 1 };
+        pendingCfgImport = null;
+        const box = document.getElementById('cfg-import-preview');
+        if (box) box.innerHTML = '';
+        render();
+        showToast(`Loaded "${name}" (Ctrl+Z to undo).`);
+    }
+
+    function handleConfigFileSelection(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            const text = String(reader.result || '');
+            const area = document.getElementById('import-area');
+            if (area) area.value = text;
+            previewImportText(text, file.name);
+        };
+        reader.readAsText(file);
     }
 
     function importJSONFile(event) {
         const file = event.target.files?.[0];
         if (!file) return;
+        handleConfigFileSelection(file);
+        event.target.value = '';
+    }
+
+    function loadManifestObject(parsed) {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+            throw new Error('Manifest must be a JSON object.');
+        }
+        const tools = Array.isArray(parsed.tools) ? parsed.tools : [];
+        manifestDraft = {
+            schemaVersion: 1,
+            title: typeof parsed.title === 'string' && parsed.title.trim() ? parsed.title.trim() : 'Virtual Retail Call Center',
+            sharedResources: typeof parsed.sharedResources === 'string' ? parsed.sharedResources : '',
+            includeEmbeddedFlow: parsed.includeEmbeddedFlow === true,
+            includeSalesScratchpad: tools.some(t => t && t.id === 'sales-scratchpad'),
+            includeDiscoveryChecklist: tools.some(t => t && t.id === 'discovery-checklist'),
+            flows: Array.isArray(parsed.flows) ? parsed.flows.filter(f => f && typeof f === 'object').map(f => ({
+                id: String(f.id || ''),
+                name: String(f.name || f.id || ''),
+                category: String(f.category || 'Flow'),
+                file: String(f.file || ''),
+                description: String(f.description || '')
+            })) : []
+        };
+        renderManifestBuilder();
+        showToast(`Loaded manifest.json (${manifestDraft.flows.length} flow${manifestDraft.flows.length === 1 ? '' : 's'}).`);
+    }
+
+    function importManifestFile(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-            document.getElementById('import-area').value = String(reader.result || '');
-            importJSON();
+            try {
+                loadManifestObject(JSON.parse(String(reader.result || '')));
+            } catch (error) {
+                showToast('Invalid manifest.json: ' + error.message, true);
+            }
             event.target.value = '';
         };
         reader.readAsText(file);
@@ -2819,6 +3241,7 @@
         if (existingIdx !== -1) manifestDraft.flows[existingIdx] = entry;
         else manifestDraft.flows.push(entry);
         renderManifestBuilder();
+        showToast(`Added "${entry.name}" to manifest draft.`);
     }
 
     function renderManifestBuilder() {
@@ -2836,9 +3259,13 @@
                 <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeDiscoveryChecklist" ${manifestDraft.includeDiscoveryChecklist ? 'checked' : ''}> Include Discovery Checklist in Toolbox</label>
             </div>
             <div class="export-actions" style="margin-top:10px;">
-                <button type="button" class="action btn-outline" data-mf-add-current="1">+ Add Current Flow to Manifest</button>
-                <button type="button" class="action btn-muted" data-mf-add-blank="1">+ Add Blank Entry</button>
-                <button type="button" class="action btn-add" onclick="copyManifestJSON()">Copy manifest.json</button>
+                <label class="action btn-muted" style="cursor:pointer; margin:0;">
+                    ⬆ Load manifest.json
+                    <input type="file" accept="application/json,.json" style="display:none;" onchange="importManifestFile(event)">
+                </label>
+                <button type="button" class="action btn-outline" data-mf-add-current="1">+ Add Current Flow</button>
+                <button type="button" class="action btn-muted" data-mf-add-blank="1">+ Add Blank Row</button>
+                <button type="button" class="action btn-add" onclick="copyManifestJSON()">📋 Copy manifest.json</button>
                 <button type="button" class="action btn-muted" onclick="downloadManifestJSON()">⬇ Download manifest.json</button>
             </div>
             ${manifestDraft.flows.map((f, idx) => `
@@ -2863,25 +3290,25 @@
 
     async function copyManifestJSON() {
         const text = JSON.stringify(buildManifestObject(), null, 2);
-        try { await navigator.clipboard.writeText(text); alert('manifest.json copied to clipboard.'); }
+        try { await navigator.clipboard.writeText(text); showToast('Copied manifest.json to clipboard.'); }
         catch (e) { window.prompt('Copy manifest.json:', text); }
     }
 
     function downloadManifestJSON() {
-        const blob = new Blob([JSON.stringify(buildManifestObject(), null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'manifest.json';
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadBlobJson(buildManifestObject(), 'manifest.json');
+        showToast('Downloaded manifest.json');
     }
 
-    async function copyJSON() {
-        const text = document.getElementById('json-output').innerText;
+    async function copyJSON(btnEl) {
+        const text = JSON.stringify(buildExportObject(), null, 2);
         try {
             await navigator.clipboard.writeText(text);
-            alert('JSON copied to clipboard.');
+            if (btnEl) {
+                const orig = btnEl.textContent;
+                btnEl.textContent = '✓ Copied!';
+                setTimeout(() => { btnEl.textContent = orig; }, 1600);
+            }
+            showToast('Flow JSON copied to clipboard.');
         } catch (error) {
             window.prompt('Copy the configuration JSON:', text);
         }
@@ -2898,11 +3325,27 @@
             connectingSource = null;
             graphHasInitialFit = false;
             graphView = { x: 30, y: 30, scale: 1 };
+            pendingCfgImport = null;
+            const box = document.getElementById('cfg-import-preview');
+            if (box) box.innerHTML = '';
             render();
-            alert('JSON loaded successfully.');
+            showToast(`Loaded "${state.flowMeta?.name || 'configuration'}" (Ctrl+Z to undo).`);
         } catch (error) {
-            alert('Invalid configuration: ' + error.message);
+            previewImportText(document.getElementById('import-area')?.value || '', 'Pasted JSON');
+            showToast('Invalid configuration: ' + error.message, true);
         }
+    }
+
+    function initImportDropzone() {
+        const zone = document.getElementById('cfg-import-dropzone');
+        if (!zone) return;
+        zone.addEventListener('dragover', event => { event.preventDefault(); zone.classList.add('drag-over'); });
+        zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
+        zone.addEventListener('drop', event => {
+            event.preventDefault();
+            zone.classList.remove('drag-over');
+            if (event.dataTransfer?.files?.[0]) handleConfigFileSelection(event.dataTransfer.files[0]);
+        });
     }
 
     document.addEventListener('keydown', event => {
@@ -2931,6 +3374,7 @@
     document.addEventListener('pointerup', endPointer);
 
     document.getElementById('meta-updated').value = state.lastUpdated;
+    initImportDropzone();
     render();
 </script>
 </body>

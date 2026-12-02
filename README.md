@@ -28,7 +28,7 @@ OpenCallFlow ships two primary self-contained tools alongside optional sidecar d
 - **Automatic Sidecar Discovery (HTTP/HTTPS):** Host `index.html` alongside a `flows/` folder containing `flows/manifest.json` (and optional `flows/shared-resources.json` for organization-wide `theme` and `panicButtons`).
   - When `manifest.json` provides flows, the built-in embedded flow is hidden by default (set `"includeEmbeddedFlow": true` to include it).
   - When multiple flows are available, **initial page load** and **🔄 New Call** both open a searchable **Flow Picker** with category badges, `1`–`9` keyboard shortcuts, and a quick **↺ Restart** shortcut for the last used flow.
-- **Offline Local Flow Library (`file://`):** Coworkers without a web server can still use **📂 Manage Flows** (or multi-select `.json` files via **Import Config JSON**) to build a local multi-flow library persisted in `localStorage`.
+- **Offline Local Flow Library (`file://`):** Coworkers without a web server can open **⚙️ Flows & Config** from the compact sidebar footer to drag-and-drop `.json` flow files, preview & validate configs before loading, export individual flows, or live-edit JSON in the **Hotfix JSON** tab.
 
 ### 3. Agent Toolbox Split-Pane & Sidecar Utilities (`tools/`)
 - Click **🧰 Toolbox** (or press `Alt+T`) to open a resizable right-hand split pane (full-width overlay on narrow screens).
@@ -47,7 +47,7 @@ OpenCallFlow ships two primary self-contained tools alongside optional sidecar d
 - **Spacious Modal Editors:** Compact inspector cards for Response Buttons and Switch Cases open roomy modals with live button previews, unlimited variable updates/conditions, and inline **`+ New Variable`** creation.
 - **Flow Health Validator:** Live status badge (`✓ Healthy` / `⚠ Warnings` / `✕ Issues`) flagging unreachable nodes, dead-end steps, switch cycles, broken targets, and undeclared variable references.
 - **Interactive Dry-Run Simulator (`▶ Test Flow`):** Test steps, variable updates, switch branches, and `{{varName}}` interpolation directly inside the configurator with live editable variables.
-- **Power-User Editing:** Duplicate Step/Switch, Undo/Redo (`Ctrl+Z` / `Ctrl+Y`), Download/Upload `.json` files, and a built-in **`flows/manifest.json` Builder**.
+- **Power-User Editing & Sidecar Helpers:** Start quickly from built-in **＋ New Flow** starter templates (Blank, Retail Bundle Sales, Customer Support & Returns), **⧉ Duplicate Step/Switch**, **↩ Undo/Redo** (`Ctrl+Z` / `Ctrl+Y`), card-based **⇄ Import / Export** with drag-and-drop pre-import validation, **⬇ Export Shared Resources (`shared-resources.json`)**, and a loadable **`flows/manifest.json` Builder**.
 
 ---
 
