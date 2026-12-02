@@ -517,6 +517,7 @@
         sharedResources: 'shared-resources.json',
         includeEmbeddedFlow: false,
         includeSalesScratchpad: true,
+        includeDiscoveryChecklist: true,
         flows: [
             { id: 'retail-bundle-sales', name: 'Inbound Retail & Bundle Sales', category: 'Sales', file: 'retail-bundle-sales.json', description: 'Internet, Phone & Bundle sales flow.' }
         ]
@@ -2774,15 +2775,26 @@
             includeEmbeddedFlow: !!manifestDraft.includeEmbeddedFlow
         };
         if (manifestDraft.sharedResources?.trim()) obj.sharedResources = manifestDraft.sharedResources.trim();
+        const tools = [];
         if (manifestDraft.includeSalesScratchpad) {
-            obj.tools = [{
+            tools.push({
                 id: 'sales-scratchpad',
-                name: 'Sales Scratchpad',
+                name: 'Sales Calculator',
                 icon: '🧮',
-                description: 'Compare current vs. proposed Internet, Voice & Accessory costs with state tax estimates and rebates.',
+                description: 'Compare current vs. proposed Internet, Voice & Accessory monthly costs, upfront costs, and switching rebates.',
                 file: '../tools/sales-scratchpad.html'
-            }];
+            });
         }
+        if (manifestDraft.includeDiscoveryChecklist) {
+            tools.push({
+                id: 'discovery-checklist',
+                name: 'Discovery',
+                icon: '🔍',
+                description: 'Capture discount qualifications, household Wi-Fi users, activities, and connected device counts.',
+                file: '../tools/discovery-checklist.html'
+            });
+        }
+        if (tools.length) obj.tools = tools;
         obj.flows = (manifestDraft.flows || []).filter(f => f.id && f.file).map(f => ({
             id: f.id,
             name: f.name || f.id,
@@ -2820,7 +2832,8 @@
             </div>
             <div style="display:flex; gap:16px; flex-wrap:wrap; margin:10px 0;">
                 <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeEmbeddedFlow" ${manifestDraft.includeEmbeddedFlow ? 'checked' : ''}> Include built-in embedded flow in picker</label>
-                <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeSalesScratchpad" ${manifestDraft.includeSalesScratchpad ? 'checked' : ''}> Include Sales Scratchpad in Toolbox</label>
+                <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeSalesScratchpad" ${manifestDraft.includeSalesScratchpad ? 'checked' : ''}> Include Sales Calculator in Toolbox</label>
+                <label class="chk-req-lbl"><input type="checkbox" data-mf-bool="includeDiscoveryChecklist" ${manifestDraft.includeDiscoveryChecklist ? 'checked' : ''}> Include Discovery Checklist in Toolbox</label>
             </div>
             <div class="export-actions" style="margin-top:10px;">
                 <button type="button" class="action btn-outline" data-mf-add-current="1">+ Add Current Flow to Manifest</button>

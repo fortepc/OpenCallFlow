@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenCallFlow Customer Discovery</title>
+    <style>
+        :root {
+            --ocf-brand: #0056b3;
+            --ocf-brand-hover: #004494;
+            --ocf-primary-bg: #0056b3;
+            --ocf-primary-text: #ffffff;
+            --ocf-page: #f5f5f7;
+            --ocf-panel: #ffffff;
+            --ocf-text: #333333;
+            --ocf-muted: #6a6a6a;
+            --ocf-border: #e0e0e0;
+            --ocf-subtle: #f0f0f0;
+            --ocf-subtle-text: #555555;
+            --ocf-input-bg: #ffffff;
+            --ocf-input-text: #333333;
+            --ocf-input-border: #cccccc;
+            --ocf-input-focus: #0056b3;
+            --ocf-secondary-bg: #e0e0e0;
+            --ocf-secondary-text: #333333;
+            --ocf-script-bg: #f4f8fc;
+            --ocf-danger: #c62828;
+            --ocf-danger-bg: #f8d7da;
+            --ocf-danger-border: #f5c6cb;
+            --ocf-warning-bg: #fff3cd;
+            --ocf-warning-text: #856404;
+            --ocf-warning-border: #ffebaa;
+        }
+        html.dark {
+            --ocf-brand: #68aaff;
+            --ocf-brand-hover: #91c0ff;
+            --ocf-primary-bg: #0056b3;
+            --ocf-primary-text: #ffffff;
+            --ocf-page: #171d25;
+            --ocf-panel: #212a35;
+            --ocf-text: #edf2f7;
+            --ocf-muted: #b1bdca;
+            --ocf-border: #3b4653;
+            --ocf-subtle: #303a46;
+            --ocf-subtle-text: #d0d8e1;
+            --ocf-input-bg: #18212b;
+            --ocf-input-text: #edf2f7;
+            --ocf-input-border: #526171;
+            --ocf-input-focus: #91c0ff;
+            --ocf-secondary-bg: #35404d;
+            --ocf-secondary-text: #f4f7fb;
+            --ocf-script-bg: #263545;
+            --ocf-danger: #ff7a79;
+            --ocf-danger-bg: #4a262b;
+            --ocf-danger-border: #7d3b43;
+            --ocf-warning-bg: #483b21;
+            --ocf-warning-text: #ffe09a;
+            --ocf-warning-border: #75602f;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--ocf-page);
+            color: var(--ocf-text);
+            font-size: 13px;
+            line-height: 1.4;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        button, input, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+        html[data-embedded="true"] #standalone-theme-btn { display: none; }
+
+        .sticky-top {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--ocf-panel);
+            border-bottom: 1px solid var(--ocf-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--ocf-border);
+        }
+        .topbar-title { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; }
+        .topbar-actions { display: flex; align-items: center; gap: 6px; }
+        .mini-btn {
+            padding: 4px 8px;
+            border-radius: 5px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            color: var(--ocf-text);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .mini-btn:hover { border-color: var(--ocf-brand); }
+        .mini-btn.warn { background: var(--ocf-warning-bg); color: var(--ocf-warning-text); border-color: var(--ocf-warning-border); }
+        .mini-btn.danger { background: var(--ocf-danger-bg); color: var(--ocf-danger); border-color: var(--ocf-danger-border); }
+        .mini-btn.primary { background: var(--ocf-primary-bg); color: var(--ocf-primary-text); border-color: transparent; }
+
+        .summary-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: var(--ocf-panel);
+        }
+        .summary-chip {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--ocf-subtle);
+            border: 1px solid var(--ocf-border);
+            color: var(--ocf-text);
+        }
+        .summary-chip.brand {
+            background: var(--ocf-script-bg);
+            border-color: color-mix(in srgb, var(--ocf-brand) 38%, var(--ocf-border));
+            color: var(--ocf-brand);
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .section-card {
+            background: var(--ocf-panel);
+            border: 1px solid var(--ocf-border);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--ocf-muted);
+        }
+        .count-badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--ocf-script-bg);
+            color: var(--ocf-brand);
+            border: 1px solid color-mix(in srgb, var(--ocf-brand) 35%, var(--ocf-border));
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .pill-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+        .pill-grid-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+        @media (min-width: 440px) { .pill-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+        .toggle-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            color: var(--ocf-text);
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: border-color 0.15s, background-color 0.15s;
+        }
+        .toggle-pill input { display: none; }
+        .toggle-pill.active {
+            background: color-mix(in srgb, var(--ocf-brand) 16%, var(--ocf-panel));
+            border-color: var(--ocf-brand);
+            color: var(--ocf-brand);
+            font-weight: 700;
+        }
+
+        .users-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 7px;
+            background: var(--ocf-script-bg);
+            border: 1px solid color-mix(in srgb, var(--ocf-brand) 35%, var(--ocf-border));
+        }
+        .users-bar strong { font-size: 12px; }
+
+        .stepper { display: inline-flex; align-items: center; gap: 4px; }
+        .step-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-panel);
+            color: var(--ocf-text);
+            font-weight: 800;
+            font-size: 12px;
+            line-height: 1;
+        }
+        .step-btn:hover { border-color: var(--ocf-brand); color: var(--ocf-brand); }
+        .step-input {
+            width: 32px;
+            text-align: center;
+            border: 1px solid var(--ocf-input-border);
+            border-radius: 4px;
+            padding: 2px;
+            background: var(--ocf-input-bg);
+            color: var(--ocf-input-text);
+            font-weight: 800;
+            font-size: 12px;
+        }
+        .step-input:focus { outline: none; border-color: var(--ocf-input-focus); }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px;
+        }
+        .device-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .device-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        textarea.ocf-input {
+            width: 100%;
+            min-height: 64px;
+            padding: 7px 9px;
+            border-radius: 6px;
+            border: 1px solid var(--ocf-input-border);
+            background: var(--ocf-input-bg);
+            color: var(--ocf-input-text);
+            font-size: 12px;
+            resize: vertical;
+        }
+        textarea.ocf-input:focus { outline: none; border-color: var(--ocf-input-focus); }
+
+        footer.credits {
+            text-align: center;
+            font-size: 10px;
+            color: var(--ocf-muted);
+            padding: 4px 12px 14px;
+        }
+
+        #undo-toast {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ocf-panel);
+            color: var(--ocf-text);
+            border: 2px solid var(--ocf-brand);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            z-index: 50;
+            transition: opacity 0.2s ease;
+        }
+        #undo-toast.hidden-toast { opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div class="sticky-top">
+        <div class="topbar">
+            <div class="topbar-title">
+                <span aria-hidden="true">🔍</span>
+                <span>Customer Discovery</span>
+            </div>
+            <div class="topbar-actions">
+                <button type="button" class="mini-btn warn" onclick="loadDemoData()">⚡ Demo</button>
+                <button type="button" id="standalone-theme-btn" class="mini-btn" onclick="toggleTheme()">Dark</button>
+                <button type="button" class="mini-btn danger" onclick="triggerReset(false)">↺ Reset</button>
+            </div>
+        </div>
+        <div id="discovery-summary" class="summary-strip" aria-live="polite"></div>
+    </div>
+
+    <main>
+        <section class="section-card" aria-label="Discount segments">
+            <div class="section-head"><span>Discount Qualifications</span></div>
+            <div id="discounts-grid" class="pill-grid-2"></div>
+        </section>
+
+        <section class="section-card" aria-label="Household users and Wi-Fi activities">
+            <div class="section-head"><span>Household Wi-Fi Usage</span></div>
+            <div class="users-bar">
+                <strong>👥 Internet Users</strong>
+                <div class="stepper">
+                    <button type="button" class="step-btn" aria-label="Decrease users" onclick="adjustUsers(-1)">−</button>
+                    <input type="number" id="users-input" class="step-input" min="1" value="1" aria-label="Number of internet users" oninput="setUsers(this.value)">
+                    <button type="button" class="step-btn" aria-label="Increase users" onclick="adjustUsers(1)">+</button>
+                </div>
+            </div>
+            <div id="activities-grid" class="pill-grid-3"></div>
+        </section>
+
+        <section class="section-card" aria-label="Connected device audit">
+            <div class="section-head">
+                <span>Connected Device Breakdown</span>
+                <span id="total-devices-badge" class="count-badge">Total: 0</span>
+            </div>
+            <div id="devices-grid" class="device-grid"></div>
+        </section>
+
+        <section class="section-card" aria-label="Discovery notes">
+            <div class="section-head"><label for="discovery-notes">Discovery Notes</label></div>
+            <textarea id="discovery-notes" class="ocf-input" placeholder="Pain points, dead zones, speed frustrations, current contract status..." oninput="updateNotes(this.value)"></textarea>
+        </section>
+    </main>
+
+    <footer class="credits">
+        Discovery checklist adapted from Collins Mobile Sales Scratchpad (David Jeffers · Michael Childs)
+    </footer>
+
+    <div id="undo-toast" class="hidden-toast" role="status" aria-live="polite">
+        <span>Discovery cleared.</span>
+        <button type="button" class="mini-btn primary" onclick="undoReset()">UNDO</button>
+    </div>
+
+    <script>
+        const DISCOUNTS = [
+            { value: 'First Responder', label: '🚑 First Responder' },
+            { value: 'Military/Vet', label: '🎖️ Military / Vet' },
+            { value: '55+ Senior', label: '👵 55+ Senior' },
+            { value: 'College Student', label: '🎓 College Student' }
+        ];
+        const ACTIVITIES = [
+            { value: '4K Streaming', label: '📺 Streaming' },
+            { value: 'Gaming', label: '🎮 Gaming' },
+            { value: 'WFH', label: '💼 Work From Home' },
+            { value: 'Online Schooling', label: '📚 Remote School' },
+            { value: 'Video Calling', label: '📹 Video Calls' },
+            { value: 'Smart Security', label: '🔒 Smart Home' }
+        ];
+        const DEVICE_TYPES = [
+            { key: 'phones', label: '📱 Phones' },
+            { key: 'tvs', label: '📺 TVs' },
+            { key: 'laptops', label: '💻 Laptops' },
+            { key: 'tablets', label: '📱 Tablets' },
+            { key: 'consoles', label: '🎮 Consoles' },
+            { key: 'iot', label: '💡 Smart IoT' },
+            { key: 'cameras', label: '📹 Cameras' },
+            { key: 'other', label: '🔌 Other' }
+        ];
+
+        const isEmbedded = window.parent && window.parent !== window;
+        let previousState = null;
+        let toastTimeout = null;
+
+        function createEmptyState() {
+            return {
+                discounts: [],
+                people: 1,
+                activities: [],
+                devices: Object.fromEntries(DEVICE_TYPES.map(d => [d.key, 0])),
+                notes: ''
+            };
+        }
+        let discoveryState = createEmptyState();
+
+        function applyOpenCallFlowTheme(mode, palette) {
+            const html = document.documentElement;
+            const isDark = mode === 'dark';
+            html.classList.toggle('dark', isDark);
+            html.classList.toggle('light', !isDark);
+            const btn = document.getElementById('standalone-theme-btn');
+            if (btn) btn.textContent = isDark ? 'Light' : 'Dark';
+
+            if (palette && typeof palette === 'object') {
+                const map = {
+                    brand: '--ocf-brand', brandHover: '--ocf-brand-hover',
+                    primaryButtonBg: '--ocf-primary-bg', primaryButtonText: '--ocf-primary-text',
+                    page: '--ocf-page', panel: '--ocf-panel', text: '--ocf-text', muted: '--ocf-muted',
+                    border: '--ocf-border', subtleSurface: '--ocf-subtle', subtleText: '--ocf-subtle-text',
+                    inputBg: '--ocf-input-bg', inputText: '--ocf-input-text', inputBorder: '--ocf-input-border',
+                    inputFocus: '--ocf-input-focus', buttonSecondary: '--ocf-secondary-bg',
+                    buttonSecondaryText: '--ocf-secondary-text', scriptBg: '--ocf-script-bg',
+                    danger: '--ocf-danger', dangerBg: '--ocf-danger-bg', dangerBorder: '--ocf-danger-border',
+                    warningBg: '--ocf-warning-bg', warningText: '--ocf-warning-text', warningBorder: '--ocf-warning-border'
+                };
+                Object.entries(map).forEach(([token, cssVar]) => {
+                    if (typeof palette[token] === 'string' && /^#[0-9a-fA-F]{6}$/.test(palette[token])) {
+                        html.style.setProperty(cssVar, palette[token]);
+                    }
+                });
+            }
+        }
+
+        function toggleTheme() {
+            applyOpenCallFlowTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', null);
+        }
+
+        function getTotalDevices() {
+            return Object.values(discoveryState.devices).reduce((sum, n) => sum + (parseInt(n, 10) || 0), 0);
+        }
+
+        function toggleArrayItem(listKey, value) {
+            const arr = discoveryState[listKey];
+            const idx = arr.indexOf(value);
+            if (idx === -1) arr.push(value);
+            else arr.splice(idx, 1);
+            renderAll();
+        }
+
+        function adjustUsers(delta) {
+            discoveryState.people = Math.max(1, (parseInt(discoveryState.people, 10) || 1) + delta);
+            document.getElementById('users-input').value = String(discoveryState.people);
+            renderSummary();
+        }
+
+        function setUsers(val) {
+            discoveryState.people = Math.max(1, parseInt(val, 10) || 1);
+            renderSummary();
+        }
+
+        function adjustDevice(key, delta) {
+            discoveryState.devices[key] = Math.max(0, (parseInt(discoveryState.devices[key], 10) || 0) + delta);
+            const inp = document.getElementById(`dev-${key}`);
+            if (inp) inp.value = String(discoveryState.devices[key]);
+            renderSummary();
+        }
+
+        function setDevice(key, val) {
+            discoveryState.devices[key] = Math.max(0, parseInt(val, 10) || 0);
+            renderSummary();
+        }
+
+        function updateNotes(val) {
+            discoveryState.notes = val;
+        }
+
+        function renderSummary() {
+            const totalDevices = getTotalDevices();
+            document.getElementById('total-devices-badge').textContent = `Total: ${totalDevices}`;
+
+            const strip = document.getElementById('discovery-summary');
+            strip.replaceChildren();
+            const addChip = (text, isBrand = false) => {
+                const span = document.createElement('span');
+                span.className = 'summary-chip' + (isBrand ? ' brand' : '');
+                span.textContent = text;
+                strip.appendChild(span);
+            };
+            addChip(`👥 ${discoveryState.people} User${discoveryState.people === 1 ? '' : 's'}`);
+            addChip(`📡 ${totalDevices} Device${totalDevices === 1 ? '' : 's'}`, totalDevices > 0);
+            discoveryState.discounts.forEach(d => addChip(`🏷️ ${d}`, true));
+            if (discoveryState.activities.length > 0) {
+                addChip(`⚡ ${discoveryState.activities.length} Activit${discoveryState.activities.length === 1 ? 'y' : 'ies'}`);
+            }
+        }
+
+        function renderAll() {
+            const discGrid = document.getElementById('discounts-grid');
+            discGrid.replaceChildren(...DISCOUNTS.map(d => {
+                const active = discoveryState.discounts.includes(d.value);
+                const lbl = document.createElement('label');
+                lbl.className = 'toggle-pill' + (active ? ' active' : '');
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = active;
+                cb.addEventListener('change', () => toggleArrayItem('discounts', d.value));
+                lbl.append(cb, document.createTextNode(d.label));
+                return lbl;
+            }));
+
+            document.getElementById('users-input').value = String(discoveryState.people);
+
+            const actGrid = document.getElementById('activities-grid');
+            actGrid.replaceChildren(...ACTIVITIES.map(a => {
+                const active = discoveryState.activities.includes(a.value);
+                const lbl = document.createElement('label');
+                lbl.className = 'toggle-pill' + (active ? ' active' : '');
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = active;
+                cb.addEventListener('change', () => toggleArrayItem('activities', a.value));
+                lbl.append(cb, document.createTextNode(a.label));
+                return lbl;
+            }));
+
+            const devGrid = document.getElementById('devices-grid');
+            devGrid.replaceChildren(...DEVICE_TYPES.map(d => {
+                const row = document.createElement('div');
+                row.className = 'device-row';
+                const lbl = document.createElement('span');
+                lbl.className = 'device-label';
+                lbl.textContent = d.label;
+
+                const stepper = document.createElement('div');
+                stepper.className = 'stepper';
+                const minus = document.createElement('button');
+                minus.type = 'button';
+                minus.className = 'step-btn';
+                minus.textContent = '−';
+                minus.addEventListener('click', () => adjustDevice(d.key, -1));
+                const inp = document.createElement('input');
+                inp.type = 'number';
+                inp.min = '0';
+                inp.id = `dev-${d.key}`;
+                inp.className = 'step-input';
+                inp.value = String(discoveryState.devices[d.key] || 0);
+                inp.addEventListener('input', () => setDevice(d.key, inp.value));
+                const plus = document.createElement('button');
+                plus.type = 'button';
+                plus.className = 'step-btn';
+                plus.textContent = '+';
+                plus.addEventListener('click', () => adjustDevice(d.key, 1));
+                stepper.append(minus, inp, plus);
+
+                row.append(lbl, stepper);
+                return row;
+            }));
+
+            document.getElementById('discovery-notes').value = discoveryState.notes || '';
+            renderSummary();
+        }
+
+        function loadDemoData() {
+            triggerReset(true);
+            discoveryState.discounts = ['55+ Senior'];
+            discoveryState.people = 4;
+            discoveryState.activities = ['4K Streaming', 'Gaming', 'WFH'];
+            discoveryState.devices = { phones: 4, tvs: 3, laptops: 2, tablets: 0, consoles: 1, iot: 0, cameras: 0, other: 0 };
+            discoveryState.notes = 'Frequent Wi-Fi drops in home office during video calls.';
+            renderAll();
+        }
+
+        function triggerReset(silent = false) {
+            previousState = JSON.parse(JSON.stringify(discoveryState));
+            discoveryState = createEmptyState();
+            renderAll();
+            if (!silent) showUndoToast();
+        }
+
+        function undoReset() {
+            if (!previousState) return;
+            discoveryState = previousState;
+            previousState = null;
+            renderAll();
+            hideUndoToast();
+        }
+
+        function showUndoToast() {
+            const toast = document.getElementById('undo-toast');
+            toast.classList.remove('hidden-toast');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideUndoToast, 6000);
+        }
+
+        function hideUndoToast() {
+            document.getElementById('undo-toast').classList.add('hidden-toast');
+        }
+
+        window.addEventListener('message', event => {
+            const msg = event.data;
+            if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
+            if (msg.type === 'ocf:theme') {
+                if (msg.embedded) document.documentElement.dataset.embedded = 'true';
+                applyOpenCallFlowTheme(msg.mode === 'dark' ? 'dark' : 'light', msg.palette || null);
+            } else if (msg.type === 'ocf:reset') {
+                triggerReset(msg.silent !== false);
+            }
+        });
+
+        window.onload = function() {
+            if (isEmbedded) document.documentElement.dataset.embedded = 'true';
+            renderAll();
+            if (isEmbedded) {
+                try { window.parent.postMessage({ type: 'ocf:ready', toolId: 'discovery-checklist', version: 1 }, '*'); } catch (e) {}
+            }
+        };
+    </script>
+</body>
+</html>

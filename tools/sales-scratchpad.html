@@ -3,15 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenCallFlow Sales Scratchpad</title>
+    <title>OpenCallFlow Sales Calculator</title>
     <style>
-/* Generated Tailwind utilities for offline use; preserve this block. */
-*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{color:var(--ocf-muted);opacity:0.8}[role=button],button{cursor:pointer}:disabled{cursor:default}svg{display:block;vertical-align:middle}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-0{bottom:0}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.right-1\.5{right:.375rem}.top-0{top:0}.top-1\.5{top:.375rem}.top-14{top:3.5rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.m-3\.5{margin:.875rem}.mx-auto{margin-left:auto;margin-right:auto}.my-2{margin-bottom:.5rem;margin-top:.5rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-12{height:3rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.min-h-screen{min-height:100vh}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-none{resize:none}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-x-1>:not([hidden])~:not([hidden]){margin-left:.25rem}.space-x-2>:not([hidden])~:not([hidden]){margin-left:.5rem}.space-x-2\.5>:not([hidden])~:not([hidden]){margin-left:.625rem}.space-x-4>:not([hidden])~:not([hidden]){margin-left:1rem}.space-y-1>:not([hidden])~:not([hidden]){margin-top:.25rem}.space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:.375rem}.space-y-2>:not([hidden])~:not([hidden]){margin-top:.5rem}.space-y-3>:not([hidden])~:not([hidden]){margin-top:.75rem}.space-y-4>:not([hidden])~:not([hidden]){margin-top:1rem}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.p-0{padding:0}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-5{padding:1.25rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.pb-3{padding-bottom:.75rem}.pb-36{padding-bottom:9rem}.pb-48{padding-bottom:12rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pr-4{padding-right:1rem}.pt-1\.5{padding-top:.375rem}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased}.opacity-0{opacity:0}.opacity-100{opacity:1}.shadow{box-shadow:0 1px 3px rgba(0,0,0,.1)}.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.05)}.shadow-md{box-shadow:0 4px 6px rgba(0,0,0,.1)}.shadow-2xl{box-shadow:0 20px 40px rgba(0,0,0,.28)}.transition-all{transition:all .15s cubic-bezier(.4,0,.2,1)}.transition-colors{transition:color .15s,background-color .15s,border-color .15s}.transition-transform{transition:transform .15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.group[open] .group-open\:rotate-180{transform:rotate(180deg)}
-@media (min-width:640px){.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:gap-2{gap:.5rem}.sm\:pb-40{padding-bottom:10rem}}
-@media (min-width:768px){.md\:inline{display:inline}.md\:w-auto{width:auto}.md\:flex-row{flex-direction:row}.md\:p-5{padding:1.25rem}.md\:px-3{padding-left:.75rem;padding-right:.75rem}.md\:px-5{padding-left:1.25rem;padding-right:1.25rem}.md\:py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.md\:text-\[9px\]{font-size:9px}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-sm{font-size:.875rem;line-height:1.25rem}.md\:text-xs{font-size:.75rem;line-height:1rem}}
-@media (min-width:960px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:grid-cols-8{grid-template-columns:repeat(8,minmax(0,1fr))}}
-
-        /* OpenCallFlow-synced theme tokens (light defaults; dark & custom palettes synced from OpenCallFlow) */
         :root {
             --ocf-brand: #0056b3;
             --ocf-brand-hover: #004494;
@@ -73,746 +66,604 @@
             --ocf-overlay: #000000;
         }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            background-color: var(--ocf-page);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--ocf-page);
             color: var(--ocf-text);
-            user-select: none;
-        }
-        html[data-embedded="true"] #standalone-theme-btn {
-            display: none;
-        }
-        .ocf-header { background: var(--ocf-panel); border-color: var(--ocf-border); }
-        .ocf-card { background: var(--ocf-panel); border-color: var(--ocf-border); }
-        .ocf-card-proposed { background: var(--ocf-panel); border-color: var(--ocf-brand); }
-        .ocf-card-head { background: var(--ocf-subtle); border-color: var(--ocf-border); }
-        .ocf-card-head-brand { background: color-mix(in srgb, var(--ocf-brand) 12%, var(--ocf-panel)); border-color: color-mix(in srgb, var(--ocf-brand) 30%, var(--ocf-border)); }
-        .ocf-surface { background: var(--ocf-subtle); border-color: var(--ocf-border); }
-        .ocf-surface-brand { background: var(--ocf-script-bg); border-color: color-mix(in srgb, var(--ocf-brand) 32%, var(--ocf-border)); }
-        .ocf-text { color: var(--ocf-text); }
-        .ocf-muted { color: var(--ocf-muted); }
-        .ocf-brand { color: var(--ocf-brand); }
-        .ocf-dot-brand { background: var(--ocf-brand); }
-        .ocf-dot-muted { background: var(--ocf-muted); }
-        .ocf-divider { border-color: var(--ocf-border); }
-        .ocf-input {
-            background: var(--ocf-input-bg);
-            color: var(--ocf-input-text);
-            border: 1px solid var(--ocf-input-border);
-        }
-        .ocf-input-emphasis {
-            background: var(--ocf-input-bg);
-            color: var(--ocf-input-text);
-            border: 2px solid color-mix(in srgb, var(--ocf-brand) 55%, var(--ocf-input-border));
-        }
-        .ocf-input:focus, .ocf-input-emphasis:focus {
-            outline: none;
-            border-color: var(--ocf-input-focus);
-        }
-        .ocf-btn-primary {
-            background: var(--ocf-primary-bg);
-            color: var(--ocf-primary-text);
-        }
-        .ocf-btn-primary:hover { filter: brightness(0.92); }
-        .ocf-btn-secondary {
-            background: var(--ocf-secondary-bg);
-            color: var(--ocf-secondary-text);
-            border: 1px solid var(--ocf-border);
-        }
-        .ocf-btn-secondary:hover { filter: brightness(0.95); }
-        .ocf-btn-brand-soft {
-            background: color-mix(in srgb, var(--ocf-brand) 12%, var(--ocf-panel));
-            color: var(--ocf-brand);
-            border: 1px solid color-mix(in srgb, var(--ocf-brand) 35%, var(--ocf-border));
-        }
-        .ocf-btn-brand-soft:hover { background: color-mix(in srgb, var(--ocf-brand) 20%, var(--ocf-panel)); }
-        .ocf-btn-warning {
-            background: var(--ocf-warning-bg);
-            color: var(--ocf-warning-text);
-            border: 1px solid var(--ocf-warning-border);
-        }
-        .ocf-btn-danger {
-            background: var(--ocf-danger-bg);
-            color: var(--ocf-danger);
-            border: 1px solid var(--ocf-danger-border);
-        }
-        .ocf-pill {
-            background: var(--ocf-subtle);
-            color: var(--ocf-text);
-            border: 1px solid var(--ocf-border);
-        }
-        .ocf-pill.active {
-            background: color-mix(in srgb, var(--ocf-brand) 16%, var(--ocf-panel));
-            border-color: var(--ocf-brand);
-            color: var(--ocf-brand);
-            font-weight: 700;
-        }
-        .ocf-badge-savings {
-            background: var(--ocf-success-bg);
-            border: 1px solid var(--ocf-success-border);
-            color: var(--ocf-success);
-        }
-        .ocf-badge-upgrade {
-            background: var(--ocf-warning-bg);
-            border: 1px solid var(--ocf-warning-border);
-            color: var(--ocf-warning-text);
-        }
-        .ocf-badge-rebate {
-            background: var(--ocf-warning-bg);
-            border: 1px solid var(--ocf-warning-border);
-            color: var(--ocf-warning-text);
-        }
-        .ocf-footer-bar {
-            background: color-mix(in srgb, var(--ocf-panel) 96%, transparent);
-            border-top: 2px solid var(--ocf-brand);
-            backdrop-filter: blur(10px);
-        }
-        .ocf-dialog {
-            background: var(--ocf-panel);
-            color: var(--ocf-text);
-            border: 1px solid var(--ocf-border);
-        }
-        dialog::backdrop { background: color-mix(in srgb, var(--ocf-overlay) 65%, transparent); }
-        .ocf-toast {
-            background: var(--ocf-panel);
-            color: var(--ocf-text);
-            border: 2px solid var(--ocf-brand);
-        }
-
-        #tax-state-button {
-            width: 100%;
+            font-size: 13px;
+            line-height: 1.4;
+            min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border: 1px solid var(--ocf-input-border);
-            border-radius: .5rem;
-            padding: .5rem .625rem;
-            background: var(--ocf-input-bg);
-            color: var(--ocf-input-text);
-            text-align: left;
-            font-size: .75rem;
-            line-height: 1rem;
+            flex-direction: column;
         }
-        #tax-state-options {
-            position: fixed;
-            z-index: 60;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-            padding: .25rem;
-            border: 1px solid var(--ocf-input-border);
-            border-radius: .5rem;
-            background: var(--ocf-panel);
-            color: var(--ocf-text);
-            box-shadow: 0 10px 18px rgba(0,0,0,.22);
-        }
-        #tax-state-options .tax-state-option {
-            display: block;
-            width: 100%;
-            border-radius: .25rem;
-            padding: .45rem .625rem;
-            background: transparent;
-            color: var(--ocf-text);
-            text-align: left;
-            font-size: .75rem;
-            line-height: 1rem;
-        }
-        #tax-state-options .tax-state-option:hover,
-        #tax-state-options .tax-state-option:focus {
-            background: var(--ocf-subtle);
-            outline: none;
-        }
-        #tax-state-options .tax-state-option[aria-selected="true"] {
-            background: color-mix(in srgb, var(--ocf-brand) 16%, var(--ocf-panel));
-            color: var(--ocf-brand);
-            font-weight: 700;
-        }
-        #tax-state-button:focus-visible {
-            outline: 2px solid var(--ocf-input-focus);
-            outline-offset: 2px;
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ocf-muted) 45%, transparent); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--ocf-brand); }
+        button, input, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; }
         input[type="number"]::-webkit-inner-spin-button,
         input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
         input[type="number"] { -moz-appearance: textfield; }
+
+        html[data-embedded="true"] #standalone-theme-btn { display: none; }
+
+        .sticky-top {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--ocf-panel);
+            border-bottom: 1px solid var(--ocf-border);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--ocf-border);
+        }
+        .topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            min-width: 0;
+        }
+        .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .mini-btn {
+            padding: 4px 8px;
+            border-radius: 5px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            color: var(--ocf-text);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .mini-btn:hover { border-color: var(--ocf-brand); }
+        .mini-btn.warn { background: var(--ocf-warning-bg); color: var(--ocf-warning-text); border-color: var(--ocf-warning-border); }
+        .mini-btn.danger { background: var(--ocf-danger-bg); color: var(--ocf-danger); border-color: var(--ocf-danger-border); }
+        .mini-btn.primary { background: var(--ocf-primary-bg); color: var(--ocf-primary-text); border-color: transparent; }
+
+        /* Compact Comparison Scorecard */
+        .scorecard {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            padding: 8px 12px;
+            background: var(--ocf-panel);
+        }
+        .score-cell {
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+        }
+        .score-cell.proposed {
+            background: var(--ocf-script-bg);
+            border-color: color-mix(in srgb, var(--ocf-brand) 38%, var(--ocf-border));
+        }
+        .score-cell.savings-pos {
+            background: var(--ocf-success-bg);
+            border-color: var(--ocf-success-border);
+            color: var(--ocf-success);
+        }
+        .score-cell.savings-neg {
+            background: var(--ocf-warning-bg);
+            border-color: var(--ocf-warning-border);
+            color: var(--ocf-warning-text);
+        }
+        .score-label {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.85;
+        }
+        .score-value {
+            font-size: 14px;
+            font-weight: 900;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-sub {
+            font-size: 10px;
+            color: var(--ocf-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .score-cell.savings-pos .score-sub,
+        .score-cell.savings-neg .score-sub { color: inherit; opacity: 0.9; font-weight: 700; }
+
+        /* Segmented Tab Bar (narrow sidebar mode) */
+        .tab-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding: 6px 12px 8px;
+            background: var(--ocf-panel);
+        }
+        .tab-btn {
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            color: var(--ocf-subtle-text);
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: var(--ocf-primary-bg);
+            color: var(--ocf-primary-text);
+            border-color: transparent;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .panels-grid { display: flex; flex-direction: column; gap: 12px; }
+        .calc-panel { display: none; flex-direction: column; gap: 10px; }
+        .calc-panel.active { display: flex; }
+
+        .panel-card {
+            background: var(--ocf-panel);
+            border: 1px solid var(--ocf-border);
+            border-radius: 8px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .panel-card.proposed-card { border-color: color-mix(in srgb, var(--ocf-brand) 55%, var(--ocf-border)); }
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .panel-card.proposed-card .panel-heading { color: var(--ocf-brand); }
+
+        .quick-add-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .add-btn {
+            padding: 6px 6px;
+            border-radius: 6px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+            color: var(--ocf-text);
+            font-size: 11px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .add-btn:hover { border-color: var(--ocf-brand); color: var(--ocf-brand); }
+        .proposed-card .add-btn {
+            background: color-mix(in srgb, var(--ocf-brand) 10%, var(--ocf-panel));
+            border-color: color-mix(in srgb, var(--ocf-brand) 32%, var(--ocf-border));
+            color: var(--ocf-brand);
+        }
+
+        .line-list { display: flex; flex-direction: column; gap: 8px; }
+        .empty-hint {
+            padding: 16px 12px;
+            border-radius: 6px;
+            border: 1px dashed var(--ocf-border);
+            text-align: center;
+            color: var(--ocf-muted);
+            font-size: 12px;
+        }
+        .line-card {
+            background: var(--ocf-subtle);
+            border: 1px solid var(--ocf-border);
+            border-radius: 7px;
+            padding: 8px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .line-row-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .line-kind {
+            font-size: 13px;
+            flex: 0 0 auto;
+            width: 20px;
+            text-align: center;
+        }
+        .line-name { flex: 1; min-width: 0; }
+        .line-qty-wrap {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex: 0 0 auto;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--ocf-muted);
+        }
+        .line-qty-wrap input { width: 42px; text-align: center; font-weight: 800; }
+        .line-remove {
+            width: 24px;
+            height: 24px;
+            border: 0;
+            background: transparent;
+            color: var(--ocf-muted);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 700;
+            flex: 0 0 auto;
+        }
+        .line-remove:hover { background: var(--ocf-danger-bg); color: var(--ocf-danger); }
+
+        .line-row-nums {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+        }
+        .line-row-nums.single-col { grid-template-columns: minmax(0, 1fr); }
+        .num-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .num-field label {
+            font-size: 9px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--ocf-muted);
+        }
+        .num-field.rebate label { color: var(--ocf-warning-text); }
+
+        input.ocf-input, textarea.ocf-input {
+            width: 100%;
+            padding: 5px 7px;
+            border-radius: 5px;
+            border: 1px solid var(--ocf-input-border);
+            background: var(--ocf-input-bg);
+            color: var(--ocf-input-text);
+            font-size: 12px;
+        }
+        input.ocf-input.price-emphasis {
+            border-width: 1.5px;
+            border-color: color-mix(in srgb, var(--ocf-brand) 55%, var(--ocf-input-border));
+            font-weight: 800;
+        }
+        input.ocf-input.rebate-input {
+            border-color: var(--ocf-warning-border);
+            color: var(--ocf-warning-text);
+            font-weight: 700;
+        }
+        input.ocf-input:focus, textarea.ocf-input:focus {
+            outline: none;
+            border-color: var(--ocf-input-focus);
+        }
+
+        /* Summary Breakdown Table */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .summary-table th, .summary-table td {
+            padding: 7px 6px;
+            border-bottom: 1px solid var(--ocf-border);
+            text-align: right;
+        }
+        .summary-table th:first-child, .summary-table td:first-child { text-align: left; }
+        .summary-table th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--ocf-muted);
+        }
+        .summary-table tr.total-row td {
+            font-weight: 800;
+            border-top: 2px solid var(--ocf-border);
+            background: var(--ocf-subtle);
+        }
+        .summary-table td.brand-col { color: var(--ocf-brand); font-weight: 700; }
+        .summary-table td.rebate-col { color: var(--ocf-warning-text); font-weight: 700; }
+
+        .notes-card label {
+            display: block;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--ocf-muted);
+            margin-bottom: 5px;
+        }
+        .notes-card textarea { min-height: 64px; resize: vertical; }
+
+        footer.credits {
+            text-align: center;
+            font-size: 10px;
+            color: var(--ocf-muted);
+            padding: 4px 12px 14px;
+        }
+        footer.credits button {
+            border: 0;
+            background: transparent;
+            color: var(--ocf-brand);
+            text-decoration: underline;
+            font-size: 10px;
+        }
+
+        /* Undo Toast */
+        #undo-toast {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--ocf-panel);
+            color: var(--ocf-text);
+            border: 2px solid var(--ocf-brand);
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+            z-index: 50;
+            transition: opacity 0.2s ease;
+        }
+        #undo-toast.hidden-toast { opacity: 0; pointer-events: none; }
+
+        dialog.ocf-dialog {
+            margin: auto;
+            width: min(92%, 440px);
+            border-radius: 10px;
+            border: 1px solid var(--ocf-border);
+            background: var(--ocf-panel);
+            color: var(--ocf-text);
+            padding: 18px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+        }
+        dialog.ocf-dialog::backdrop { background: color-mix(in srgb, var(--ocf-overlay) 65%, transparent); }
+        dialog.ocf-dialog h2 { font-size: 15px; color: var(--ocf-brand); margin-bottom: 8px; }
+        dialog.ocf-dialog p { font-size: 12.5px; line-height: 1.55; margin-bottom: 14px; }
+        dialog.ocf-dialog button { width: 100%; padding: 8px 12px; }
+
+        /* Wide standalone desktop view: show Current & Proposed side-by-side */
+        @media (min-width: 840px) {
+            .tab-bar { display: none; }
+            .panels-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                align-items: start;
+            }
+            .calc-panel { display: flex !important; }
+            #panel-summary { grid-column: 1 / -1; }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between transition-colors duration-200 text-xs antialiased pb-48 sm:pb-40">
-
-    <!-- Header Banner -->
-    <header class="ocf-header border-b sticky top-0 z-30 px-3 md:px-5 py-2.5 shadow-sm">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center space-x-2">
-                <span class="text-base" aria-hidden="true">🧮</span>
-                <div>
-                    <h1 class="text-sm md:text-base font-extrabold tracking-tight ocf-text leading-none">Sales &amp; Savings Scratchpad</h1>
-                    <p class="text-[10px] md:text-xs ocf-muted mt-0.5">Solution &amp; Tax Comparison Calculator</p>
-                </div>
+<body>
+    <div class="sticky-top">
+        <div class="topbar">
+            <div class="topbar-title">
+                <span aria-hidden="true">🧮</span>
+                <span>Sales Calculator</span>
             </div>
-
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button type="button" onclick="loadDemoData()" class="ocf-btn-warning px-2.5 py-1.5 rounded-lg font-bold text-[11px] transition-colors flex items-center gap-1" title="Load sample pitch data">
-                    <span>⚡</span>
-                    <span class="hidden sm:inline">Demo Pitch</span>
-                </button>
-
-                <button type="button" id="standalone-theme-btn" onclick="toggleTheme()" class="ocf-btn-secondary p-1.5 md:px-3 md:py-1.5 rounded-lg transition-colors flex items-center gap-1.5 font-semibold text-[11px]" title="Toggle Light/Dark Theme">
-                    <span id="theme-toggle-label">Dark Mode</span>
-                </button>
-
-                <button type="button" onclick="triggerReset(false)" class="ocf-btn-danger px-2.5 py-1.5 rounded-lg font-semibold text-[11px] transition-colors flex items-center gap-1" title="Reset all inputs">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                    Reset
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Container -->
-    <main class="max-w-7xl w-full mx-auto p-3 md:p-5 space-y-4 pb-36 flex-1 overflow-y-auto">
-
-        <!-- SECTION 1: DISCOVERY & SEGMENT DISCOUNTS -->
-        <details class="group ocf-card border rounded-xl shadow-sm overflow-hidden transition-all" open>
-            <summary class="flex items-center justify-between p-3.5 font-bold cursor-pointer select-none ocf-card-head border-b">
-                <span class="flex items-center gap-1.5 text-xs md:text-sm ocf-brand font-black uppercase tracking-wide">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    1. Customer Discovery &amp; Segment Qualifications
-                </span>
-                <span class="ocf-muted group-open:rotate-180 transition-transform duration-200">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                </span>
-            </summary>
-
-            <div class="p-3.5 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-end">
-                    <div>
-                        <span id="tax-state-label" class="block text-[10px] md:text-xs font-bold ocf-muted uppercase tracking-wider mb-1">State for tax estimate</span>
-                        <input type="hidden" id="tax-state" value="">
-                        <div class="relative">
-                            <button type="button" id="tax-state-button" aria-labelledby="tax-state-label tax-state-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="tax-state-options">
-                                <span id="tax-state-value">Select state</span>
-                                <span aria-hidden="true">▾</span>
-                            </button>
-                            <div id="tax-state-options" class="hidden absolute" role="listbox" aria-labelledby="tax-state-label"></div>
-                        </div>
-                    </div>
-                    <p id="tax-rate-summary" class="text-[10px] ocf-muted" aria-live="polite">Select a state to estimate sales tax on today's costs and wireless tax on monthly costs.</p>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] md:text-xs font-bold ocf-muted uppercase tracking-wider mb-2">Discussed Discount Segments</label>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <label class="discount-pill ocf-pill cursor-pointer flex items-center justify-start px-2.5 py-2 rounded-lg text-[11px] md:text-xs font-medium transition-all">
-                            <input type="checkbox" class="discount-checkbox hidden" value="First Responder" onchange="togglePill(this)">
-                            <span>🚑 First Responder</span>
-                        </label>
-                        <label class="discount-pill ocf-pill cursor-pointer flex items-center justify-start px-2.5 py-2 rounded-lg text-[11px] md:text-xs font-medium transition-all">
-                            <input type="checkbox" class="discount-checkbox hidden" value="Military/Vet" onchange="togglePill(this)">
-                            <span>🎖️ Military / Vet</span>
-                        </label>
-                        <label class="discount-pill ocf-pill cursor-pointer flex items-center justify-start px-2.5 py-2 rounded-lg text-[11px] md:text-xs font-medium transition-all">
-                            <input type="checkbox" class="discount-checkbox hidden" value="55+ Senior" onchange="togglePill(this)">
-                            <span>👵 55+ Senior</span>
-                        </label>
-                        <label class="discount-pill ocf-pill cursor-pointer flex items-center justify-start px-2.5 py-2 rounded-lg text-[11px] md:text-xs font-medium transition-all">
-                            <input type="checkbox" class="discount-checkbox hidden" value="College Student" onchange="togglePill(this)">
-                            <span>🎓 College Student</span>
-                        </label>
-                    </div>
-                </div>
-
-                <hr class="ocf-divider my-2">
-
-                <!-- Internet Household Users & Usage Discovery -->
-                <div class="space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <label class="text-[10px] md:text-xs font-bold ocf-muted uppercase tracking-wider">Household Users &amp; Wi-Fi Usage</label>
-                        <div class="ocf-surface-brand border flex items-center space-x-2 px-2.5 py-1 rounded-lg">
-                            <span class="text-[11px] font-bold ocf-text">👥 Internet Users:</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-people', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-people" value="1" min="1" class="w-7 text-center bg-transparent font-black text-xs ocf-brand focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-people', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div>
-                        <span class="block text-[10px] font-semibold ocf-muted mb-1.5">Common Wi-Fi Activities in Household:</span>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
-                            <label class="usecase-pill ocf-pill cursor-pointer flex items-center justify-center px-2 py-1.5 rounded-lg text-[10px] font-medium transition-all text-center">
-                                <input type="checkbox" class="usecase-checkbox hidden" value="4K Streaming" onchange="togglePill(this)">
-                                <span>📺 Streaming</span>
-                            </label>
-                            <label class="usecase-pill ocf-pill cursor-pointer flex items-center justify-center px-2 py-1.5 rounded-lg text-[10px] font-medium transition-all text-center">
-                                <input type="checkbox" class="usecase-checkbox hidden" value="Gaming" onchange="togglePill(this)">
-                                <span>🎮 Online Gaming</span>
-                            </label>
-                            <label class="usecase-pill ocf-pill cursor-pointer flex items-center justify-center px-2 py-1.5 rounded-lg text-[10px] font-medium transition-all text-center">
-                                <input type="checkbox" class="usecase-checkbox hidden" value="WFH" onchange="togglePill(this)">
-                                <span>💼 Work From Home</span>
-                            </label>
-                            <label class="usecase-pill ocf-pill cursor-pointer flex items-center justify-center px-2 py-1.5 rounded-lg text-[10px] font-medium transition-all text-center">
-                                <input type="checkbox" class="usecase-checkbox hidden" value="Online Schooling" onchange="togglePill(this)">
-                                <span>📚 Remote School</span>
-                            </label>
-                            <label class="usecase-pill ocf-pill cursor-pointer flex items-center justify-center px-2 py-1.5 rounded-lg text-[10px] font-medium transition-all text-center">
-                                <input type="checkbox" class="usecase-checkbox hidden" value="Video Calling" onchange="togglePill(this)">
-                                <span>📹 Video Calling</span>
-                            </label>
-                            <label class="usecase-pill ocf-pill cursor-pointer flex items-center justify-center px-2 py-1.5 rounded-lg text-[10px] font-medium transition-all text-center">
-                                <input type="checkbox" class="usecase-checkbox hidden" value="Smart Security" onchange="togglePill(this)">
-                                <span>🔒 Smart Home / Security</span>
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <hr class="ocf-divider my-2">
-
-                <!-- Granular Household Wi-Fi Device Audit -->
-                <div>
-                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
-                        <label class="text-[10px] md:text-xs font-bold ocf-muted uppercase tracking-wider">Wi-Fi &amp; Connected Device Breakdown</label>
-                        <div class="ocf-surface-brand border ocf-brand font-extrabold px-2.5 py-1 rounded-md text-[11px]">
-                            Total Devices: <span id="total-device-count" class="underline">0</span>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">📱 Phones</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-phones', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-phones" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-phones', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">📺 TVs</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-tvs', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-tvs" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-tvs', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">💻 Laptops</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-laptops', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-laptops" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-laptops', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">📱 Tablets</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-tablets', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-tablets" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-tablets', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">🎮 Consoles</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-consoles', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-consoles" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-consoles', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">💡 Smart IoT</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-iot', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-iot" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-iot', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">📹 Cameras</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-cameras', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-cameras" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-cameras', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                        <div class="ocf-surface border rounded-lg px-2 py-1.5 flex items-center justify-between">
-                            <span class="text-[11px] ocf-muted">🔌 Other</span>
-                            <div class="flex items-center space-x-1">
-                                <button type="button" onclick="adjustDevice('dev-other', -1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">-</button>
-                                <input type="number" id="dev-other" value="0" min="0" class="device-input w-6 text-center bg-transparent font-bold text-xs ocf-text focus:outline-none" oninput="recalculate()">
-                                <button type="button" onclick="adjustDevice('dev-other', 1)" class="ocf-btn-secondary w-5 h-5 rounded font-bold text-[10px]">+</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </details>
-
-        <!-- COMPARISON GRID: Side-by-side when wide, Stacked cleanly in sidecar split-pane -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-            <!-- CURRENT SOLUTION COLUMN -->
-            <div class="ocf-card border rounded-xl shadow-sm overflow-hidden flex flex-col justify-between">
-                <div>
-                    <div class="p-3.5 ocf-card-head border-b flex items-center justify-between">
-                        <span class="flex items-center gap-1.5 text-xs md:text-sm font-bold ocf-text uppercase tracking-wide">
-                            <span class="w-3 h-3 rounded-full ocf-dot-muted inline-block"></span>
-                            2. Current Solution
-                        </span>
-                        <span class="text-[10px] font-semibold ocf-muted">Competitor Setup</span>
-                    </div>
-
-                    <div class="p-3.5 space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold ocf-muted uppercase tracking-wider">🌐 Home / Business Internet</span>
-                                <button type="button" onclick="addInternetLine('curr')" class="ocf-btn-secondary px-2 py-1 rounded font-bold text-[10px]">+ Add Internet Line</button>
-                            </div>
-                            <div id="curr-isp-container" class="space-y-2"></div>
-                        </div>
-
-                        <hr class="ocf-divider">
-
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold ocf-muted uppercase tracking-wider">📱 Phone Plans</span>
-                                <button type="button" onclick="addVoicePlan('curr')" class="ocf-btn-secondary px-2 py-1 rounded font-bold text-[10px]">+ Add Voice Plan</button>
-                            </div>
-                            <div id="curr-voice-container" class="space-y-2"></div>
-                        </div>
-
-                        <hr class="ocf-divider">
-
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold ocf-muted uppercase tracking-wider">⌚ Accessory Devices</span>
-                                <button type="button" onclick="addAccessoryLine('curr')" class="ocf-btn-secondary px-2 py-1 rounded font-bold text-[10px]">+ Add Accessory Line</button>
-                            </div>
-                            <div id="curr-acc-container" class="space-y-2"></div>
-                        </div>
-
-                        <hr class="ocf-divider">
-
-                        <div>
-                            <label class="block text-[10px] font-semibold ocf-muted mb-1">Current Solution Notes</label>
-                            <textarea id="curr-notes" rows="2" placeholder="Contract terms, price hikes, service issues..." class="ocf-input w-full rounded-md p-2 text-xs resize-none" oninput="recalculate()"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="m-3.5 p-3 rounded-xl ocf-surface border space-y-1.5">
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="ocf-muted">Internet Subtotal (<span id="curr-isp-count">0</span> lines):</span>
-                        <span id="curr-isp-subtotal" class="font-bold">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="ocf-muted">Voice Subtotal (<span id="curr-voice-count">0</span> lines):</span>
-                        <span id="curr-voice-subtotal" class="font-bold">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="ocf-muted">Accessories Subtotal (<span id="curr-acc-count">0</span> lines):</span>
-                        <span id="curr-acc-subtotal" class="font-bold">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-xs font-bold pt-1.5 border-t ocf-divider ocf-text">
-                        <span>Monthly Total incl. est. tax (<span id="curr-total-connections">0</span> connections):</span>
-                        <span id="curr-combined-total" class="text-sm font-extrabold">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[10px] ocf-muted">
-                        <span>Estimated Wireless tax &amp; Fees:</span>
-                        <span id="curr-wireless-tax">$0.00</span>
-                    </div>
-                    <div class="ocf-card border p-2 rounded-lg text-xs mt-1">
-                        <div class="flex justify-between items-center">
-                            <span class="ocf-muted font-medium">Average Per-Connection Cost:</span>
-                            <span id="curr-avg-per-line" class="font-black ocf-text">$0.00 / connection</span>
-                        </div>
-                        <div id="curr-avg-without-accessories" class="hidden justify-between items-center mt-1 text-[10px] ocf-muted">
-                            <span>Without accessories:</span>
-                            <span id="curr-avg-per-line-no-accessories">$0.00 / connection</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PROPOSED SOLUTION COLUMN -->
-            <div class="ocf-card-proposed border-2 rounded-xl shadow-md overflow-hidden flex flex-col justify-between">
-                <div>
-                    <div class="p-3.5 ocf-card-head-brand border-b flex items-center justify-between">
-                        <span class="flex items-center gap-1.5 text-xs md:text-sm font-black ocf-brand uppercase tracking-wide">
-                            <span class="w-3 h-3 rounded-full ocf-dot-brand inline-block animate-pulse"></span>
-                            3. Proposed Solution
-                        </span>
-                        <span class="text-[10px] font-bold ocf-brand px-2 py-0.5 ocf-surface-brand rounded-full">Recommended Pitch</span>
-                    </div>
-
-                    <div class="p-3.5 space-y-4">
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold ocf-brand uppercase tracking-wider">🌐 Proposed Internet</span>
-                                <button type="button" onclick="addInternetLine('prop')" class="ocf-btn-brand-soft px-2 py-1 rounded font-extrabold text-[10px]">+ Add Internet Line</button>
-                            </div>
-                            <div id="prop-isp-container" class="space-y-2"></div>
-                        </div>
-
-                        <hr class="ocf-divider">
-
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold ocf-brand uppercase tracking-wider">📱 Phone Plans</span>
-                                <button type="button" onclick="addVoicePlan('prop')" class="ocf-btn-brand-soft px-2 py-1 rounded font-extrabold text-[10px]">+ Add Voice Plan</button>
-                            </div>
-                            <div id="prop-voice-container" class="space-y-2"></div>
-                        </div>
-
-                        <hr class="ocf-divider">
-
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold ocf-brand uppercase tracking-wider">⌚ Accessory Devices</span>
-                                <button type="button" onclick="addAccessoryLine('prop')" class="ocf-btn-brand-soft px-2 py-1 rounded font-extrabold text-[10px]">+ Add Accessory Line</button>
-                            </div>
-                            <div id="prop-acc-container" class="space-y-2"></div>
-                        </div>
-
-                        <hr class="ocf-divider">
-
-                        <div>
-                            <label class="block text-[10px] font-semibold ocf-brand mb-1">Proposed Pitch Notes &amp; Promos</label>
-                            <textarea id="prop-notes" rows="2" placeholder="Trade-in promos, bundle discounts, fee waivers..." class="ocf-input w-full rounded-md p-2 text-xs resize-none" oninput="recalculate()"></textarea>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="m-3.5 p-3 rounded-xl ocf-surface-brand border space-y-1.5">
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="ocf-muted">Internet Subtotal (<span id="prop-isp-count">0</span> lines):</span>
-                        <span id="prop-isp-subtotal" class="font-bold ocf-text">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="ocf-muted">Voice Subtotal (<span id="prop-voice-count">0</span> lines):</span>
-                        <span id="prop-voice-subtotal" class="font-bold ocf-text">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px]">
-                        <span class="ocf-muted">Accessories Subtotal (<span id="prop-acc-count">0</span> lines):</span>
-                        <span id="prop-acc-subtotal" class="font-bold ocf-text">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[11px] font-extrabold" style="color:var(--ocf-warning-text)">
-                        <span>Total Switching Rebates &amp; Cards:</span>
-                        <span id="prop-rebates-total">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[10px] ocf-muted">
-                        <span>Estimated Wireless tax &amp; Fees:</span>
-                        <span id="prop-wireless-tax">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-[10px] ocf-muted">
-                        <span>Estimated Sales tax on today's costs:</span>
-                        <span id="prop-sales-tax">$0.00</span>
-                    </div>
-                    <div class="flex justify-between items-center text-xs font-bold pt-1.5 border-t ocf-divider ocf-text">
-                        <span>Monthly Total incl. est. tax (<span id="prop-total-connections">0</span> connections):</span>
-                        <span id="prop-combined-total" class="text-sm font-black ocf-brand">$0.00</span>
-                    </div>
-                    <div class="ocf-card border p-2 rounded-lg text-xs mt-1">
-                        <div class="flex justify-between items-center">
-                            <span class="ocf-brand font-bold">Average Per-Connection Cost:</span>
-                            <span id="prop-avg-per-line" class="font-black ocf-brand">$0.00 / connection</span>
-                        </div>
-                        <div id="prop-avg-without-accessories" class="hidden justify-between items-center mt-1 text-[10px] ocf-muted">
-                            <span>Without accessories:</span>
-                            <span id="prop-avg-per-line-no-accessories">$0.00 / connection</span>
-                        </div>
-                    </div>
-                </div>
+            <div class="topbar-actions">
+                <button type="button" class="mini-btn warn" onclick="loadDemoData()" title="Load sample quote">⚡ Demo</button>
+                <button type="button" id="standalone-theme-btn" class="mini-btn" onclick="toggleTheme()">Dark</button>
+                <button type="button" class="mini-btn danger" onclick="triggerReset(false)" title="Reset calculator">↺ Reset</button>
             </div>
         </div>
 
-        <!-- Team Quick Help / Formula Legend -->
-        <details class="ocf-card border rounded-xl p-3 text-[11px] ocf-muted">
-            <summary class="font-bold ocf-text cursor-pointer select-none flex items-center justify-between">
-                <span>💡 Rep Field Guide &amp; Formula Legend</span>
-                <span class="text-[10px] ocf-brand">Expand Tip</span>
-            </summary>
-            <ul class="list-disc list-inside mt-2 space-y-1">
-                <li><strong class="ocf-text">Required Fields:</strong> Fields marked with <span class="ocf-brand font-bold">*</span> (Plan Name, Price, # Lines) drive calculations.</li>
-                <li><strong class="ocf-text">Average Per-Connection Cost:</strong> Monthly total including tax divided by all internet, voice, and accessory connections. When accessories are present, a second average excludes accessories.</li>
-                <li><strong class="ocf-text">Tax estimates:</strong> Statewide defaults are estimates only; actual tax may vary by locality, service, and carrier. Confirm rates before quoting.</li>
-                <li><strong class="ocf-text">Switching Incentives:</strong> Rebate card values are tracked separately on the proposed side and totaled in the bottom summary bar.</li>
-            </ul>
-        </details>
-
-        <footer class="max-w-7xl w-full mx-auto px-3 pb-3 text-center text-[10px] ocf-muted">
-            Sales Scratchpad originally by David Jeffers (Collins Mobile LLC) · Inspired by Michael Childs ·
-            <button type="button" onclick="showUsageDisclaimer(true)" class="ocf-brand underline">Estimate Disclaimer</button>
-        </footer>
-    </main>
-
-    <!-- STICKY BOTTOM SAVINGS & TALK-TRACK BAR -->
-    <footer class="ocf-footer-bar fixed bottom-0 left-0 right-0 z-40 p-2.5 shadow-2xl">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2.5">
-            <div class="flex items-center justify-between w-full md:w-auto gap-3 flex-wrap">
-                <div class="space-y-1 border-r ocf-divider pr-3">
-                    <div class="flex items-center justify-between gap-2 text-xs">
-                        <span class="ocf-muted">Current Monthly:</span>
-                        <span id="summary-curr-total" class="font-bold ocf-text">$0.00</span>
-                        <span id="summary-curr-per-line" class="text-[10px] ocf-muted font-medium">($0.00/line avg)</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 text-xs">
-                        <span class="ocf-brand font-bold">Proposed Total:</span>
-                        <span id="summary-prop-total" class="font-extrabold ocf-text">$0.00</span>
-                        <span id="summary-prop-per-line" class="text-[10px] ocf-brand font-bold">($0.00/line avg)</span>
-                    </div>
-                    <div class="flex items-center justify-between gap-2 text-[10px]">
-                        <span class="ocf-muted">Today Total (incl. tax):</span>
-                        <span id="summary-prop-today-total" class="font-bold ocf-text">$0.00</span>
-                        <span class="ocf-muted">one-time</span>
-                    </div>
-                </div>
-
-                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                    <div id="badge-monthly-box" class="ocf-badge-savings rounded-xl px-2.5 py-1 text-center">
-                        <span class="block text-[8px] md:text-[9px] uppercase font-black tracking-wider">Monthly Savings</span>
-                        <span id="summary-monthly-savings" class="text-xs md:text-base font-black leading-tight">$0.00 /mo</span>
-                    </div>
-
-                    <div id="badge-annual-box" class="ocf-badge-savings rounded-xl px-2.5 py-1 text-center">
-                        <span class="block text-[8px] md:text-[9px] uppercase font-black tracking-wider">Annual Savings</span>
-                        <span id="summary-annual-savings" class="text-xs md:text-base font-black leading-tight">$0.00 /yr</span>
-                    </div>
-
-                    <div class="ocf-badge-rebate rounded-xl px-2.5 py-1 text-center">
-                        <span class="block text-[8px] md:text-[9px] uppercase font-black tracking-wider">Proposed Rebates</span>
-                        <span id="summary-rebates-total" class="text-xs md:text-base font-black leading-tight">$0.00</span>
-                    </div>
-                </div>
+        <div class="scorecard" aria-label="Live comparison scorecard">
+            <div class="score-cell">
+                <span class="score-label">Current</span>
+                <span id="sc-curr-total" class="score-value">$0.00/mo</span>
+                <span id="sc-curr-sub" class="score-sub">0 connections</span>
             </div>
-
-            <div class="flex-1 w-full flex items-center gap-2 ocf-surface border p-2 rounded-xl min-w-0">
-                <div id="talk-track-preview" class="text-xs ocf-text font-medium h-12 overflow-y-auto whitespace-pre-wrap flex-1 pr-1">
-                    Add internet or phone lines to start calculating savings!
-                </div>
-                <button type="button" onclick="copyTalkTrack(this)" class="ocf-btn-primary px-3 py-2 text-xs font-bold rounded-lg transition-all shadow-md flex items-center gap-1.5 shrink-0" title="Copy customer talk track pitch">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
-                    <span>Copy Pitch</span>
-                </button>
+            <div class="score-cell proposed">
+                <span class="score-label">Proposed</span>
+                <span id="sc-prop-total" class="score-value">$0.00/mo</span>
+                <span id="sc-prop-sub" class="score-sub">Today $0 · Reb $0</span>
+            </div>
+            <div id="sc-savings-cell" class="score-cell savings-pos">
+                <span id="sc-savings-label" class="score-label">Savings</span>
+                <span id="sc-savings-mo" class="score-value">$0.00/mo</span>
+                <span id="sc-savings-yr" class="score-sub">$0.00/yr</span>
             </div>
         </div>
-    </footer>
 
-    <!-- Toast Notification for Reset / Undo -->
-    <div id="undo-toast" class="ocf-toast fixed top-14 left-1/2 transform -translate-x-1/2 px-4 py-2.5 rounded-xl shadow-2xl flex items-center space-x-4 transition-all duration-300 opacity-0 pointer-events-none z-50 text-xs w-[92%] max-w-md">
-        <div class="flex items-center space-x-2 flex-1">
-            <span class="font-medium">Scratchpad reset successfully.</span>
+        <div class="tab-bar" role="tablist" aria-label="Calculator sections">
+            <button type="button" class="tab-btn active" data-tab="curr" role="tab" aria-selected="true" onclick="setActiveTab('curr')">Current (<span id="tab-curr-count">0</span>)</button>
+            <button type="button" class="tab-btn" data-tab="prop" role="tab" aria-selected="false" onclick="setActiveTab('prop')">Proposed (<span id="tab-prop-count">0</span>)</button>
+            <button type="button" class="tab-btn" data-tab="summary" role="tab" aria-selected="false" onclick="setActiveTab('summary')">Summary</button>
         </div>
-        <button type="button" onclick="undoReset()" class="ocf-btn-primary px-3 py-1 text-xs font-black rounded-lg shrink-0 shadow">UNDO</button>
     </div>
 
-    <dialog id="usage-disclaimer" class="ocf-dialog w-[92%] max-w-lg rounded-xl p-0 shadow-2xl" aria-labelledby="usage-disclaimer-title" aria-describedby="usage-disclaimer-copy">
-        <div class="p-5">
-            <h2 id="usage-disclaimer-title" class="text-base font-black ocf-brand">Pricing &amp; Savings Estimate</h2>
-            <p id="usage-disclaimer-copy" class="mt-3 text-sm leading-relaxed">This calculator provides estimates only and should not replace an agent's due diligence. Before presenting an offer, verify all plan pricing, promotions, fees, taxes, eligibility, and final amounts with current approved sources. Sales tax uses state rates plus average local rates based on <a href="https://taxfoundation.org/data/all/state/sales-tax-rates/" target="_blank" rel="noopener noreferrer" class="ocf-brand underline">taxfoundation.org</a>, and wireless tax uses state/local rates plus the federal USF estimate based on <a href="https://www.wirefly.com/guides/cell-phone-tax-by-state" target="_blank" rel="noopener noreferrer" class="ocf-brand underline">wirefly.com</a>; actual local or carrier charges may differ.</p>
-            <button type="button" onclick="acknowledgeUsageDisclaimer()" class="ocf-btn-primary mt-5 w-full rounded-lg px-4 py-2 text-sm font-black">I understand</button>
+    <main>
+        <div class="panels-grid">
+            <!-- CURRENT PANEL -->
+            <section id="panel-curr" class="calc-panel active" aria-label="Current solution">
+                <div class="panel-card">
+                    <div class="panel-heading">
+                        <span>Current Solution</span>
+                        <span id="curr-head-total">$0.00/mo</span>
+                    </div>
+                    <div class="quick-add-bar">
+                        <button type="button" class="add-btn" onclick="addLine('curr', 'isp')">+ Internet</button>
+                        <button type="button" class="add-btn" onclick="addLine('curr', 'voice')">+ Voice</button>
+                        <button type="button" class="add-btn" onclick="addLine('curr', 'acc')">+ Accessory</button>
+                    </div>
+                    <div id="curr-list" class="line-list"></div>
+                </div>
+            </section>
+
+            <!-- PROPOSED PANEL -->
+            <section id="panel-prop" class="calc-panel" aria-label="Proposed solution">
+                <div class="panel-card proposed-card">
+                    <div class="panel-heading">
+                        <span>Proposed Solution</span>
+                        <span id="prop-head-total">$0.00/mo</span>
+                    </div>
+                    <div class="quick-add-bar">
+                        <button type="button" class="add-btn" onclick="addLine('prop', 'isp')">+ Internet</button>
+                        <button type="button" class="add-btn" onclick="addLine('prop', 'voice')">+ Voice</button>
+                        <button type="button" class="add-btn" onclick="addLine('prop', 'acc')">+ Accessory</button>
+                    </div>
+                    <div id="prop-list" class="line-list"></div>
+                </div>
+            </section>
+
+            <!-- SUMMARY PANEL -->
+            <section id="panel-summary" class="calc-panel" aria-label="Quote breakdown summary">
+                <div class="panel-card">
+                    <div class="panel-heading">
+                        <span>Comparison Breakdown</span>
+                        <span style="font-size:10px; font-weight:600; color:var(--ocf-muted)">Pre-tax estimates</span>
+                    </div>
+                    <table class="summary-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Current</th>
+                                <th>Proposed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🌐 Internet</td>
+                                <td id="sum-curr-isp">$0.00</td>
+                                <td id="sum-prop-isp" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td>📱 Voice</td>
+                                <td id="sum-curr-voice">$0.00</td>
+                                <td id="sum-prop-voice" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td>⌚ Accessories</td>
+                                <td id="sum-curr-acc">$0.00</td>
+                                <td id="sum-prop-acc" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr class="total-row">
+                                <td>Monthly Total</td>
+                                <td id="sum-curr-total">$0.00</td>
+                                <td id="sum-prop-total" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Connections</td>
+                                <td id="sum-curr-conn">0</td>
+                                <td id="sum-prop-conn">0</td>
+                            </tr>
+                            <tr>
+                                <td>Avg / Connection</td>
+                                <td id="sum-curr-avg">$0.00</td>
+                                <td id="sum-prop-avg" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr id="sum-no-acc-row" hidden>
+                                <td>Avg (excl. Accessories)</td>
+                                <td id="sum-curr-avg-noacc">$0.00</td>
+                                <td id="sum-prop-avg-noacc" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Due Today (Upfront)</td>
+                                <td>—</td>
+                                <td id="sum-prop-today" class="brand-col">$0.00</td>
+                            </tr>
+                            <tr>
+                                <td>Switching Rebates</td>
+                                <td>—</td>
+                                <td id="sum-prop-rebates" class="rebate-col">$0.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </div>
+
+        <!-- QUOTE NOTES -->
+        <div class="panel-card notes-card">
+            <label for="quote-notes">Quote Notes</label>
+            <textarea id="quote-notes" class="ocf-input" placeholder="Promos, trade-in credits, contract buyouts, or payment reminders..." oninput="updateNotes(this.value)"></textarea>
+        </div>
+    </main>
+
+    <footer class="credits">
+        Originally by David Jeffers (Collins Mobile LLC) · Inspired by Michael Childs ·
+        <button type="button" onclick="showUsageDisclaimer(true)">Estimate Disclaimer</button>
+    </footer>
+
+    <div id="undo-toast" class="hidden-toast" role="status" aria-live="polite">
+        <span>Calculator reset.</span>
+        <button type="button" class="mini-btn primary" onclick="undoReset()">UNDO</button>
+    </div>
+
+    <dialog id="usage-disclaimer" class="ocf-dialog" aria-labelledby="usage-disclaimer-title">
+        <h2 id="usage-disclaimer-title">Pricing &amp; Savings Estimate</h2>
+        <p>This calculator provides pre-tax estimates only and does not replace due diligence. Verify all plan pricing, promotions, fees, taxes, eligibility, and final amounts with approved carrier/company sources before presenting an offer.</p>
+        <button type="button" class="mini-btn primary" onclick="acknowledgeUsageDisclaimer()">I understand</button>
     </dialog>
 
     <script>
-        const stateTaxRates = {
-            AL: { name: 'Alabama', salesTax: 0.0946, wirelessTax: 0.1656 },
-            AK: { name: 'Alaska', salesTax: 0.0182, wirelessTax: 0.2018 },
-            AZ: { name: 'Arizona', salesTax: 0.0852, wirelessTax: 0.1889 },
-            AR: { name: 'Arkansas', salesTax: 0.0946, wirelessTax: 0.2131 },
-            CA: { name: 'California', salesTax: 0.0899, wirelessTax: 0.2019 },
-            CO: { name: 'Colorado', salesTax: 0.0789, wirelessTax: 0.1748 },
-            CT: { name: 'Connecticut', salesTax: 0.0635, wirelessTax: 0.1413 },
-            DE: { name: 'Delaware', salesTax: 0, wirelessTax: 0.1298 },
-            FL: { name: 'Florida', salesTax: 0.0698, wirelessTax: 0.2134 },
-            GA: { name: 'Georgia', salesTax: 0.0749, wirelessTax: 0.1627 },
-            HI: { name: 'Hawaii', salesTax: 0.045, wirelessTax: 0.1432 },
-            ID: { name: 'Idaho', salesTax: 0.0603, wirelessTax: 0.089 },
-            IL: { name: 'Illinois', salesTax: 0.0896, wirelessTax: 0.2448 },
-            IN: { name: 'Indiana', salesTax: 0.07, wirelessTax: 0.1786 },
-            IA: { name: 'Iowa', salesTax: 0.0694, wirelessTax: 0.1545 },
-            KS: { name: 'Kansas', salesTax: 0.0869, wirelessTax: 0.2042 },
-            KY: { name: 'Kentucky', salesTax: 0.06, wirelessTax: 0.1741 },
-            LA: { name: 'Louisiana', salesTax: 0.1011, wirelessTax: 0.1543 },
-            ME: { name: 'Maine', salesTax: 0.055, wirelessTax: 0.1535 },
-            MD: { name: 'Maryland', salesTax: 0.06, wirelessTax: 0.1947 },
-            MA: { name: 'Massachusetts', salesTax: 0.0625, wirelessTax: 0.1513 },
-            MI: { name: 'Michigan', salesTax: 0.06, wirelessTax: 0.1462 },
-            MN: { name: 'Minnesota', salesTax: 0.0814, wirelessTax: 0.1662 },
-            MS: { name: 'Mississippi', salesTax: 0.0706, wirelessTax: 0.1588 },
-            MO: { name: 'Missouri', salesTax: 0.0844, wirelessTax: 0.2143 },
-            MT: { name: 'Montana', salesTax: 0, wirelessTax: 0.1285 },
-            NE: { name: 'Nebraska', salesTax: 0.0698, wirelessTax: 0.2531 },
-            NV: { name: 'Nevada', salesTax: 0.0824, wirelessTax: 0.0873 },
-            NH: { name: 'New Hampshire', salesTax: 0, wirelessTax: 0.1532 },
-            NJ: { name: 'New Jersey', salesTax: 0.066, wirelessTax: 0.1566 },
-            NM: { name: 'New Mexico', salesTax: 0.0767, wirelessTax: 0.1797 },
-            NY: { name: 'New York', salesTax: 0.0854, wirelessTax: 0.2468 },
-            NC: { name: 'North Carolina', salesTax: 0.07, wirelessTax: 0.1521 },
-            ND: { name: 'North Dakota', salesTax: 0.0709, wirelessTax: 0.1903 },
-            OH: { name: 'Ohio', salesTax: 0.0729, wirelessTax: 0.1508 },
-            OK: { name: 'Oklahoma', salesTax: 0.0906, wirelessTax: 0.1756 },
-            OR: { name: 'Oregon', salesTax: 0, wirelessTax: 0.0848 },
-            PA: { name: 'Pennsylvania', salesTax: 0.0634, wirelessTax: 0.2234 },
-            RI: { name: 'Rhode Island', salesTax: 0.07, wirelessTax: 0.2013 },
-            SC: { name: 'South Carolina', salesTax: 0.0749, wirelessTax: 0.1728 },
-            SD: { name: 'South Dakota', salesTax: 0.0611, wirelessTax: 0.2034 },
-            TN: { name: 'Tennessee', salesTax: 0.0961, wirelessTax: 0.1874 },
-            TX: { name: 'Texas', salesTax: 0.082, wirelessTax: 0.1822 },
-            UT: { name: 'Utah', salesTax: 0.0742, wirelessTax: 0.1937 },
-            VT: { name: 'Vermont', salesTax: 0.0639, wirelessTax: 0.1514 },
-            VA: { name: 'Virginia', salesTax: 0.0577, wirelessTax: 0.1332 },
-            WA: { name: 'Washington', salesTax: 0.0951, wirelessTax: 0.2542 },
-            WV: { name: 'West Virginia', salesTax: 0.0659, wirelessTax: 0.1336 },
-            WI: { name: 'Wisconsin', salesTax: 0.0572, wirelessTax: 0.1525 },
-            WY: { name: 'Wyoming', salesTax: 0.0556, wirelessTax: 0.1482 },
-            DC: { name: 'District of Columbia', salesTax: 0.06, wirelessTax: 0.1834 }
+        const KIND_META = {
+            isp: { icon: '🌐', currPlaceholder: 'e.g. Cable Internet', propPlaceholder: 'e.g. Home Internet' },
+            voice: { icon: '📱', currPlaceholder: 'e.g. Current Voice Plan', propPlaceholder: 'e.g. Unlimited Plan' },
+            acc: { icon: '⌚', currPlaceholder: 'e.g. Smartwatch / Tablet', propPlaceholder: 'e.g. Watch / Tablet' }
         };
 
         const isEmbedded = window.parent && window.parent !== window;
+        let nextLineId = 1;
+        let calcState = { activeTab: 'curr', notes: '', curr: [], prop: [] };
         let previousState = null;
         let toastTimeout = null;
         let disclaimerShownThisSession = false;
+
+        function fmt(amount) {
+            return '$' + (Number(amount) || 0).toFixed(2);
+        }
+
+        function fmtCompact(amount) {
+            const n = Number(amount) || 0;
+            return '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
+        }
 
         function applyOpenCallFlowTheme(mode, palette) {
             const html = document.documentElement;
             const isDark = mode === 'dark';
             html.classList.toggle('dark', isDark);
             html.classList.toggle('light', !isDark);
-            const toggleLabel = document.getElementById('theme-toggle-label');
-            if (toggleLabel) toggleLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+            const btn = document.getElementById('standalone-theme-btn');
+            if (btn) btn.textContent = isDark ? 'Light' : 'Dark';
 
             if (palette && typeof palette === 'object') {
                 const map = {
-                    brand: '--ocf-brand',
-                    brandHover: '--ocf-brand-hover',
-                    primaryButtonBg: '--ocf-primary-bg',
-                    primaryButtonText: '--ocf-primary-text',
-                    page: '--ocf-page',
-                    panel: '--ocf-panel',
-                    text: '--ocf-text',
-                    muted: '--ocf-muted',
-                    border: '--ocf-border',
-                    subtleSurface: '--ocf-subtle',
-                    subtleText: '--ocf-subtle-text',
-                    inputBg: '--ocf-input-bg',
-                    inputText: '--ocf-input-text',
-                    inputBorder: '--ocf-input-border',
-                    inputFocus: '--ocf-input-focus',
-                    buttonSecondary: '--ocf-secondary-bg',
-                    buttonSecondaryText: '--ocf-secondary-text',
-                    scriptBg: '--ocf-script-bg',
-                    success: '--ocf-success',
-                    successBg: '--ocf-success-bg',
-                    successBorder: '--ocf-success-border',
-                    danger: '--ocf-danger',
-                    dangerBg: '--ocf-danger-bg',
-                    dangerBorder: '--ocf-danger-border',
-                    warningBg: '--ocf-warning-bg',
-                    warningText: '--ocf-warning-text',
-                    warningBorder: '--ocf-warning-border',
+                    brand: '--ocf-brand', brandHover: '--ocf-brand-hover',
+                    primaryButtonBg: '--ocf-primary-bg', primaryButtonText: '--ocf-primary-text',
+                    page: '--ocf-page', panel: '--ocf-panel', text: '--ocf-text', muted: '--ocf-muted',
+                    border: '--ocf-border', subtleSurface: '--ocf-subtle', subtleText: '--ocf-subtle-text',
+                    inputBg: '--ocf-input-bg', inputText: '--ocf-input-text', inputBorder: '--ocf-input-border',
+                    inputFocus: '--ocf-input-focus', buttonSecondary: '--ocf-secondary-bg',
+                    buttonSecondaryText: '--ocf-secondary-text', scriptBg: '--ocf-script-bg',
+                    success: '--ocf-success', successBg: '--ocf-success-bg', successBorder: '--ocf-success-border',
+                    danger: '--ocf-danger', dangerBg: '--ocf-danger-bg', dangerBorder: '--ocf-danger-border',
+                    warningBg: '--ocf-warning-bg', warningText: '--ocf-warning-text', warningBorder: '--ocf-warning-border',
                     overlay: '--ocf-overlay'
                 };
                 Object.entries(map).forEach(([token, cssVar]) => {
@@ -824,572 +675,295 @@
         }
 
         function toggleTheme() {
-            const nextMode = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-            applyOpenCallFlowTheme(nextMode, null);
+            applyOpenCallFlowTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', null);
         }
 
         function showUsageDisclaimer(force = false) {
             if (!force) {
-                try {
-                    if (sessionStorage.getItem('ocf_calc_disclaimer_ack') === '1') return;
-                } catch (e) {}
+                try { if (sessionStorage.getItem('ocf_calc_disclaimer_ack') === '1') return; } catch (e) {}
                 if (disclaimerShownThisSession) return;
             }
-            const disclaimer = document.getElementById('usage-disclaimer');
-            if (disclaimer && !disclaimer.open && typeof disclaimer.showModal === 'function') {
+            const dlg = document.getElementById('usage-disclaimer');
+            if (dlg && !dlg.open && typeof dlg.showModal === 'function') {
                 disclaimerShownThisSession = true;
-                disclaimer.showModal();
+                dlg.showModal();
             }
         }
 
         function acknowledgeUsageDisclaimer() {
             try { sessionStorage.setItem('ocf_calc_disclaimer_ack', '1'); } catch (e) {}
-            const disclaimer = document.getElementById('usage-disclaimer');
-            if (disclaimer && typeof disclaimer.close === 'function') disclaimer.close();
+            const dlg = document.getElementById('usage-disclaimer');
+            if (dlg && typeof dlg.close === 'function') dlg.close();
         }
 
-        function populateTaxStates() {
-            const options = document.getElementById('tax-state-options');
-            document.body.appendChild(options);
-            const noTaxOption = document.createElement('button');
-            noTaxOption.type = 'button';
-            noTaxOption.className = 'tax-state-option';
-            noTaxOption.dataset.state = 'none';
-            noTaxOption.setAttribute('role', 'option');
-            noTaxOption.setAttribute('aria-selected', 'false');
-            noTaxOption.textContent = 'Do Not Calculate Tax';
-            noTaxOption.addEventListener('click', () => {
-                setTaxState('none');
-                closeTaxStateOptions();
-                recalculate();
-                document.getElementById('tax-state-button').focus();
+        function setActiveTab(tab) {
+            calcState.activeTab = ['curr', 'prop', 'summary'].includes(tab) ? tab : 'curr';
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === calcState.activeTab;
+                btn.classList.toggle('active', on);
+                btn.setAttribute('aria-selected', String(on));
             });
-
-            options.replaceChildren(noTaxOption, ...Object.entries(stateTaxRates).map(([code, rates]) => {
-                const option = document.createElement('button');
-                option.type = 'button';
-                option.className = 'tax-state-option';
-                option.dataset.state = code;
-                option.setAttribute('role', 'option');
-                option.setAttribute('aria-selected', 'false');
-                option.textContent = rates.name;
-                option.addEventListener('click', () => {
-                    setTaxState(code);
-                    closeTaxStateOptions();
-                    recalculate();
-                    document.getElementById('tax-state-button').focus();
-                });
-                return option;
-            }));
-
-            const button = document.getElementById('tax-state-button');
-            button.addEventListener('click', toggleTaxStateOptions);
-            button.addEventListener('keydown', handleTaxStateKeydown);
-            options.addEventListener('keydown', handleTaxStateKeydown);
-            document.addEventListener('click', event => {
-                if (!event.target.closest('#tax-state-button, #tax-state-options')) {
-                    closeTaxStateOptions();
-                }
-            });
-            updateTaxStateDisplay();
-        }
-
-        function setTaxState(stateCode) {
-            document.getElementById('tax-state').value = stateCode;
-            updateTaxStateDisplay();
-        }
-
-        function updateTaxStateDisplay() {
-            const stateCode = document.getElementById('tax-state').value;
-            const selectedName = stateCode === 'none'
-                ? 'Do Not Calculate Tax'
-                : stateTaxRates[stateCode]?.name || 'Select state';
-            document.getElementById('tax-state-value').textContent = selectedName;
-            document.querySelectorAll('.tax-state-option').forEach(option => {
-                option.setAttribute('aria-selected', String(option.dataset.state === stateCode));
+            ['curr', 'prop', 'summary'].forEach(id => {
+                document.getElementById(`panel-${id}`)?.classList.toggle('active', id === calcState.activeTab);
             });
         }
 
-        function openTaxStateOptions() {
-            const button = document.getElementById('tax-state-button');
-            const options = document.getElementById('tax-state-options');
-            const buttonRect = button.getBoundingClientRect();
-            const viewportMargin = 8;
-            const optionGap = 4;
-            const spaceBelow = window.innerHeight - buttonRect.bottom - optionGap - viewportMargin;
-            const spaceAbove = buttonRect.top - optionGap - viewportMargin;
-            const openBelow = spaceBelow >= spaceAbove;
-            const availableHeight = Math.max(0, openBelow ? spaceBelow : spaceAbove);
-
-            options.style.left = `${buttonRect.left}px`;
-            options.style.width = `${buttonRect.width}px`;
-            options.style.maxHeight = `${availableHeight}px`;
-            options.style.top = openBelow
-                ? `${buttonRect.bottom + optionGap}px`
-                : `${Math.max(viewportMargin, buttonRect.top - optionGap - availableHeight)}px`;
-            options.classList.remove('hidden');
-            button.setAttribute('aria-expanded', 'true');
-            const selectedOption = options.querySelector('[aria-selected="true"]');
-            const initialOption = selectedOption || options.querySelector('[role="option"]');
-            initialOption?.focus();
-            initialOption?.scrollIntoView({ block: 'nearest' });
+        function addLine(side, kind, preset = {}) {
+            const list = calcState[side];
+            if (!Array.isArray(list) || !KIND_META[kind]) return;
+            list.push({
+                id: nextLineId++,
+                kind,
+                name: preset.name ?? '',
+                lines: kind === 'voice' ? (preset.lines ?? 1) : 1,
+                monthly: preset.monthly ?? '',
+                today: side === 'prop' ? (preset.today ?? '') : '',
+                rebate: side === 'prop' ? (preset.rebate ?? '') : ''
+            });
+            renderList(side);
+            recalculate();
         }
 
-        function closeTaxStateOptions() {
-            document.getElementById('tax-state-options').classList.add('hidden');
-            document.getElementById('tax-state-button').setAttribute('aria-expanded', 'false');
+        function removeLine(side, id) {
+            calcState[side] = calcState[side].filter(item => item.id !== id);
+            renderList(side);
+            recalculate();
         }
 
-        function toggleTaxStateOptions() {
-            const button = document.getElementById('tax-state-button');
-            if (button.getAttribute('aria-expanded') === 'true') closeTaxStateOptions();
-            else openTaxStateOptions();
+        function updateLineField(side, id, field, value) {
+            const item = calcState[side].find(i => i.id === id);
+            if (!item) return;
+            item[field] = value;
+            recalculate();
         }
 
-        function handleTaxStateKeydown(event) {
-            const options = Array.from(document.querySelectorAll('#tax-state-options [role="option"]'));
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                closeTaxStateOptions();
-                document.getElementById('tax-state-button').focus();
+        function updateNotes(val) {
+            calcState.notes = val;
+        }
+
+        function renderList(side) {
+            const container = document.getElementById(`${side}-list`);
+            if (!container) return;
+            const items = calcState[side];
+            const isProp = side === 'prop';
+            container.replaceChildren();
+
+            if (!items.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-hint';
+                empty.textContent = `No ${isProp ? 'proposed' : 'current'} lines yet. Use the buttons above to add Internet, Voice, or Accessories.`;
+                container.appendChild(empty);
                 return;
             }
-            if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
-                event.preventDefault();
-                if (document.getElementById('tax-state-button').getAttribute('aria-expanded') !== 'true') {
-                    openTaxStateOptions();
-                    return;
+
+            items.forEach(item => {
+                const meta = KIND_META[item.kind];
+                const card = document.createElement('div');
+                card.className = 'line-card';
+                card.dataset.lineId = String(item.id);
+
+                const top = document.createElement('div');
+                top.className = 'line-row-top';
+
+                const icon = document.createElement('span');
+                icon.className = 'line-kind';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = meta.icon;
+
+                const nameInput = document.createElement('input');
+                nameInput.type = 'text';
+                nameInput.className = 'ocf-input line-name';
+                nameInput.placeholder = isProp ? meta.propPlaceholder : meta.currPlaceholder;
+                nameInput.value = item.name;
+                nameInput.setAttribute('aria-label', 'Plan name');
+                nameInput.addEventListener('input', () => updateLineField(side, item.id, 'name', nameInput.value));
+                top.append(icon, nameInput);
+
+                if (item.kind === 'voice') {
+                    const qtyWrap = document.createElement('label');
+                    qtyWrap.className = 'line-qty-wrap';
+                    qtyWrap.append(document.createTextNode('×'));
+                    const qtyInput = document.createElement('input');
+                    qtyInput.type = 'number';
+                    qtyInput.min = '1';
+                    qtyInput.className = 'ocf-input';
+                    qtyInput.value = String(item.lines ?? 1);
+                    qtyInput.title = 'Number of voice lines';
+                    qtyInput.setAttribute('aria-label', 'Number of voice lines');
+                    qtyInput.addEventListener('input', () => updateLineField(side, item.id, 'lines', qtyInput.value));
+                    qtyWrap.appendChild(qtyInput);
+                    top.appendChild(qtyWrap);
                 }
-                const currentIndex = options.indexOf(document.activeElement);
-                const nextIndex = event.key === 'Home' ? 0
-                    : event.key === 'End' ? options.length - 1
-                    : (currentIndex + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
-                options[nextIndex].focus();
-                options[nextIndex].scrollIntoView({ block: 'nearest' });
-                return;
-            }
-            if (event.key === 'Enter' || event.key === ' ') {
-                if (document.getElementById('tax-state-button').getAttribute('aria-expanded') !== 'true') {
-                    event.preventDefault();
-                    openTaxStateOptions();
-                } else if (event.target.matches('[role="option"]')) {
-                    event.preventDefault();
-                    event.target.click();
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'line-remove';
+                delBtn.textContent = '×';
+                delBtn.title = 'Remove line';
+                delBtn.setAttribute('aria-label', 'Remove line');
+                delBtn.addEventListener('click', () => removeLine(side, item.id));
+                top.appendChild(delBtn);
+
+                const nums = document.createElement('div');
+                nums.className = 'line-row-nums' + (isProp ? '' : ' single-col');
+
+                const makeNum = (labelText, field, extraClass, wrapClass = '') => {
+                    const wrap = document.createElement('div');
+                    wrap.className = 'num-field' + (wrapClass ? ' ' + wrapClass : '');
+                    const lbl = document.createElement('label');
+                    lbl.textContent = labelText;
+                    const inp = document.createElement('input');
+                    inp.type = 'number';
+                    inp.step = '0.01';
+                    inp.min = '0';
+                    inp.placeholder = '0.00';
+                    inp.className = 'ocf-input' + (extraClass ? ' ' + extraClass : '');
+                    inp.value = item[field] === '' ? '' : String(item[field]);
+                    inp.addEventListener('input', () => updateLineField(side, item.id, field, inp.value));
+                    wrap.append(lbl, inp);
+                    return wrap;
+                };
+
+                nums.appendChild(makeNum('Monthly ($)', 'monthly', 'price-emphasis'));
+                if (isProp) {
+                    nums.appendChild(makeNum('Today ($)', 'today', ''));
+                    nums.appendChild(makeNum('Rebate ($)', 'rebate', 'rebate-input', 'rebate'));
                 }
+
+                card.append(top, nums);
+                container.appendChild(card);
+            });
+        }
+
+        function computeSideTotals(items) {
+            let isp = 0, voice = 0, acc = 0;
+            let ispConn = 0, voiceConn = 0, accConn = 0;
+            let today = 0, rebates = 0;
+
+            items.forEach(item => {
+                const mo = parseFloat(item.monthly) || 0;
+                const td = parseFloat(item.today) || 0;
+                const rb = parseFloat(item.rebate) || 0;
+                today += td;
+                rebates += rb;
+                if (item.kind === 'isp') { isp += mo; ispConn += 1; }
+                else if (item.kind === 'voice') { voice += mo; voiceConn += Math.max(0, parseFloat(item.lines) || 0); }
+                else { acc += mo; accConn += 1; }
+            });
+
+            const monthly = isp + voice + acc;
+            const connections = ispConn + voiceConn + accConn;
+            const nonAccConn = ispConn + voiceConn;
+            return {
+                isp, voice, acc, monthly, connections, accConn, today, rebates,
+                avgPerConn: connections > 0 ? monthly / connections : 0,
+                avgNoAcc: nonAccConn > 0 ? (isp + voice) / nonAccConn : 0
+            };
+        }
+
+        function recalculate() {
+            const curr = computeSideTotals(calcState.curr);
+            const prop = computeSideTotals(calcState.prop);
+            const savingsMo = curr.monthly - prop.monthly;
+            const savingsYr = savingsMo * 12;
+
+            document.getElementById('tab-curr-count').textContent = String(calcState.curr.length);
+            document.getElementById('tab-prop-count').textContent = String(calcState.prop.length);
+            document.getElementById('curr-head-total').textContent = `${fmt(curr.monthly)}/mo`;
+            document.getElementById('prop-head-total').textContent = `${fmt(prop.monthly)}/mo`;
+
+            document.getElementById('sc-curr-total').textContent = `${fmt(curr.monthly)}/mo`;
+            document.getElementById('sc-curr-sub').textContent = `${curr.connections} conn · ${fmt(curr.avgPerConn)}/ea`;
+
+            document.getElementById('sc-prop-total').textContent = `${fmt(prop.monthly)}/mo`;
+            document.getElementById('sc-prop-sub').textContent = `Today ${fmtCompact(prop.today)} · Reb ${fmtCompact(prop.rebates)}`;
+
+            const savCell = document.getElementById('sc-savings-cell');
+            const savLabel = document.getElementById('sc-savings-label');
+            const savMoEl = document.getElementById('sc-savings-mo');
+            const savYrEl = document.getElementById('sc-savings-yr');
+
+            if (savingsMo >= 0) {
+                savCell.className = 'score-cell savings-pos';
+                savLabel.textContent = 'Savings';
+                savMoEl.textContent = `${fmt(savingsMo)}/mo`;
+                savYrEl.textContent = `${fmt(savingsYr)}/yr`;
+            } else {
+                savCell.className = 'score-cell savings-neg';
+                savLabel.textContent = 'Difference';
+                savMoEl.textContent = `+${fmt(Math.abs(savingsMo))}/mo`;
+                savYrEl.textContent = `+${fmt(Math.abs(savingsYr))}/yr`;
             }
-        }
 
-        function adjustDevice(id, delta) {
-            const input = document.getElementById(id);
-            let val = parseInt(input.value) || 0;
-            const minVal = id === 'dev-people' ? 1 : 0;
-            input.value = Math.max(minVal, val + delta);
-            recalculate();
-        }
+            // Summary table
+            document.getElementById('sum-curr-isp').textContent = fmt(curr.isp);
+            document.getElementById('sum-prop-isp').textContent = fmt(prop.isp);
+            document.getElementById('sum-curr-voice').textContent = fmt(curr.voice);
+            document.getElementById('sum-prop-voice').textContent = fmt(prop.voice);
+            document.getElementById('sum-curr-acc').textContent = fmt(curr.acc);
+            document.getElementById('sum-prop-acc').textContent = fmt(prop.acc);
+            document.getElementById('sum-curr-total').textContent = fmt(curr.monthly);
+            document.getElementById('sum-prop-total').textContent = fmt(prop.monthly);
+            document.getElementById('sum-curr-conn').textContent = String(curr.connections);
+            document.getElementById('sum-prop-conn').textContent = String(prop.connections);
+            document.getElementById('sum-curr-avg').textContent = fmt(curr.avgPerConn);
+            document.getElementById('sum-prop-avg').textContent = fmt(prop.avgPerConn);
+            document.getElementById('sum-prop-today').textContent = fmt(prop.today);
+            document.getElementById('sum-prop-rebates').textContent = fmt(prop.rebates);
 
-        function togglePill(checkbox) {
-            checkbox.parentElement.classList.toggle('active', checkbox.checked);
-            recalculate();
-        }
-
-        function escapeAttr(val) {
-            return String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        }
-
-        function addInternetLine(side, labelVal = '', speedVal = '', costVal = '', perksVal = '', rebateVal = '', todayVal = '') {
-            const container = document.getElementById(`${side}-isp-container`);
-            const isProposed = side === 'prop';
-            const div = document.createElement('div');
-            div.className = 'isp-line-item ocf-surface border rounded-lg p-2.5 space-y-2 relative';
-            div.setAttribute('data-side', side);
-            div.innerHTML = `
-                <button type="button" onclick="removeItem(this)" class="absolute top-1.5 right-1.5 ocf-muted font-bold px-1 rounded text-xs z-10" title="Remove Line">✕</button>
-                <div class="${isProposed ? 'grid grid-cols-2 sm:grid-cols-4 gap-2 pr-4' : 'grid grid-cols-3 gap-2 pr-4'}">
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">Plan Name <span class="ocf-brand">*</span></label>
-                        <input type="text" value="${escapeAttr(labelVal)}" class="isp-label ocf-input w-full rounded px-2 py-1 text-xs font-medium" placeholder="${isProposed ? 'e.g. Home Internet Plan' : 'e.g. Cable Internet'}" oninput="recalculate()">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-medium">Speed Tier</label>
-                        <input type="text" value="${escapeAttr(speedVal)}" class="isp-speed ocf-input w-full rounded px-2 py-1 text-xs" placeholder="${isProposed ? 'Up to 245+ Mbps' : 'e.g. 300 Mbps'}" oninput="recalculate()">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">${isProposed ? 'Monthly Cost ($)' : 'Monthly Price ($)'} <span class="ocf-brand">*</span></label>
-                        <input type="number" value="${escapeAttr(costVal)}" class="isp-cost ocf-input-emphasis w-full rounded px-2 py-1 text-xs font-bold ${isProposed ? 'ocf-brand' : 'ocf-text'}" placeholder="0.00" oninput="recalculate()">
-                    </div>
-                    ${isProposed ? `<div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">Today Cost ($)</label>
-                        <input type="number" value="${escapeAttr(todayVal)}" class="isp-today-cost ocf-input w-full rounded px-2 py-1 text-xs font-bold" placeholder="0.00" min="0" oninput="recalculate()">
-                    </div>` : ''}
-                </div>
-                <div class="${isProposed ? 'grid grid-cols-2 gap-2' : 'block'}">
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-medium">Perks / Streaming Included</label>
-                        <input type="text" value="${escapeAttr(perksVal)}" class="isp-perks ocf-input w-full rounded px-2 py-1 text-[11px]" placeholder="e.g. Streaming, Free Gateway" oninput="recalculate()">
-                    </div>
-                    ${isProposed ? `<div>
-                        <label class="block text-[9px] font-bold uppercase tracking-tight" style="color:var(--ocf-warning-text)">Switching Rebate ($)</label>
-                        <input type="number" value="${escapeAttr(rebateVal)}" class="isp-rebate ocf-input w-full rounded px-2 py-1 text-xs font-bold" style="border-color:var(--ocf-warning-border); color:var(--ocf-warning-text)" placeholder="e.g. 100.00" oninput="recalculate()">
-                    </div>` : ''}
-                </div>`;
-            container.appendChild(div);
-            recalculate();
-        }
-
-        function addVoicePlan(side, labelVal = '', countVal = '', costVal = '', benefitsVal = '', rebateVal = '', todayVal = '') {
-            const container = document.getElementById(`${side}-voice-container`);
-            const isProposed = side === 'prop';
-            const div = document.createElement('div');
-            div.className = 'voice-plan-item ocf-surface border rounded-lg p-2.5 space-y-2 relative';
-            div.setAttribute('data-side', side);
-            div.innerHTML = `
-                <button type="button" onclick="removeItem(this)" class="absolute top-1.5 right-1.5 ocf-muted font-bold px-1 rounded text-xs z-10" title="Remove Plan">✕</button>
-                <div class="${isProposed ? 'grid grid-cols-2 sm:grid-cols-4 gap-2 pr-4' : 'grid grid-cols-3 gap-2 pr-4'}">
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">Plan Name <span class="ocf-brand">*</span></label>
-                        <input type="text" value="${escapeAttr(labelVal)}" class="voice-label ocf-input w-full rounded px-2 py-1 text-xs font-medium" placeholder="${isProposed ? 'e.g. Unlimited Plan' : 'e.g. Current Mobile Plan'}" oninput="recalculate()">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight"># Lines <span class="ocf-brand">*</span></label>
-                        <input type="number" value="${escapeAttr(countVal)}" class="voice-lines-count ocf-input w-full rounded px-2 py-1 text-xs font-extrabold text-center" placeholder="1" min="1" oninput="recalculate()">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">${isProposed ? 'Monthly Cost ($)' : 'Monthly Total ($)'} <span class="ocf-brand">*</span></label>
-                        <input type="number" value="${escapeAttr(costVal)}" class="voice-cost ocf-input-emphasis w-full rounded px-2 py-1 text-xs font-bold ${isProposed ? 'ocf-brand' : 'ocf-text'}" placeholder="0.00" oninput="recalculate()">
-                    </div>
-                    ${isProposed ? `<div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">Today Cost ($)</label>
-                        <input type="number" value="${escapeAttr(todayVal)}" class="voice-today-cost ocf-input w-full rounded px-2 py-1 text-xs font-bold" placeholder="0.00" min="0" oninput="recalculate()">
-                    </div>` : ''}
-                </div>
-                <div class="${isProposed ? 'grid grid-cols-2 gap-2' : 'block'}">
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-medium">Included Benefits &amp; Hotspot</label>
-                        <input type="text" value="${escapeAttr(benefitsVal)}" class="voice-benefits ocf-input w-full rounded px-2 py-1 text-[11px]" placeholder="e.g. 50GB Hotspot, Streaming" oninput="recalculate()">
-                    </div>
-                    ${isProposed ? `<div>
-                        <label class="block text-[9px] font-bold uppercase tracking-tight" style="color:var(--ocf-warning-text)">Rebate / Prepaid Card ($)</label>
-                        <input type="number" value="${escapeAttr(rebateVal)}" class="voice-rebate ocf-input w-full rounded px-2 py-1 text-xs font-bold" style="border-color:var(--ocf-warning-border); color:var(--ocf-warning-text)" placeholder="e.g. 200.00" oninput="recalculate()">
-                    </div>` : ''}
-                </div>`;
-            container.appendChild(div);
-            recalculate();
-        }
-
-        function addAccessoryLine(side, labelVal = '', dataVal = '', costVal = '', todayVal = '') {
-            const container = document.getElementById(`${side}-acc-container`);
-            const isProposed = side === 'prop';
-            const div = document.createElement('div');
-            div.className = 'acc-line-item ocf-surface border rounded-lg p-2.5 space-y-2 relative';
-            div.setAttribute('data-side', side);
-            div.innerHTML = `
-                <button type="button" onclick="removeItem(this)" class="absolute top-1.5 right-1.5 ocf-muted font-bold px-1 rounded text-xs z-10" title="Remove Accessory">✕</button>
-                <div class="${isProposed ? 'grid grid-cols-2 sm:grid-cols-4 gap-2 pr-4' : 'grid grid-cols-3 gap-2 pr-4'}">
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">Device Name <span class="ocf-brand">*</span></label>
-                        <input type="text" value="${escapeAttr(labelVal)}" class="acc-label ocf-input w-full rounded px-2 py-1 text-xs font-medium" placeholder="${isProposed ? 'Apple Watch / iPad' : 'e.g. Smartwatch'}" oninput="recalculate()">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-medium">Included Data</label>
-                        <input type="text" value="${escapeAttr(dataVal)}" class="acc-data ocf-input w-full rounded px-2 py-1 text-xs" placeholder="e.g. 5GB / Unlimited" oninput="recalculate()">
-                    </div>
-                    <div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">${isProposed ? 'Monthly Cost ($)' : 'Monthly Price ($)'} <span class="ocf-brand">*</span></label>
-                        <input type="number" value="${escapeAttr(costVal)}" class="acc-cost ocf-input-emphasis w-full rounded px-2 py-1 text-xs font-bold ${isProposed ? 'ocf-brand' : 'ocf-text'}" placeholder="0.00" oninput="recalculate()">
-                    </div>
-                    ${isProposed ? `<div>
-                        <label class="block text-[9px] ocf-muted font-bold uppercase tracking-tight">Today Cost ($)</label>
-                        <input type="number" value="${escapeAttr(todayVal)}" class="acc-today-cost ocf-input w-full rounded px-2 py-1 text-xs font-bold" placeholder="0.00" min="0" oninput="recalculate()">
-                    </div>` : ''}
-                </div>`;
-            container.appendChild(div);
-            recalculate();
-        }
-
-        function removeItem(button) {
-            const item = button.closest('.isp-line-item, .voice-plan-item, .acc-line-item');
-            if (item) { item.remove(); recalculate(); }
+            const hasAcc = curr.accConn > 0 || prop.accConn > 0;
+            const noAccRow = document.getElementById('sum-no-acc-row');
+            if (noAccRow) noAccRow.hidden = !hasAcc;
+            document.getElementById('sum-curr-avg-noacc').textContent = fmt(curr.avgNoAcc);
+            document.getElementById('sum-prop-avg-noacc').textContent = fmt(prop.avgNoAcc);
         }
 
         function loadDemoData() {
             triggerReset(true);
-            document.getElementById('dev-people').value = 4;
-            document.getElementById('dev-phones').value = 4;
-            document.getElementById('dev-tvs').value = 3;
-            document.getElementById('dev-laptops').value = 2;
-            document.getElementById('dev-consoles').value = 1;
-
-            const discounts = document.querySelectorAll('.discount-checkbox');
-            if (discounts[2]) { discounts[2].checked = true; togglePill(discounts[2]); }
-
-            const usecases = document.querySelectorAll('.usecase-checkbox');
-            [0, 1, 2].forEach(i => { if (usecases[i]) { usecases[i].checked = true; togglePill(usecases[i]); } });
-
-            addInternetLine('curr', 'Spectrum Cable Internet', '300 Mbps', '85.00', 'Basic Wi-Fi router fee');
-            addVoicePlan('curr', 'Competitor Unlimited Extra', '4', '180.00', '15GB Hotspot per line');
-            document.getElementById('curr-notes').value = 'Customer mentioned frequent cable price hikes and high per-line wireless cost.';
-
-            addInternetLine('prop', 'Sample Home Internet Plan', '300 Mbps', '30.00', 'Gateway included', '100.00', '35.00');
-            addVoicePlan('prop', 'Sample Unlimited Plan', '4', '140.00', '50GB Hotspot & streaming perks', '800.00', '35.00');
-            addAccessoryLine('prop', 'Smartwatch Plan', 'Unlimited Data', '10.00', '0.00');
-            setTaxState('CA');
-            document.getElementById('prop-notes').value = 'Sample bundle pricing and promotional rebates for demonstration only.';
+            addLine('curr', 'isp', { name: 'Spectrum Cable Internet', monthly: '85.00' });
+            addLine('curr', 'voice', { name: 'Competitor Unlimited', lines: 4, monthly: '180.00' });
+            addLine('prop', 'isp', { name: 'Sample Home Internet', monthly: '30.00', today: '35.00', rebate: '100.00' });
+            addLine('prop', 'voice', { name: 'Sample Unlimited Plan', lines: 4, monthly: '140.00', today: '35.00', rebate: '800.00' });
+            addLine('prop', 'acc', { name: 'Smartwatch Plan', monthly: '10.00', today: '0.00', rebate: '0.00' });
+            calcState.notes = 'Sample bundle quote with switching rebates (illustrative only).';
+            document.getElementById('quote-notes').value = calcState.notes;
+            setActiveTab('prop');
             recalculate();
         }
 
-        function recalculate() {
-            const selectedState = document.getElementById('tax-state').value;
-            const selectedTaxRates = stateTaxRates[selectedState];
-            const salesTaxRate = selectedTaxRates?.salesTax || 0;
-            const wirelessTaxRate = selectedTaxRates?.wirelessTax || 0;
-            const roundCurrency = amount => Math.round((amount + Number.EPSILON) * 100) / 100;
-
-            document.getElementById('tax-rate-summary').textContent = selectedTaxRates
-                ? `Estimated rates for ${selectedTaxRates.name}: sales tax ${(salesTaxRate * 100).toFixed(2)}% (state + avg. local); wireless ${(wirelessTaxRate * 100).toFixed(2)}% (state/local + 6.64% federal USF).`
-                : selectedState === 'none'
-                    ? 'Taxes are not included in the monthly or today totals.'
-                    : "Select a state to estimate sales tax on today's costs and wireless tax on monthly costs.";
-
-            let totalDevices = 0;
-            document.querySelectorAll('.device-input').forEach(input => { totalDevices += parseInt(input.value) || 0; });
-            document.getElementById('total-device-count').innerText = totalDevices;
-
-            function getSideTotals(side) {
-                const ispItems = document.getElementById(`${side}-isp-container`).querySelectorAll('.isp-line-item');
-                let ispCount = ispItems.length, ispTotalCost = 0, ispTotalRebates = 0, todayTotalCost = 0;
-                ispItems.forEach(item => {
-                    ispTotalCost += parseFloat(item.querySelector('.isp-cost')?.value) || 0;
-                    ispTotalRebates += parseFloat(item.querySelector('.isp-rebate')?.value) || 0;
-                    todayTotalCost += parseFloat(item.querySelector('.isp-today-cost')?.value) || 0;
-                });
-
-                const voiceItems = document.getElementById(`${side}-voice-container`).querySelectorAll('.voice-plan-item');
-                let voiceTotalLines = 0, voiceTotalCost = 0, voiceTotalRebates = 0;
-                voiceItems.forEach(item => {
-                    voiceTotalLines += parseFloat(item.querySelector('.voice-lines-count')?.value) || 0;
-                    voiceTotalCost += parseFloat(item.querySelector('.voice-cost')?.value) || 0;
-                    voiceTotalRebates += parseFloat(item.querySelector('.voice-rebate')?.value) || 0;
-                    todayTotalCost += parseFloat(item.querySelector('.voice-today-cost')?.value) || 0;
-                });
-
-                const accItems = document.getElementById(`${side}-acc-container`).querySelectorAll('.acc-line-item');
-                let accCount = accItems.length, accTotalCost = 0;
-                accItems.forEach(item => {
-                    accTotalCost += parseFloat(item.querySelector('.acc-cost')?.value) || 0;
-                    todayTotalCost += parseFloat(item.querySelector('.acc-today-cost')?.value) || 0;
-                });
-
-                const totalConnections = ispCount + voiceTotalLines + accCount;
-                const combinedTotalCost = ispTotalCost + voiceTotalCost + accTotalCost;
-                const monthlyWirelessTax = roundCurrency(combinedTotalCost * wirelessTaxRate);
-                const monthlyTotalWithTax = combinedTotalCost + monthlyWirelessTax;
-                const todaySalesTax = roundCurrency(todayTotalCost * salesTaxRate);
-                const todayTotalWithTax = todayTotalCost + todaySalesTax;
-                const totalRebates = ispTotalRebates + voiceTotalRebates;
-                const avgPerConnection = totalConnections > 0 ? (monthlyTotalWithTax / totalConnections) : 0;
-                const nonAccessoryConnections = ispCount + voiceTotalLines;
-                const avgWithoutAccessories = nonAccessoryConnections > 0
-                    ? ((ispTotalCost + voiceTotalCost) * (1 + wirelessTaxRate)) / nonAccessoryConnections
-                    : 0;
-
-                return {
-                    ispCount, ispTotalCost, voiceTotalLines, voiceTotalCost, accCount, accTotalCost,
-                    totalConnections, combinedTotalCost, monthlyWirelessTax, monthlyTotalWithTax,
-                    todayTotalCost, todaySalesTax, todayTotalWithTax, totalRebates,
-                    avgPerConnection, avgWithoutAccessories
-                };
-            }
-
-            const curr = getSideTotals('curr');
-            const prop = getSideTotals('prop');
-
-            document.getElementById('curr-isp-count').innerText = curr.ispCount;
-            document.getElementById('curr-isp-subtotal').innerText = `$${curr.ispTotalCost.toFixed(2)}`;
-            document.getElementById('curr-voice-count').innerText = curr.voiceTotalLines;
-            document.getElementById('curr-voice-subtotal').innerText = `$${curr.voiceTotalCost.toFixed(2)}`;
-            document.getElementById('curr-acc-count').innerText = curr.accCount;
-            document.getElementById('curr-acc-subtotal').innerText = `$${curr.accTotalCost.toFixed(2)}`;
-            document.getElementById('curr-total-connections').innerText = curr.totalConnections;
-            document.getElementById('curr-wireless-tax').innerText = `$${curr.monthlyWirelessTax.toFixed(2)}`;
-            document.getElementById('curr-combined-total').innerText = `$${curr.monthlyTotalWithTax.toFixed(2)}`;
-            document.getElementById('curr-avg-per-line').innerText = `$${curr.avgPerConnection.toFixed(2)} / connection`;
-            document.getElementById('curr-avg-without-accessories').classList.toggle('hidden', curr.accCount === 0);
-            document.getElementById('curr-avg-without-accessories').classList.toggle('flex', curr.accCount > 0);
-            document.getElementById('curr-avg-per-line-no-accessories').innerText = `$${curr.avgWithoutAccessories.toFixed(2)} / connection`;
-
-            document.getElementById('prop-isp-count').innerText = prop.ispCount;
-            document.getElementById('prop-isp-subtotal').innerText = `$${prop.ispTotalCost.toFixed(2)}`;
-            document.getElementById('prop-voice-count').innerText = prop.voiceTotalLines;
-            document.getElementById('prop-voice-subtotal').innerText = `$${prop.voiceTotalCost.toFixed(2)}`;
-            document.getElementById('prop-acc-count').innerText = prop.accCount;
-            document.getElementById('prop-acc-subtotal').innerText = `$${prop.accTotalCost.toFixed(2)}`;
-            document.getElementById('prop-rebates-total').innerText = `$${prop.totalRebates.toFixed(2)}`;
-            document.getElementById('prop-total-connections').innerText = prop.totalConnections;
-            document.getElementById('prop-wireless-tax').innerText = `$${prop.monthlyWirelessTax.toFixed(2)}`;
-            document.getElementById('prop-sales-tax').innerText = `$${prop.todaySalesTax.toFixed(2)}`;
-            document.getElementById('prop-combined-total').innerText = `$${prop.monthlyTotalWithTax.toFixed(2)}`;
-            document.getElementById('prop-avg-per-line').innerText = `$${prop.avgPerConnection.toFixed(2)} / connection`;
-            document.getElementById('prop-avg-without-accessories').classList.toggle('hidden', prop.accCount === 0);
-            document.getElementById('prop-avg-without-accessories').classList.toggle('flex', prop.accCount > 0);
-            document.getElementById('prop-avg-per-line-no-accessories').innerText = `$${prop.avgWithoutAccessories.toFixed(2)} / connection`;
-
-            document.getElementById('summary-curr-total').innerText = `$${curr.monthlyTotalWithTax.toFixed(2)}`;
-            document.getElementById('summary-curr-per-line').innerText = `($${curr.avgPerConnection.toFixed(2)}/line avg)`;
-            document.getElementById('summary-prop-total').innerText = `$${prop.monthlyTotalWithTax.toFixed(2)}`;
-            document.getElementById('summary-prop-per-line').innerText = `($${prop.avgPerConnection.toFixed(2)}/line avg)`;
-            document.getElementById('summary-prop-today-total').innerText = `$${prop.todayTotalWithTax.toFixed(2)}`;
-            document.getElementById('summary-rebates-total').innerText = `$${prop.totalRebates.toFixed(2)}`;
-
-            const monthlySavings = curr.monthlyTotalWithTax - prop.monthlyTotalWithTax;
-            const annualSavings = monthlySavings * 12;
-
-            const monthlyBox = document.getElementById('badge-monthly-box');
-            const annualBox = document.getElementById('badge-annual-box');
-            const savingsElem = document.getElementById('summary-monthly-savings');
-            const annualSavingsElem = document.getElementById('summary-annual-savings');
-
-            if (monthlySavings >= 0) {
-                savingsElem.innerText = `$${monthlySavings.toFixed(2)} /mo`;
-                annualSavingsElem.innerText = `$${annualSavings.toFixed(2)} /yr`;
-                monthlyBox.className = 'ocf-badge-savings rounded-xl px-2.5 py-1 text-center';
-                annualBox.className = 'ocf-badge-savings rounded-xl px-2.5 py-1 text-center';
-            } else {
-                savingsElem.innerText = `+$${Math.abs(monthlySavings).toFixed(2)} /mo`;
-                annualSavingsElem.innerText = `+$${Math.abs(annualSavings).toFixed(2)} /yr`;
-                monthlyBox.className = 'ocf-badge-upgrade rounded-xl px-2.5 py-1 text-center';
-                annualBox.className = 'ocf-badge-upgrade rounded-xl px-2.5 py-1 text-center';
-            }
-
-            const activeDiscounts = Array.from(document.querySelectorAll('.discount-checkbox:checked')).map(cb => cb.value);
-            const discountStr = activeDiscounts.length > 0 ? ` with ${activeDiscounts.join(', ')} eligibility` : '';
-
-            let talkTrack = '';
-            if (prop.totalConnections === 0) {
-                talkTrack = 'Add internet or phone lines to start calculating savings!';
-            } else if (monthlySavings > 0) {
-                talkTrack = `Switching saves $${monthlySavings.toFixed(2)}/mo ($${annualSavings.toFixed(2)}/yr)${discountStr} across ${prop.totalConnections} total connections!`;
-            } else {
-                talkTrack = `Proposed solution provides ${prop.totalConnections} total connections for $${prop.monthlyTotalWithTax.toFixed(2)}/mo${discountStr} ($${prop.avgPerConnection.toFixed(2)}/connection average).`;
-            }
-            if (prop.todayTotalWithTax > 0) {
-                talkTrack += ` Estimated total due today: $${prop.todayTotalWithTax.toFixed(2)} including sales tax.`;
-            }
-            if (prop.totalRebates > 0) {
-                talkTrack += ` PLUS $${prop.totalRebates.toFixed(2)} in total upfront rebates/switching incentives!`;
-            }
-            document.getElementById('talk-track-preview').innerText = talkTrack;
-        }
-
-        async function copyTalkTrack(btn) {
-            const text = document.getElementById('talk-track-preview').innerText;
-            try {
-                if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
-                else {
-                    const el = document.createElement('textarea');
-                    el.value = text;
-                    document.body.appendChild(el);
-                    el.select();
-                    document.execCommand('copy');
-                    document.body.removeChild(el);
-                }
-                const orig = btn.innerHTML;
-                btn.innerHTML = '✓ Copied!';
-                setTimeout(() => { btn.innerHTML = orig; }, 1500);
-            } catch (err) {
-                console.error('Copy failed', err);
-            }
-        }
-
-        function captureContainerHTML(containerId) {
-            const container = document.getElementById(containerId);
-            const clone = container.cloneNode(true);
-            const originalFields = container.querySelectorAll('input, textarea, select');
-            const clonedFields = clone.querySelectorAll('input, textarea, select');
-            originalFields.forEach((field, index) => {
-                const clonedField = clonedFields[index];
-                if (field instanceof HTMLInputElement) {
-                    if (field.type === 'checkbox' || field.type === 'radio') {
-                        clonedField.checked = field.checked;
-                        clonedField.toggleAttribute('checked', field.checked);
-                    } else {
-                        clonedField.setAttribute('value', field.value);
-                    }
-                } else if (field instanceof HTMLTextAreaElement) {
-                    clonedField.textContent = field.value;
-                } else if (field instanceof HTMLSelectElement) {
-                    Array.from(clonedField.options).forEach((option, optionIndex) => {
-                        option.toggleAttribute('selected', field.options[optionIndex].selected);
-                    });
-                }
-            });
-            return clone.innerHTML;
-        }
-
         function triggerReset(silent = false) {
-            previousState = {
-                currIspHTML: captureContainerHTML('curr-isp-container'),
-                propIspHTML: captureContainerHTML('prop-isp-container'),
-                currVoiceHTML: captureContainerHTML('curr-voice-container'),
-                propVoiceHTML: captureContainerHTML('prop-voice-container'),
-                currAccHTML: captureContainerHTML('curr-acc-container'),
-                propAccHTML: captureContainerHTML('prop-acc-container'),
-                currNotes: document.getElementById('curr-notes').value,
-                propNotes: document.getElementById('prop-notes').value,
-                checkboxes: Array.from(document.querySelectorAll('.discount-checkbox')).map(cb => cb.checked),
-                useCases: Array.from(document.querySelectorAll('.usecase-checkbox')).map(cb => cb.checked),
-                taxState: document.getElementById('tax-state').value,
-                peopleCount: document.getElementById('dev-people').value,
-                deviceValues: Array.from(document.querySelectorAll('.device-input')).map(inp => ({ id: inp.id, val: inp.value }))
-            };
-
-            ['curr-isp-container', 'prop-isp-container', 'curr-voice-container', 'prop-voice-container', 'curr-acc-container', 'prop-acc-container']
-                .forEach(id => { document.getElementById(id).innerHTML = ''; });
-            document.getElementById('curr-notes').value = '';
-            document.getElementById('prop-notes').value = '';
-            setTaxState('');
-            document.querySelectorAll('.discount-checkbox, .usecase-checkbox').forEach(cb => { cb.checked = false; togglePill(cb); });
-            document.getElementById('dev-people').value = 1;
-            document.querySelectorAll('.device-input').forEach(inp => { inp.value = 0; });
-
+            previousState = JSON.parse(JSON.stringify(calcState));
+            calcState = { activeTab: calcState.activeTab || 'curr', notes: '', curr: [], prop: [] };
+            document.getElementById('quote-notes').value = '';
+            renderList('curr');
+            renderList('prop');
             recalculate();
             if (!silent) showUndoToast();
         }
 
         function undoReset() {
             if (!previousState) return;
-            document.getElementById('curr-isp-container').innerHTML = previousState.currIspHTML;
-            document.getElementById('prop-isp-container').innerHTML = previousState.propIspHTML;
-            document.getElementById('curr-voice-container').innerHTML = previousState.currVoiceHTML;
-            document.getElementById('prop-voice-container').innerHTML = previousState.propVoiceHTML;
-            document.getElementById('curr-acc-container').innerHTML = previousState.currAccHTML;
-            document.getElementById('prop-acc-container').innerHTML = previousState.propAccHTML;
-            document.getElementById('curr-notes').value = previousState.currNotes || '';
-            document.getElementById('prop-notes').value = previousState.propNotes || '';
-            setTaxState(previousState.taxState || '');
-            document.querySelectorAll('.discount-checkbox').forEach((cb, idx) => { cb.checked = previousState.checkboxes[idx] || false; togglePill(cb); });
-            document.querySelectorAll('.usecase-checkbox').forEach((cb, idx) => { cb.checked = previousState.useCases?.[idx] || false; togglePill(cb); });
-            if (previousState.peopleCount) document.getElementById('dev-people').value = previousState.peopleCount;
-            if (previousState.deviceValues) previousState.deviceValues.forEach(item => { const el = document.getElementById(item.id); if (el) el.value = item.val; });
+            calcState = previousState;
             previousState = null;
-            hideUndoToast();
+            document.getElementById('quote-notes').value = calcState.notes || '';
+            renderList('curr');
+            renderList('prop');
+            setActiveTab(calcState.activeTab);
             recalculate();
+            hideUndoToast();
         }
 
         function showUndoToast() {
             const toast = document.getElementById('undo-toast');
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            toast.classList.add('opacity-100');
+            toast.classList.remove('hidden-toast');
             if (toastTimeout) clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(hideUndoToast, 7000);
+            toastTimeout = setTimeout(hideUndoToast, 6000);
         }
 
         function hideUndoToast() {
-            const toast = document.getElementById('undo-toast');
-            toast.classList.remove('opacity-100');
-            toast.classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('undo-toast').classList.add('hidden-toast');
         }
 
-        /* ---------- OpenCallFlow Toolbox Bridge (Theme Sync + Reset) ---------- */
         window.addEventListener('message', event => {
             const msg = event.data;
             if (!msg || typeof msg !== 'object' || typeof msg.type !== 'string') return;
@@ -1405,10 +979,12 @@
 
         window.onload = function() {
             if (isEmbedded) document.documentElement.dataset.embedded = 'true';
-            populateTaxStates();
+            renderList('curr');
+            renderList('prop');
+            setActiveTab('curr');
             recalculate();
             if (isEmbedded) {
-                try { window.parent.postMessage({ type: 'ocf:ready', toolId: 'sales-scratchpad', version: 1 }, '*'); } catch (e) {}
+                try { window.parent.postMessage({ type: 'ocf:ready', toolId: 'sales-scratchpad', version: 2 }, '*'); } catch (e) {}
             } else {
                 showUsageDisclaimer(false);
             }

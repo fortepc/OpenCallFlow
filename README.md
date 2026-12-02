@@ -1,6 +1,6 @@
 # OpenCallFlow 📞
 
-OpenCallFlow is a lightweight, zero-dependency, browser-based call flow assistant built for SMB virtual retail sales and customer service teams. It gives agents dynamic conversational scripts, conditional bundle routing, objection-handling "panic buttons," a pluggable side-by-side Toolbox (with Call Notes, CRM wrap-up copy, and an integrated Sales & Savings Scratchpad), and QA call history—without requiring a backend server or database.
+OpenCallFlow is a lightweight, zero-dependency, browser-based call flow assistant built for SMB virtual retail sales and customer service teams. It gives agents dynamic conversational scripts, conditional bundle routing, objection-handling "panic buttons," a pluggable side-by-side Toolbox (with Call Notes, CRM wrap-up copy, a focused Sales Calculator, and a Customer Discovery Checklist), and QA call history—without requiring a backend server or database.
 
 ## Version 2.0.0
 
@@ -10,7 +10,7 @@ OpenCallFlow ships two primary self-contained tools alongside optional sidecar d
 - **[configurator.html](configurator.html)** — Visual Flow Configurator with Flow Variables, Switch Nodes, spacious Button & Switch Case Modal editors, Flow Health Validator, Interactive Dry-Run Simulator, Undo/Redo, and `manifest.json` generator.
 - **`agent.html` & `manager.htm`** — Retained v1.0.0 legacy files (untouched for backward reference).
 
-> **Note:** Bundled sample flows and tax/pricing estimates are illustrative only. Review and replace all scripts, pricing, promotions, refund terms, and disclosures with organization-approved material before operational use.
+> **Note:** Bundled sample flows and pre-tax pricing estimates are illustrative only. Review and replace all scripts, pricing, promotions, refund terms, and disclosures with organization-approved material before operational use.
 
 ---
 
@@ -30,10 +30,12 @@ OpenCallFlow ships two primary self-contained tools alongside optional sidecar d
   - When multiple flows are available, **initial page load** and **🔄 New Call** both open a searchable **Flow Picker** with category badges, `1`–`9` keyboard shortcuts, and a quick **↺ Restart** shortcut for the last used flow.
 - **Offline Local Flow Library (`file://`):** Coworkers without a web server can still use **📂 Manage Flows** (or multi-select `.json` files via **Import Config JSON**) to build a local multi-flow library persisted in `localStorage`.
 
-### 3. Agent Toolbox Split-Pane & Sales Scratchpad (`tools/`)
+### 3. Agent Toolbox Split-Pane & Sidecar Utilities (`tools/`)
 - Click **🧰 Toolbox** (or press `Alt+T`) to open a resizable right-hand split pane (full-width overlay on narrow screens).
 - **📝 Call Notes & CRM Wrap-Up (Always Built-In):** Capture a call Disposition, PCI-safe freeform notes, and click **📋 Copy CRM Summary** for a formatted wrap-up note (flow name, duration, disposition, key variables, confirmed disclosures, call path, and notes).
-- **🧮 Sales & Savings Scratchpad (`tools/sales-scratchpad.html`):** Registered via `flows/manifest.json` (`tools` array) or loaded offline via **+ Local Tool** (`srcdoc`). Automatically inherits OpenCallFlow's active light/dark mode and theme palette tokens and silently resets on **🔄 New Call**.
+- **🧮 Sales Calculator (`tools/sales-scratchpad.html`):** Lean sidebar-native pre-tax quote comparator with a sticky Comparison Scorecard (Current vs. Proposed monthly, upfront Today cost, rebates, and Monthly/Annual savings), segmented `Current` / `Proposed` / `Summary` tabs (automatically expanding to a 2-column layout when opened standalone), and a Quote Notes scratchpad.
+- **🔍 Discovery Checklist (`tools/discovery-checklist.html`):** Dedicated customer discovery tool for discount segments (First Responder, Military/Vet, 55+ Senior, College Student), household Wi-Fi users, Wi-Fi activities, an 8-category connected device audit with live total, and Discovery Notes.
+- Both sidecar tools are registered via `flows/manifest.json` (`tools` array) or loadable offline via **+ Local Tool** (`srcdoc`), inherit OpenCallFlow's active light/dark mode and theme palette tokens, and silently reset on **🔄 New Call**.
 
 ### 4. Call Center Ergonomics & QA
 - **Live Call Timer (AHT):** Displays active handle time (`MM:SS`) in the header with optional soft warning thresholds (`flowMeta.targetHandleMinutes`) and logs `durationSeconds` per call.
@@ -61,12 +63,13 @@ OpenCallFlow/
 │   ├── retail-bundle-sales.json
 │   └── order-support-returns.json
 └── tools/                        # Optional sidecar Toolbox utilities
-    └── sales-scratchpad.html     # OpenCallFlow-themed Sales & Savings Scratchpad
+    ├── sales-scratchpad.html     # OpenCallFlow-themed Sales Calculator (pre-tax quote comparator)
+    └── discovery-checklist.html  # OpenCallFlow-themed Customer Discovery Checklist
 ```
 
 ### Local Hosting Quick Start
 
-To test multi-flow discovery and the sidecar Sales Scratchpad locally:
+To test multi-flow discovery and the sidecar Toolbox utilities locally:
 
 ```bash
 python3 -m http.server 8000

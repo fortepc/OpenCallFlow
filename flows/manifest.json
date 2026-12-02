@@ -6,10 +6,17 @@
   "tools": [
     {
       "id": "sales-scratchpad",
-      "name": "Sales Scratchpad",
+      "name": "Sales Calculator",
       "icon": "🧮",
-      "description": "Compare current vs. proposed Internet, Voice & Accessory costs with state tax estimates, rebates, and talk track.",
+      "description": "Compare current vs. proposed Internet, Voice & Accessory monthly costs, upfront costs, and switching rebates.",
       "file": "../tools/sales-scratchpad.html"
+    },
+    {
+      "id": "discovery-checklist",
+      "name": "Discovery",
+      "icon": "🔍",
+      "description": "Capture discount qualifications, household Wi-Fi users, activities, and connected device counts.",
+      "file": "../tools/discovery-checklist.html"
     }
   ],
   "flows": [
